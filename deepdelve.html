@@ -3,7 +3,7 @@
   DEEPDELVE: ECHOES BELOW  —  single-file endless mining game (Solo works offline; Online uses the ZD multiplayer SDK)
   CONTROLS
     Move .............. Arrow keys or WASD (walking never digs)
-    Dig ............... Hold LEFT MOUSE on a nearby block (touch: hold toward it)
+    Dig ............... Hold LEFT MOUSE pointing at a block (touch: hold toward it)
     Hold position ..... Hold UP while digging sideways (prevents falling into pits)
     Jump / climb ...... UP (climb ladders with UP/DOWN)
     Touch ............. Drag: the miner digs toward your finger (optional joystick in Settings)
@@ -2093,7 +2093,7 @@ function xp(n) {
 }
 function tut(step) { if (S.tutorial === step) { S.tutorial = step + 1; if (S.tutorial >= 5) toast('🎓 Tutorial complete! The deep awaits.', 'm'); } }
 var TUT = [
-  '⛏ Move with WASD / arrows. HOLD LEFT CLICK on a nearby block to dig it (walking never digs). Touch: hold toward a spot.',
+  '⛏ Move with WASD / arrows. HOLD LEFT CLICK toward a nearby block to dig it (walking never digs). Touch: hold toward a spot.',
   '💥 Walk into a group of 3+ same-coloured stones to kick it and blow up the whole cluster!',
   "🪜 Place a ladder with L or Tools, then climb with ↑. Sell your loot at Grumbo’s or Pip’s (E).",
   "🛒 Buy your first upgrade at Grumbo's Mining Shop.",
@@ -2586,9 +2586,16 @@ function updatePlayer(dt) {
   } else {
     if (ix !== 0 && blockedAhead) { var kx = ix > 0 ? Math.floor(P.x + PW + 0.05) : Math.floor(P.x - 0.05); if (isLoose(w.get(kx, cy))) tgt = [kx, cy, 'k']; }
     if (ptr.on && ptr.mouse && mode !== 'build') {
-      var mx = Math.floor((ptr.x - vw / 2 + cam.x) / TS), my = Math.floor((ptr.y - vh / 2 + cam.y) / TS);
-      var ddx = mx + 0.5 - (P.x + PW / 2), ddy = my + 0.5 - (P.y + PH / 2);
-      if (ddx * ddx + ddy * ddy <= 3.6 * 3.6 && solidAt(mx, my)) tgt = [mx, my, 'c'];
+      // aim: cast a ray from the miner toward the cursor and mine the first solid block it meets (no need to hover exactly)
+      var ox = P.x + PW / 2, oy = P.y + PH / 2;
+      var ddx = (ptr.x - vw / 2 + cam.x) / TS - ox, ddy = (ptr.y - vh / 2 + cam.y) / TS - oy, dl = Math.hypot(ddx, ddy);
+      if (dl > 0.05) {
+        ddx /= dl; ddy /= dl;
+        for (var rs = 0.3; rs <= 3.6; rs += 0.1) {
+          var rx = Math.floor(ox + ddx * rs), ry = Math.floor(oy + ddy * rs);
+          if (solidAt(rx, ry)) { tgt = [rx, ry, 'c']; break; }
+        }
+      }
     }
   }
   P.digging = false;
