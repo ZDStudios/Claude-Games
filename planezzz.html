@@ -5824,7 +5824,7 @@ function updatePlaneVisual(dt) {
   m.gear.forEach(g => {
     g.rotation.x = (1 - gt) * 1.55; g.scale.setScalar(lerp(.45, 1, gt)); g.visible = gt > .02;
   });
-  m.flaps.forEach(f => { f.rotation.x = -P.flapT * .34; });
+  m.flaps.forEach(f => { f.rotation.x = P.flapT * .34; });   // positive = trailing edge down
   const t = performance.now() * .001;
   const blink = (t % 1.2) < .12;
   if (m.beacon[0]) m.beacon[0].visible = blink; if (m.beacon[1]) m.beacon[1].visible = (t % 1.2) > .6 && (t % 1.2) < .68;
