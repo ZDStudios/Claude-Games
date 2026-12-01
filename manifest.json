@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T04:11:30.188Z",
+  "generated_at": "2026-12-01T22:48:59.117Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Every game is a single standalone HTML file that runs in the browser. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -40,9 +40,9 @@
     ]
   },
   "stats": {
-    "games_in_repo": 43,
-    "games_total_including_external": 44,
-    "suggested_by_the_public": 12,
+    "games_in_repo": 44,
+    "games_total_including_external": 45,
+    "suggested_by_the_public": 13,
     "with_online_multiplayer": 17,
     "with_local_multiplayer": 4
   },
@@ -1306,8 +1306,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-11-24T22:51:25+00:00",
-      "last_commit": "94a265b"
+      "last_changed": "2026-11-30T04:11:51+00:00",
+      "last_commit": "0f96ed6"
     },
     {
       "id": "chase-lane",
@@ -1871,6 +1871,56 @@
       },
       "last_changed": "2026-11-26T09:42:01+00:00",
       "last_commit": "b1ca8a1"
+    },
+    {
+      "id": "saltwake",
+      "title": "Saltwake",
+      "tagline": "The Outer Isles",
+      "description": "An open-world fishing RPG. Set sail from Harbour Town, chart the Outer Isles, catch rare fish, upgrade your boat and gear, and uncover the secrets the sea keeps.",
+      "genre": "Fishing / Open World RPG",
+      "emoji": "⛵",
+      "play": {
+        "url": "https://games.zdstudios.network/saltwake.html",
+        "single_player": true,
+        "online_multiplayer": false,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "suggested-by-the-public",
+        "author": null,
+        "credit": "Credits to Cursed and Strawberry for the game idea."
+      },
+      "source": {
+        "file": "saltwake.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/saltwake.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/saltwake.html"
+      },
+      "page_title": "Saltwake — The Outer Isles",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "saltwake.html",
+        "size_bytes": 570616,
+        "lines": 9124,
+        "line_endings": "LF",
+        "rendering": [
+          "three.js r160"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [],
+        "save_data": null,
+        "input": [
+          "touch",
+          "gamepad",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": false,
+        "works_offline": true,
+        "external_resources": [],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": null,
+      "last_commit": null
     },
     {
       "id": "skyhook-run",
