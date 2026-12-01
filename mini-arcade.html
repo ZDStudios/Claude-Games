@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Mini Arcade</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="description" content="Mini Arcade: Snake, Pong, Pac-Man, Breakout, Space Invaders, Tetris, Flappy, Crossy Road, Block Blast and Minesweeper — arcade classics in one page.">
+<meta name="description" content="Mini Arcade: Snake, Pong, Pac-Man, Breakout, Space Invaders, Tetris, Flappy, Crossy Road, Block Blast, Minesweeper and 2048 — arcade classics in one page.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307071a'/%3E%3Ccircle cx='28' cy='32' r='16' fill='%23ffd23f'/%3E%3Cpath d='M28 32l16-9v18z' fill='%2307071a'/%3E%3Ccircle cx='50' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{ --bg:#07071a; --panel:#10123a; --line:#2b2f7a; --text:#eef1ff; --dim:#8f95d6; --yellow:#ffd23f; --pink:#ff4fa3; --cyan:#35e0ff; --green:#5dff7a; }
@@ -41,6 +41,15 @@ canvas{background:#000;border:3px solid var(--line);border-radius:10px;box-shado
 #touch .act{width:92px;height:92px;border-radius:50%;font-size:18px;font-weight:700;background:rgba(255,79,163,.2);border-color:var(--pink)}
 @media (pointer:coarse),(max-width:700px){ #touch{display:flex} }
 #hint{color:var(--dim);font-size:12px;margin-top:6px;text-align:center;letter-spacing:.06em}
+
+@keyframes arcadeIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.card{animation:cardIn .38s both;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-5px);box-shadow:0 8px 24px #35e0ff33,5px 5px 0 #000}
+.card .em{transition:transform .25s;display:inline-block}.card:hover .em{transform:scale(1.16) rotate(-7deg)}
+#stage:not([hidden]),#menu:not([hidden]){animation:arcadeIn .3s ease-out}
+#bar button,#touch button{transition:background .15s,transform .15s,border-color .15s}#bar button:active,#touch button:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script data-zd-discreet>/* Discrete Mode: follows the switch on the game library page (shared browser storage) */
 (function(){var FAKE="Quick Practice | Learning Hub",ICON="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232f6fed%22/%3E%3Cpath%20d%3D%22M14%2018h16c3%200%205%202%205%205v23c0-3-2-5-5-5H14zM50%2018H34c-3%200-5%202-5%205v23c0-3%202-5%205-5h16z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E",KEY="zd.discreet",real=null,made=null,saved=[],busy=false;
@@ -1255,8 +1264,58 @@ function Mines(){
   reset();
   return g;
 }
+/* =====================================================  2048  */
+function Twenty48(){
+  var board, won, notice, finger, tracks=[], pops={}, particles=[], elapsed=1, bonus=0, bonusT=0, pendingOver=false, queued=null, reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches, g = {score:0, over:false};
+  var colors = ['#22254c','#354581','#375ca0','#177c9b','#168e83','#388d58','#a18a30','#c17b32','#c34c66','#a74cc7','#7455df','#ffd23f'];
+  function spawn(){
+    var empty=[]; board.forEach(function(v,i){if(!v) empty.push(i);});
+    if(empty.length){var i=empty[rint(0,empty.length-1)];board[i]=Math.random()<0.9?2:4; pops[i]='spawn';}
+  }
+  function reset(){tracks=[];pops={};particles=[];elapsed=.12;bonusT=0;pendingOver=false;queued=null;board=new Array(16).fill(0); g.score=0; g.over=false; won=false; notice=0; finger=null; spawn(); spawn();}
+  function available(){return board.some(function(v,i){return !v || (i%4<3 && v===board[i+1]) || (i<12 && v===board[i+4]);});}
+  function move(dir){
+    if(g.over||pendingOver)return;
+    if(!reduced&&elapsed<.12){queued=dir;return;}
+    var before=board.slice(), gain=0; tracks=[];pops={};
+    for(var line=0;line<4;line++){
+      var ids=[];
+      for(var j=0;j<4;j++) ids.push(dir===0?line*4+j:dir===1?line*4+3-j:dir===2?j*4+line:(3-j)*4+line);
+      var vals=ids.filter(function(i){return board[i];}).map(function(i){return {v:board[i],i:i};}), out=[];
+      for(var k=0;k<vals.length;k++){
+        var item=vals[k], dest=ids[out.length]; tracks.push({from:item.i,to:dest,v:item.v});
+        if(vals[k+1]&&item.v===vals[k+1].v){var v=item.v*2;tracks.push({from:vals[k+1].i,to:dest,v:item.v});out.push(v);gain+=v;k++;pops[dest]='merge';if(v===2048&&!won){won=true;notice=4;if(!reduced)for(var z=0;z<80;z++)particles.push({x:240,y:250,vx:rnd(-220,220),vy:rnd(-260,60),life:rnd(.7,1.8),c:colors[rint(2,11)]});}}
+        else out.push(item.v);
+      }
+      ids.forEach(function(i,j){board[i]=out[j]||0;});
+    }
+    if(board.some(function(v,i){return v!==before[i];})){g.score+=gain;spawn();elapsed=reduced?1:0;if(gain){bonus=gain;bonusT=.8;}beep(gain?660:260,.07,'triangle');}
+    if(!available()){pendingOver=true;beep(120,.3,'triangle');}
+  }
+  g.restart=reset;
+  g.key=function(code,down,rep){if(!down||rep)return;var dirs={ArrowLeft:0,KeyA:0,ArrowRight:1,KeyD:1,ArrowUp:2,KeyW:2,ArrowDown:3,KeyS:3};if(code in dirs)move(dirs[code]);else if(code==='KeyR'||code==='Space')reset();};
+  g.ptr=function(type,x,y){if(type==='down'){finger={x:x,y:y};}else if(type==='up'&&finger){var dx=x-finger.x,dy=y-finger.y;finger=null;if(Math.max(Math.abs(dx),Math.abs(dy))>24)move(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3));else if(y>488)reset();}};
+  g.update=function(dt){notice=Math.max(0,notice-dt);elapsed+=dt;bonusT=Math.max(0,bonusT-dt);particles=particles.filter(function(p){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=250*dt;return p.life>0;});if(pendingOver&&elapsed>.32)g.over=true;else if(queued!==null&&elapsed>=.12){var d=queued;queued=null;move(d);}};
+  g.draw=function(hi){
+    ctx.fillStyle='#07071a';ctx.fillRect(0,0,W,H);hud(g.score,hi);
+    text(won?'2048 REACHED!':'JOIN TILES TO REACH 2048',W/2,57,19,'#35e0ff','center');
+    rrect(16,82,448,400,14,'#10123a');
+    function pos(i){return [24+(i%4)*110,90+Math.floor(i/4)*98];}
+    function tile(v,x,y,scale){var n=Math.log2(v);ctx.save();ctx.translate(x+51,y+45);ctx.scale(scale,scale);rrect(-51,-45,102,90,9,colors[Math.min(n,11)]);rrect(-46,-40,92,5,2,'rgba(255,255,255,.13)');text(String(v),0,0,v>=10000?24:v>=1000?30:40,n>=11?'#07071a':'#fff','center');ctx.restore();}
+    board.forEach(function(v,i){var p=pos(i);rrect(p[0],p[1],102,90,9,colors[0]);});
+    if(!reduced&&elapsed<.12&&tracks.length){var t=1-Math.pow(1-elapsed/.12,3);tracks.forEach(function(a){var p=pos(a.from),q=pos(a.to);tile(a.v,p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,1);});}
+    else board.forEach(function(v,i){if(!v)return;var p=pos(i),t=clamp((elapsed-.12)/.18,0,1),scale=1;if(!reduced&&pops[i]==='spawn')scale=.25+.75*(1-Math.pow(1-t,3));else if(!reduced&&pops[i]==='merge')scale=1+.16*Math.sin(t*Math.PI);tile(v,p[0],p[1],scale);});
+    if(bonusT>0&&!reduced){ctx.save();ctx.globalAlpha=Math.min(1,bonusT*3);text('+'+bonus,W/2,42-(.8-bonusT)*24,20,'#5dff7a','center');ctx.restore();}
+    particles.forEach(function(p){ctx.save();ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,6,6);ctx.restore();});
+    rrect(140,492,200,36,8,'#2b2f7a');text('RESTART (R)',W/2,510,17,'#fff','center');
+    if(notice>0){rrect(45,226,390,90,12,'#10123a');text('YOU REACHED 2048!',W/2,251,25,'#ffd23f','center');text('Keep merging to go higher!',W/2,286,17,'#fff','center');}
+  };
+  g.hint='Arrows / WASD or swipe to merge · R / Action to restart';reset();return g;
+}
+
 /* =====================================================  ENGINE + MENU  */
 var GAMES = [
+  { id:"2048", name:"2048", em:"🔢", desc:"Merge matching tiles to reach 2048 and beyond.", make:Twenty48 },
   { id:'snake',    name:'SNAKE',          em:'🐍', desc:'Eat the apples, grow longer, don’t crash.', make:Snake },
   { id:'pong',     name:'PONG',           em:'🏓', desc:'The original. Beat the CPU or play a friend.', make:Pong },
   { id:'pacman',   name:'PAC-MAN',        em:'🟡', desc:'Clear the maze, dodge the ghosts, grab the big pellets.', make:Pacman },
@@ -1272,8 +1331,8 @@ var cur = null, curDef = null, paused = false, last = 0, hi = 0, running = false
 
 function buildMenu(){
   var box = $('cards'); box.innerHTML = '';
-  GAMES.forEach(function(d){
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'card';
+  GAMES.forEach(function(d,i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'card'; b.style.animationDelay=(i*35)+'ms';
     var best = store.get('miniArcade.hi.' + d.id, 0);
     b.innerHTML = '<div class="em">' + d.em + '</div><h3>' + d.name + '</h3><p>' + d.desc + '</p><div class="hi">' + (best ? 'BEST ' + best : 'NO SCORE YET') + '</div>';
     b.addEventListener('click', function(){ start(d.id); });
@@ -1300,7 +1359,7 @@ function loop(now){
   if(!cur) return;
   if(!paused) cur.update(dt);
   ctx.save(); cur.draw(hi); ctx.restore();
-  if(cur.over) saveHi();
+  saveHi();
   $('hi').textContent = 'BEST ' + Math.max(hi, cur.score);
   if(cur.over){
     ctx.fillStyle = 'rgba(0,0,0,.62)'; ctx.fillRect(0, H/2-62, W, 124);
