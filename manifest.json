@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T22:48:59.117Z",
+  "generated_at": "2026-12-01T22:50:04.559Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Every game is a single standalone HTML file that runs in the browser. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -1919,8 +1919,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": null,
-      "last_commit": null
+      "last_changed": "2026-12-01T22:49:59+00:00",
+      "last_commit": "49f9ec3"
     },
     {
       "id": "skyhook-run",
@@ -2632,8 +2632,8 @@
     "code": {
       "language": "HTML + CSS + JavaScript, one standalone file",
       "entry": "mini-arcade.html",
-      "size_bytes": 75175,
-      "lines": 1372,
+      "size_bytes": 80930,
+      "lines": 1431,
       "line_endings": "LF",
       "rendering": [
         "Canvas 2D"
