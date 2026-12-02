@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T06:58:29.318Z",
+  "generated_at": "2026-12-02T06:58:43.745Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Every game is a single standalone HTML file that runs in the browser. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -2622,6 +2622,12 @@
     "url": "https://games.zdstudios.network/mini-arcade.html",
     "description": "One page with several classic arcade games on a canvas. High scores are saved in the browser.",
     "games": [
+      {
+        "id": "2048",
+        "name": "2048",
+        "emoji": "🔢",
+        "description": "Merge matching tiles to reach 2048 and beyond."
+      },
       {
         "id": "snake",
         "name": "SNAKE",

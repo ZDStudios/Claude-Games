@@ -215,9 +215,12 @@ const arcadeSrc = read('mini-arcade.html');
 const arcade = [];
 {
   const body = /var GAMES = \[([\s\S]*?)\n\];/.exec(arcadeSrc);
-  const unq = s => vm.runInNewContext("'" + s + "'");
-  const re = /\{\s*id:'([^']+)',\s*name:'([^']+)',\s*em:'((?:[^'\\]|\\.)*)',\s*desc:'((?:[^'\\]|\\.)*)'/g; let m;
-  while (body && (m = re.exec(body[1]))) arcade.push({ id: m[1], name: m[2], emoji: unq(m[3]), description: unq(m[4]) });
+  const unq = (s, q) => vm.runInNewContext(q + s + q);
+  // each field may be single- or double-quoted
+  const F = n => `${n}:\\s*(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`;
+  const re = new RegExp('\\{\\s*' + F('id') + ',\\s*' + F('name') + ',\\s*' + F('em') + ',\\s*' + F('desc'), 'g'); let m;
+  const pick = (a, b) => a !== undefined ? unq(a, "'") : unq(b, '"');
+  while (body && (m = re.exec(body[1]))) arcade.push({ id: pick(m[1], m[2]), name: pick(m[3], m[4]), emoji: pick(m[5], m[6]), description: pick(m[7], m[8]) });
 }
 const arcadeAnalysis = analyse('mini-arcade.html');
 
