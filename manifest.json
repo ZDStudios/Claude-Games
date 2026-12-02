@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T06:20:48.072Z",
+  "generated_at": "2026-12-02T06:22:55.593Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Every game is a single standalone HTML file that runs in the browser. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -43,7 +43,7 @@
     "games_in_repo": 44,
     "games_total_including_external": 45,
     "suggested_by_the_public": 13,
-    "with_online_multiplayer": 18,
+    "with_online_multiplayer": 19,
     "with_local_multiplayer": 4
   },
   "games": [
@@ -528,8 +528,8 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "reefkeeper.html",
-        "size_bytes": 137442,
-        "lines": 4182,
+        "size_bytes": 139603,
+        "lines": 4200,
         "line_endings": "LF",
         "rendering": [
           "Canvas 2D"
@@ -558,7 +558,7 @@
             "host": "fonts.gstatic.com"
           }
         ],
-        "discrete_mode_integrated": false
+        "discrete_mode_integrated": true
       },
       "last_changed": "2026-05-27T12:24:01+08:00",
       "last_commit": "7c85883"
@@ -772,7 +772,7 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "monster-mosh.html",
-        "size_bytes": 243335,
+        "size_bytes": 243329,
         "lines": 3285,
         "line_endings": "mixed",
         "rendering": [
@@ -817,8 +817,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-02T13:52:39+08:00",
-      "last_commit": "01e4abc"
+      "last_changed": "2026-12-02T06:20:49+00:00",
+      "last_commit": "74cfc8d"
     },
     {
       "id": "deepdelve",
@@ -911,9 +911,9 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "golf-blitz.html",
-        "size_bytes": 235380,
-        "lines": 3330,
-        "line_endings": "CRLF",
+        "size_bytes": 237536,
+        "lines": 3348,
+        "line_endings": "mixed",
         "rendering": [
           "three.js r160"
         ],
@@ -952,7 +952,7 @@
             "host": "mp.zdstudios.network"
           }
         ],
-        "discrete_mode_integrated": false
+        "discrete_mode_integrated": true
       },
       "last_changed": "2026-12-02T09:19:55+08:00",
       "last_commit": "505f5eb"
@@ -1518,13 +1518,13 @@
       "id": "chef-shift",
       "title": "Chef Shift",
       "tagline": "Chop, Fry, Serve, Repeat",
-      "description": "A first-person 3D kitchen game. Grab ingredients, chop, fry, boil and bake, whisk up batter and plate every order before the customers lose patience — each shift gets busier.",
+      "description": "A first-person 3D kitchen game. Grab ingredients, chop, fry, boil and bake, whisk up batter and plate every order before the customers lose patience — each shift gets busier. Play solo or cook online with friends.",
       "genre": "3D / Cooking",
       "emoji": "👨‍🍳",
       "play": {
         "url": "https://games.zdstudios.network/chef-shift.html",
         "single_player": true,
-        "online_multiplayer": false,
+        "online_multiplayer": true,
         "local_multiplayer": false
       },
       "origin": {
@@ -1953,7 +1953,7 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "saltwake.html",
-        "size_bytes": 570616,
+        "size_bytes": 570613,
         "lines": 9124,
         "line_endings": "LF",
         "rendering": [
@@ -2059,7 +2059,7 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "galactic-wars.html",
-        "size_bytes": 1050369,
+        "size_bytes": 1050366,
         "lines": 8379,
         "line_endings": "LF",
         "rendering": [
@@ -2567,8 +2567,8 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "tiny-fishing.html",
-        "size_bytes": 135151,
-        "lines": 1947,
+        "size_bytes": 137321,
+        "lines": 1965,
         "line_endings": "LF",
         "rendering": [
           "Canvas 2D"
@@ -2588,7 +2588,7 @@
         "fonts_embedded": false,
         "works_offline": true,
         "external_resources": [],
-        "discrete_mode_integrated": false
+        "discrete_mode_integrated": true
       },
       "last_changed": "2026-12-02T13:38:24+08:00",
       "last_commit": "72bb0b7"
