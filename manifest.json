@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T22:50:04.559Z",
+  "generated_at": "2026-12-02T05:42:58.213Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Every game is a single standalone HTML file that runs in the browser. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -43,7 +43,7 @@
     "games_in_repo": 44,
     "games_total_including_external": 45,
     "suggested_by_the_public": 13,
-    "with_online_multiplayer": 17,
+    "with_online_multiplayer": 18,
     "with_local_multiplayer": 4
   },
   "games": [
@@ -749,13 +749,13 @@
       "id": "monster-mosh",
       "title": "Monster Mosh",
       "tagline": "Survive the Mosh Pit",
-      "description": "A 3D roguelike survivor brawler. Fight off swarms of monsters and bosses, level up and pick new moves mid-run, then spend your coins on permanent upgrades.",
+      "description": "A 3D roguelike survivor brawler. Fight off swarms of monsters and bosses, level up and pick new moves mid-run, then spend your coins on permanent upgrades — solo, or team up in online co-op with up to four players.",
       "genre": "3D / Roguelike",
       "emoji": "👾",
       "play": {
         "url": "https://games.zdstudios.network/monster-mosh.html",
         "single_player": true,
-        "online_multiplayer": false,
+        "online_multiplayer": true,
         "local_multiplayer": false
       },
       "origin": {
@@ -772,28 +772,53 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "monster-mosh.html",
-        "size_bytes": 684812,
-        "lines": 4058,
+        "size_bytes": 243144,
+        "lines": 3281,
         "line_endings": "mixed",
         "rendering": [
           "three.js r160"
         ],
         "libraries": [],
         "audio": "Web Audio API",
-        "networking": [],
-        "save_data": null,
+        "networking": [
+          "ZD Studios multiplayer server (mp.zdstudios.network)"
+        ],
+        "save_data": {
+          "storage": "browser localStorage",
+          "keys": [
+            "monstermosh_run_v1",
+            "monstermosh_save_v1"
+          ]
+        },
         "input": [
           "touch",
           "pointer-lock mouse",
           "keyboard + mouse"
         ],
-        "fonts_embedded": true,
-        "works_offline": true,
-        "external_resources": [],
+        "fonts_embedded": false,
+        "works_offline": false,
+        "external_resources": [
+          {
+            "kind": "import-map",
+            "host": "cdn.jsdelivr.net"
+          },
+          {
+            "kind": "stylesheet-or-font",
+            "host": "fonts.googleapis.com"
+          },
+          {
+            "kind": "stylesheet-or-font",
+            "host": "fonts.gstatic.com"
+          },
+          {
+            "kind": "multiplayer-server",
+            "host": "mp.zdstudios.network"
+          }
+        ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-11-11T04:04:29+00:00",
-      "last_commit": "682fcd5"
+      "last_changed": "2026-12-02T09:08:52+08:00",
+      "last_commit": "ae2e140"
     },
     {
       "id": "deepdelve",
@@ -886,9 +911,9 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "golf-blitz.html",
-        "size_bytes": 2830876,
-        "lines": 4020,
-        "line_endings": "LF",
+        "size_bytes": 235380,
+        "lines": 3330,
+        "line_endings": "CRLF",
         "rendering": [
           "three.js r160"
         ],
@@ -903,18 +928,34 @@
         "input": [
           "keyboard + mouse"
         ],
-        "fonts_embedded": true,
-        "works_offline": true,
+        "fonts_embedded": false,
+        "works_offline": false,
         "external_resources": [
+          {
+            "kind": "import-map",
+            "host": "cdn.jsdelivr.net"
+          },
+          {
+            "kind": "module-import",
+            "host": "cdn.jsdelivr.net"
+          },
+          {
+            "kind": "stylesheet-or-font",
+            "host": "fonts.googleapis.com"
+          },
+          {
+            "kind": "stylesheet-or-font",
+            "host": "fonts.gstatic.com"
+          },
           {
             "kind": "multiplayer-server",
             "host": "mp.zdstudios.network"
           }
         ],
-        "discrete_mode_integrated": true
+        "discrete_mode_integrated": false
       },
-      "last_changed": "2026-11-11T23:23:25+00:00",
-      "last_commit": "85fe111"
+      "last_changed": "2026-12-02T09:19:55+08:00",
+      "last_commit": "505f5eb"
     },
     {
       "id": "puttler",
@@ -1500,27 +1541,40 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "chef-shift.html",
-        "size_bytes": 642262,
-        "lines": 4310,
+        "size_bytes": 685453,
+        "lines": 5095,
         "line_endings": "LF",
         "rendering": [
           "three.js r187"
         ],
         "libraries": [],
         "audio": "Web Audio API",
-        "networking": [],
-        "save_data": null,
+        "networking": [
+          "ZD Studios multiplayer server (mp.zdstudios.network)"
+        ],
+        "save_data": {
+          "storage": "browser localStorage",
+          "keys": [
+            "chefshift.mpname",
+            "chefshift.save"
+          ]
+        },
         "input": [
           "pointer-lock mouse",
           "keyboard + mouse"
         ],
         "fonts_embedded": false,
         "works_offline": true,
-        "external_resources": [],
+        "external_resources": [
+          {
+            "kind": "multiplayer-server",
+            "host": "mp.zdstudios.network"
+          }
+        ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-11-10T22:55:15+00:00",
-      "last_commit": "79f8d80"
+      "last_changed": "2026-12-02T12:45:05+08:00",
+      "last_commit": "55f5f26"
     },
     {
       "id": "invade",
@@ -2513,7 +2567,7 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "tiny-fishing.html",
-        "size_bytes": 136051,
+        "size_bytes": 135151,
         "lines": 1947,
         "line_endings": "LF",
         "rendering": [
@@ -2534,10 +2588,10 @@
         "fonts_embedded": false,
         "works_offline": true,
         "external_resources": [],
-        "discrete_mode_integrated": true
+        "discrete_mode_integrated": false
       },
-      "last_changed": "2026-11-28T00:11:17+00:00",
-      "last_commit": "5b29eae"
+      "last_changed": "2026-12-02T13:38:24+08:00",
+      "last_commit": "72bb0b7"
     },
     {
       "id": "mow-town",

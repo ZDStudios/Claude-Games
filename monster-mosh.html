@@ -149,6 +149,48 @@ h2{font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:.04em;margin-bo
 #mindMsg{position:absolute;top:128px;left:14px;max-width:min(360px,70vw);font-size:13px;font-weight:800;color:var(--crust);background:var(--mauve);padding:8px 12px;border-radius:12px 12px 12px 2px;opacity:0;box-shadow:0 4px 0 #8a6cc0}
 #mindMsg.show{animation:mindpop 4s ease-out}
 @keyframes mindpop{0%{opacity:0;transform:translateX(-30px)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+.btn.coop{background:var(--teal);box-shadow:0 6px 0 #5ea89d,0 10px 24px rgba(0,0,0,.35)}
+.mppanel{width:min(560px,100%);display:flex;flex-direction:column;gap:12px}
+.mphead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mpstatus{font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--s0);color:var(--sub0)}
+.mpstatus.ok{color:var(--green)}.mpstatus.bad{color:var(--red)}.mpstatus.busy{color:var(--yellow)}
+.mplabel{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--sub0);text-transform:uppercase}
+.mpinput{font:inherit;font-size:16px;font-weight:800;padding:12px 14px;border-radius:12px;border:2px solid var(--s1);background:var(--crust);color:var(--text);width:100%;outline:none}
+.mpinput:focus{border-color:var(--teal)}
+.mpinput.code{text-transform:uppercase;letter-spacing:.3em;text-align:center;flex:1;min-width:0}
+.mpbig{width:100%;font-size:22px;padding:18px}
+.mpwide{flex:1;min-width:0}
+.mpsmall{font-size:12px;text-align:center}
+#mpHint{margin-top:4px}
+#mpLeave{align-self:center}
+.mprow{display:flex;gap:10px;align-items:stretch}
+.mpor{display:flex;align-items:center;gap:10px;color:var(--ov1);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.mpor::before,.mpor::after{content:'';flex:1;height:2px;background:var(--s0)}
+.mpnote{font-size:12px;line-height:1.5;color:var(--sub1);background:var(--s0);border-radius:10px;padding:10px 12px}
+.mperr{color:var(--red);font-size:13px;font-weight:800;min-height:1em}
+.mpcode{display:flex;justify-content:space-between;align-items:center;background:var(--crust);border:2px dashed var(--teal);border-radius:14px;padding:10px 14px}
+.mpcode b{font-size:32px;letter-spacing:.25em;color:var(--teal)}
+.mpplayers{display:flex;flex-direction:column;gap:6px}
+.mpp{display:flex;align-items:center;gap:10px;background:var(--s0);border-radius:10px;padding:8px 12px;font-size:14px}
+.mpp.me{outline:2px solid var(--teal)}
+.mpp.empty{opacity:.4;font-size:12px;justify-content:center;border:2px dashed var(--s1);background:none}
+.mpp .em{font-size:22px}.mpp .nm{flex:1;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpp .st{font-size:12px;color:var(--sub0)}.mpp .st.ok{color:var(--green)}
+.mpchars{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.mpc{font:inherit;font-size:11px;font-weight:800;color:var(--text);background:var(--s0);border:2px solid var(--s1);border-radius:10px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.mpc span{font-size:22px}.mpc.sel{border-color:var(--cc);box-shadow:0 0 0 2px var(--cc)}.mpc:disabled{opacity:.4;cursor:not-allowed}
+#countdown{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;font-size:min(40vw,260px);font-weight:800;color:var(--teal);text-shadow:0 10px 0 var(--crust);background:rgba(17,17,27,.55);pointer-events:none}
+#tags{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.ptag{position:absolute;left:0;top:0;text-align:center;font-size:12px;font-weight:800;color:var(--text);text-shadow:0 2px 0 var(--crust),0 0 4px var(--crust);white-space:nowrap}
+.ptag .pbar{width:64px;margin:3px auto 0}
+.ptag .pdown{color:var(--red);font-size:11px;margin-top:2px}
+.ptag .lu{color:var(--yellow)}
+.pbar{height:5px;background:rgba(17,17,27,.8);border-radius:3px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--green)}
+#team{display:flex;flex-direction:column;gap:4px;margin-top:4px;min-width:140px}
+#team .tm{font-size:11px;background:rgba(17,17,27,.7);border-radius:8px;padding:4px 8px}
+#team .tm.down span{color:var(--red)}#team .tm.off{opacity:.5}
+#coopchip{margin-top:4px;font-size:11px;font-weight:800;color:var(--crust);background:var(--teal);border-radius:999px;padding:2px 10px;display:inline-block}
 #lockhint{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);font-size:12px;background:rgba(17,17,27,.75);padding:6px 12px;border-radius:999px;color:var(--sub1)}
 #vignette{position:absolute;inset:0;box-shadow:inset 0 0 140px 30px rgba(243,139,168,.8);opacity:0;transition:opacity .25s}
 #lowhp{position:absolute;inset:0;box-shadow:inset 0 0 120px 10px rgba(243,139,168,.5);opacity:0;animation:pulse 1s infinite}
@@ -225,13 +267,34 @@ h2{font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:.04em;margin-bo
   #hudtop{top:22px}
 }
 </style>
+<!-- Multiplayer SDK (global `Multiplayer`). If it fails to load, single player still works. -->
+<script src="https://mp.zdstudios.network/sdk.js" defer></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
+<script data-zd-discreet>/* Discrete Mode: follows the switch on the game library page (shared browser storage) */
+(function(){var FAKE="Fisheries & Resource Economics | Learning Hub",ICON="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232f6fed%22/%3E%3Cpath%20d%3D%22M14%2018h16c3%200%205%202%205%205v23c0-3-2-5-5-5H14zM50%2018H34c-3%200-5%202-5%205v23c0-3%202-5%205-5h16z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E",KEY="zd.discreet",real=null,made=null,saved=[],busy=false;
+function on(){try{return localStorage.getItem(KEY)==="1";}catch(e){return false;}}
+function links(){return document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]');}
+function apply(){if(busy)return;busy=true;try{var d=on();
+ if(d){if(document.title!==FAKE){real=document.title;document.title=FAKE;}
+  var ls=links(),i;if(!saved.length&&ls.length){for(i=0;i<ls.length;i++){if(!ls[i].hasAttribute("data-zd")){saved.push([ls[i],ls[i].getAttribute("href")]);}}}
+  for(i=0;i<ls.length;i++){if(ls[i]!==made){ls[i].setAttribute("href",ICON);ls[i].removeAttribute("type");}}
+  if(!ls.length&&!made&&document.head){made=document.createElement("link");made.rel="icon";made.setAttribute("data-zd","1");made.href=ICON;document.head.appendChild(made);}
+ }else{if(real!==null&&document.title===FAKE){document.title=real;}real=null;
+  for(var j=0;j<saved.length;j++){if(saved[j][1]===null)saved[j][0].removeAttribute("href");else saved[j][0].setAttribute("href",saved[j][1]);}saved=[];
+  if(made&&made.parentNode){made.parentNode.removeChild(made);}made=null;}
+}catch(e){}busy=false;}
+apply();
+document.addEventListener("DOMContentLoaded",function(){apply();var t=document.querySelector("title");if(t&&window.MutationObserver){new MutationObserver(apply).observe(t,{childList:true,characterData:true,subtree:true});}});
+window.addEventListener("storage",function(e){if(e.key===KEY||e.key===null)apply();});
+window.addEventListener("pageshow",apply);document.addEventListener("visibilitychange",apply);window.addEventListener("focus",apply);
+})();</script>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="dmglayer"></div>
+<div id="tags"></div>
 
 <!-- ===================== HUD ===================== -->
 <div id="hud" class="hidden">
@@ -239,8 +302,8 @@ h2{font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:.04em;margin-bo
   <div id="xpbar"><div id="xpfill"></div><div id="lvl">LV 1</div></div>
   <div id="hudtop">
     <div class="hpbar"><div id="hpghost"></div><div id="hpfill"></div><div id="hptxt">100 / 100</div></div>
-    <div id="timerbox"><div id="timer">00:00</div><div id="tprog"><i></i></div></div>
-    <div id="counters"><div>💀 <span id="kills">0</span></div><div style="color:var(--yellow)">🪙 <span id="coinc">0</span></div></div>
+    <div id="timerbox"><div id="timer">00:00</div><div id="tprog"><i></i></div><div id="coopchip" class="hidden"></div></div>
+    <div id="counters"><div>💀 <span id="kills">0</span></div><div style="color:var(--yellow)">🪙 <span id="coinc">0</span></div><div id="team"></div></div>
   </div>
   <div id="bossbar" class="hidden"><div id="bossname">BOSS</div><div class="bbar"><div id="bossfill"></div></div></div>
   <div id="banner"></div>
@@ -266,6 +329,7 @@ h2{font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:.04em;margin-bo
   <div class="btns">
     <button class="btn green hidden" id="bCont">⏵ Continue</button>
     <button class="btn" id="bPlay">▶ Play</button>
+    <button class="btn coop" id="bCoop">👥 Co-op online</button>
     <button class="btn peach" id="bShop">🛒 Upgrades</button>
     <button class="btn alt" id="bHow">❔ How to play</button>
     <button class="btn alt" id="bSet">⚙ Settings</button>
@@ -300,6 +364,7 @@ h2{font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:.04em;margin-bo
     <p>⭐ Glowing elites hit harder and drop loot. A mini-boss crashes in at 5:00. Telegraphed attacks show red on the ground: get out, or jump over shockwaves.</p><br>
     <p>🧠 The <b style="color:var(--mauve)">Pit Mind</b> watches you. Every few seconds it reads your build (brawler, projectile spammer, kiter, tank…) and how easily you're winning. The more you dominate, the higher its <b>THREAT</b> climbs: tougher, faster, more numerous monsters, plus counter-squads built to beat your build. Threat never drops below a floor that rises over time.</p><br>
     <p>👾 29 monster types, including shell-armored Shellbys, gem-eating Gobblers, burrowing bugs, healers, snipers, mortars and magnets.</p><br>
+    <p>👥 <b>Co-op online</b>: Quick Play with strangers, or create a private room and share the code. Up to 4 players. Each extra player multiplies the monsters (×2, ×3, ×4). XP is shared; stand next to a downed friend for 3 seconds to revive them.</p><br>
     <p>🪙 Coins unlock new monsters and permanent upgrades.</p><br>
     <button class="btn alt" id="howBack">◀ Back</button>
   </div>
@@ -312,6 +377,35 @@ h2{font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:.04em;margin-bo
   </div>
 </div>
 
+<div class="screen dim hidden" id="mpscreen">
+  <div class="panel mppanel">
+    <div class="mphead"><h2 style="margin:0">👥 Co-op</h2><span id="mpStatus" class="mpstatus">Offline</span></div>
+    <div id="mpOut">
+      <label class="mplabel" for="mpName">Your name</label>
+      <input id="mpName" class="mpinput" maxlength="16" autocomplete="off" spellcheck="false">
+      <button class="btn coop mpbig" id="mpQuick">⚡ Quick Play</button>
+      <div class="muted mpsmall">Jumps into a public room with other players (up to 4).</div>
+      <div class="mpor"><span>or play with friends</span></div>
+      <button class="btn alt mpwide" id="mpCreate">➕ Create a private room</button>
+      <div class="mprow"><input id="mpCode" class="mpinput code" maxlength="6" placeholder="ROOM CODE" autocomplete="off" spellcheck="false"><button class="btn peach" id="mpJoin">🔑 Join</button></div>
+      <div class="mpnote">⚠ Harder together: every extra player multiplies the monsters. 2 players = <b>×2</b>, 3 = <b>×3</b>, 4 = <b>×4</b>. Bosses get that much more HP too.</div>
+    </div>
+    <div id="mpIn" class="hidden">
+      <div class="mpcode"><div><div class="mplabel" id="mpRoomKind">Room</div><b id="mpRoomCode">------</b></div><button class="btn small alt" id="mpCopy">📋 Copy</button></div>
+      <div id="mpPlayers" class="mpplayers"></div>
+      <div class="mplabel">Your monster</div>
+      <div id="mpChars" class="mpchars"></div>
+      <div id="mpDiff" class="mpnote"></div>
+      <div class="mprow"><button class="btn green mpwide" id="mpReady">✋ I'm ready</button><button class="btn coop mpwide" id="mpStart">▶ Start run</button></div>
+      <div id="mpHint" class="muted mpsmall"></div>
+      <button class="btn alt small" id="mpLeave">🚪 Leave room</button>
+    </div>
+    <div id="mpErr" class="mperr"></div>
+    <button class="btn alt small" id="mpBack">◀ Back to menu</button>
+  </div>
+</div>
+<div id="countdown" class="hidden">3</div>
+
 <div class="screen dim hidden" id="levelup">
   <h2>LEVEL UP!</h2>
   <div id="cards"></div>
@@ -320,6 +414,7 @@ h2{font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:.04em;margin-bo
 
 <div class="screen dim hidden" id="pause">
   <h2>PAUSED</h2>
+  <div id="pauseNote" class="mperr" style="margin-bottom:10px"></div>
   <div class="pgrid">
     <div class="panel col"><b>Your build</b><div class="buildlist" id="pBuild"></div><b>Stats</b><div class="buildlist" id="pStats"></div></div>
     <div class="panel col"><b>Settings</b><div id="setPause"></div>
@@ -387,6 +482,7 @@ function loadSave() {
   return d;
 }
 const SAVE = loadSave();
+if (!SAVE.mpName) SAVE.mpName = 'Mosher' + Math.floor(100 + Math.random() * 900);
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); } catch (e) { /* storage blocked */ } }
 
 /* =====================================================================
@@ -1234,7 +1330,7 @@ const cam = { yaw: 0, pitch: 0.5, dist: 13, fx: 0, fy: 0, fz: 0, shake: 0 };
 const later = (t, fn) => timers.push({ t, fn });
 const shake = a => { cam.shake = Math.min(1, Math.max(cam.shake, a)); };
 const hpScale = () => { const t = RUN ? RUN.t : 0; return (1 + t / 60 * 0.35 + Math.pow(t / 300, 2) * 0.8) * (RUN && RUN.dir ? RUN.dir.hpMul : 1); };
-const dmgScale = () => (1 + (RUN ? RUN.t : 0) / 600 * 1.1) * (RUN && RUN.dir ? RUN.dir.dmgMul : 1);
+const dmgScale = () => (1 + (RUN ? RUN.t : 0) / 600 * 1.1) * (RUN && RUN.dir ? RUN.dir.dmgMul : 1) * (1 + (coopN() - 1) * 0.2);
 const xpNeed = l => Math.floor(3 + l * 3.5 + Math.pow(l, 1.6) * 0.7);
 
 /* ---------- Particles (struct-of-arrays pool) ---------- */
@@ -1266,7 +1362,7 @@ function updateParticles(dt) {
 /* ---------- FX helpers ---------- */
 const fxRing = (x, y, z, r0, r1, dur, col) => fx.rings.push({ x, y, z, r0, r1, t: 0, dur, col });
 const fxBeam = (ax, ay, az, bx, by, bz, w, dur, col) => fx.beams.push({ ax, ay, az, bx, by, bz, w, t: 0, dur, col });
-const tele = o => { o.t = 0; teles.push(o); return o; };
+const tele = o => { o.t = 0; teles.push(o); netEv(['t', o.shape, r1(o.x), r1(o.z), o.r || 0, o.w || 0, o.len || 0, r2(o.yaw || 0), o.dur]); return o; };
 
 /* =====================================================================
    13. SPATIAL GRID — fast "who is near this point" for 300+ enemies
@@ -1324,17 +1420,20 @@ function hurtEnemy(e, base, src, o = {}) {
   e.hp -= dmg; e.flash = 0.1; e.lastHit = RUN.t;
   RUN.dmgBy[src] = (RUN.dmgBy[src] || 0) + dmg;
   if (src !== 'env') RUN.dir.dmgWin += dmg;
+  let kbx = 0, kbz = 0;
   if (o.kb && o.fx !== undefined) {
-    const dx = e.x - o.fx, dz = e.z - o.fz, d = Math.hypot(dx, dz) || 1, k = o.kb * (1 - (e.kr || 0));
-    e.kx += dx / d * k; e.kz += dz / d * k;
+    const dx = e.x - o.fx, dz = e.z - o.fz, d = Math.hypot(dx, dz) || 1;
+    kbx = dx / d * o.kb; kbz = dz / d * o.kb;
+    e.kx += kbx * (1 - (e.kr || 0)); e.kz += kbz * (1 - (e.kr || 0));
   }
+  if (isClient()) NET.hq.push([e.sid, Math.round(dmg), r1(kbx), r1(kbz)]);   // co-op client: the host applies it for real
   popNum(e.x, e.y + (e.boss ? 7 : 1.7 * e.scale + (e.T.fly || 0)), e.z, Math.round(dmg), crit ? 'crit' : (o.small ? 'sm' : ''));
   sfx('hit');
-  if (e.hp <= 0) killEnemy(e);
+  if (e.hp <= 0) { if (isClient()) predictKill(e); else killEnemy(e); }
 }
 function killEnemy(e) {
   if (e.dead) return;
-  e.dead = true; RUN.kills++; RUN.dir.killsWin++;
+  e.dead = true; RUN.kills++; RUN.dir.killsWin++; netEv(['k', e.sid]);
   if (e.boss) return bossDeath(e);
   const T = e.T;
   emit(e.x, 0.8 * e.scale + (T.fly || 0), e.z, e.elite ? 30 : 10, T.pcol, 9, 0.28 * e.scale, 0.6, 18);
@@ -1352,21 +1451,30 @@ function killEnemy(e) {
   }
   if (T.split) for (let k = 0; k < 2; k++) { const s = spawnEnemy('splitling', e.x + rand(-0.8, 0.8), e.z + rand(-0.8, 0.8), false); s.spawnT = 0.6; s.kx = rand(-7, 7); s.kz = rand(-7, 7); }
   if (T.ai === 'boom') { const x = e.x, z = e.z; later(0.08, () => explosion(x, z, 3.4, 22 * hpScale(), 0)); }
-  if (T.spikes) { const n = T.spikes + (e.elite ? 6 : 0), off = rand(TAU); for (let k = 0; k < n; k++) { const an = off + k / n * TAU; ebullets.push({ x: e.x, y: 1.0, z: e.z, vx: Math.sin(an) * 9, vz: Math.cos(an) * 9, r: 0.3, dmg: e.dmg, life: 2.2 }); } sfx('spit'); }
+  if (T.spikes) { const n = T.spikes + (e.elite ? 6 : 0), off = rand(TAU); for (let k = 0; k < n; k++) { const an = off + k / n * TAU; addEB({ x: e.x, y: 1.0, z: e.z, vx: Math.sin(an) * 9, vz: Math.cos(an) * 9, r: 0.3, dmg: e.dmg, life: 2.2 }); } sfx('spit'); }
   if (e.ate) dropGem(e.x, e.z, e.ate);   // a Gobbler coughs up every gem it swallowed
 }
 function explosion(x, z, r, dmgEnemies, dmgPlayer) {
   fxRing(x, 0.3, z, 0.4, r, 0.35, COL.orange); fxRing(x, 0.3, z, 0.2, r * 0.6, 0.25, COL.yellow);
   emit(x, 0.8, z, 22, COL.orange, 12, 0.35, 0.55, 10); emit(x, 0.8, z, 10, COL.dark, 6, 0.45, 0.8, 4);
   sfx('explode'); shake(0.18);
+  netEv(['e', r1(x), r1(z), r1(r), Math.round(dmgPlayer)]);
   if (dmgEnemies > 0) queryRadius(x, z, r, e => hurtEnemy(e, dmgEnemies, 'env', { kb: 12, fx: x, fz: z }));
-  if (dmgPlayer > 0 && Math.hypot(P.x - x, P.z - z) < r + 0.5 && P.y < 2) hurtPlayer(dmgPlayer);
+  if (dmgPlayer > 0) hurtPlayersAt(x, z, r + 0.5, dmgPlayer, 2, false);
 }
 function dropGem(x, z, v) {
-  if (RUN.gemCount > 320) { for (let k = 0; k < 4; k++) { const g = drops[Math.floor(Math.random() * drops.length)]; if (g && g.kind === 'gem') { g.v += v; return; } } }
-  drops.push({ kind: 'gem', x, z, v, y: 0.6, vy: 4, mag: false, spd: 0, t: rand(0, 6) }); RUN.gemCount++;
+  if (RUN.gemCount > 320) {
+    if (NET.inRun) { gainXP(v); netEv(['x', r2(v)]); return; }   // co-op: too many gems, just hand the XP to everyone
+    for (let k = 0; k < 4; k++) { const g = drops[Math.floor(Math.random() * drops.length)]; if (g && g.kind === 'gem') { g.v += v; return; } }
+  }
+  dropItem('gem', x, z, v);
 }
-function dropItem(kind, x, z, v = 1) { drops.push({ kind, x, z, v, y: 0.6, vy: 6, mag: false, spd: 0, t: rand(0, 6) }); }
+function dropItem(kind, x, z, v = 1) {
+  const d = { kind, x, z, v, y: 0.6, vy: kind === 'gem' ? 4 : 6, mag: false, spd: 0, t: rand(0, 6) };
+  if (kind === 'gem') RUN.gemCount++;
+  if (NET.inRun) { d.id = NET.pfx + ':' + (++NET.did); netEv(['g', d.id, kind, r1(x), r1(z), r2(v)]); }
+  drops.push(d);
+}
 
 /* =====================================================================
    15. PLAYER
@@ -1402,7 +1510,8 @@ function hurtPlayer(amount) {
       RUN.revives--; P.hp = S.maxHp * 0.5; P.invuln = 2.5;
       banner('💖 SECOND WIND!', 'var(--pink)'); sfx('heal');
       fxRing(P.x, 0.3, P.z, 0.5, 9, 0.6, COL.pink); queryRadius(P.x, P.z, 9, e => { e.kx += (e.x - P.x) * 3; e.kz += (e.z - P.z) * 3; });
-    } else { clearRunSave(); P.hp = 0; P.dead = true; RUN.endT = 1.8; RUN.victory = false; banner('MOSHED!', 'var(--red)'); sfx('defeat'); unlockPointer(); }
+    } else if (NET.inRun) { P.hp = 0; P.dead = true; banner('DOWNED!', 'var(--red)', 'stay close: a teammate can revive you'); sfx('defeat'); }
+    else { clearRunSave(); P.hp = 0; P.dead = true; RUN.endT = 1.8; RUN.victory = false; banner('MOSHED!', 'var(--red)'); sfx('defeat'); unlockPointer(); }
   }
 }
 function healPlayer(v) {
@@ -1472,12 +1581,14 @@ function spawnEnemy(type, x, z, elite = false) {
     maxHp: T.hp * hm * (elite ? 7 : 1), speed: T.speed * rand(0.92, 1.08) * (elite ? 1.05 : 1), dmg: T.dmg * dmgScale() * (elite ? 1.5 : 1),
     scale: T.scale * (elite ? 1.5 : 1), r: T.r * (elite ? 1.5 : 1), kx: 0, kz: 0, kr: T.kr || 0, flash: 0, slowT: 0, stunT: 0, spawnT: 0,
     t: rand(0, 10), state: 0, timer: rand(1, 3), dirX: 0, dirZ: 0, cdBlade: 0, cdBoom: 0, yaw: rand(TAU), wob: 0,
-    hidden: false, ate: 0, lastHit: -9, hasteT: 0, spin: rand(TAU), tx: 0, tz: 0, gem: null, gemT: 0, pulse: 0 });
+    hidden: false, ate: 0, lastHit: -9, hasteT: 0, spin: rand(TAU), tx: 0, tz: 0, gem: null, gemT: 0, pulse: 0,
+    tgt: null, tgtUntil: 0, sentSt: 0, sentSl: 0, nx: undefined, nz: undefined, ny: 0, nyaw: undefined });
   e.hp = e.maxHp;
   enemies.push(e); return e;
 }
 function spawnPos(min, max) {
-  for (let i = 0; i < 10; i++) { const a = rand(TAU), r = rand(min, max), x = P.x + Math.cos(a) * r, z = P.z + Math.sin(a) * r; if (x * x + z * z < (AR - 3) * (AR - 3)) return { x, z }; }
+  const A = netAnchor();
+  for (let i = 0; i < 10; i++) { const a = rand(TAU), r = rand(min, max), x = A.x + Math.cos(a) * r, z = A.z + Math.sin(a) * r; if (x * x + z * z < (AR - 3) * (AR - 3)) return { x, z }; }
   const a = rand(TAU); return { x: Math.cos(a) * (AR - 4), z: Math.sin(a) * (AR - 4) };
 }
 function spawnRandom() {
@@ -1490,13 +1601,14 @@ function spawnRandom() {
     if (t < T.unlock && !(boost[k] && counterAvailable(k))) continue;
     opts.push({ k, w: (k === 'blobby' ? Math.max(3, 10 - t / 40) : T.w) * (1 + (boost[k] || 0)) });
   }
-  const elite = t > 60 && Math.random() < 0.012 + t / 600 * 0.035 + D.eliteAdd;
+  const elite = t > 60 && Math.random() < 0.012 + t / 600 * 0.035 + D.eliteAdd + (coopN() - 1) * 0.01;
   const p = spawnPos(34, 44); spawnEnemy(weighted(opts).k, p.x, p.z, elite);
 }
 function swarmRing() {
   const t = RUN.t, n = 14 + Math.floor(t / 20), type = t < 150 ? pick(['zipper', 'snaplet']) : pick(['zipper', 'blobby', 'splitling', 'snaplet']);
-  for (let i = 0; i < n; i++) { const a = i / n * TAU, x = P.x + Math.cos(a) * 22, z = P.z + Math.sin(a) * 22; if (x * x + z * z < (AR - 2) * (AR - 2)) spawnEnemy(type, x, z, false); }
-  banner('SWARM INCOMING!', 'var(--pink)', 'they came from every side');
+  const A = netAnchor();
+  for (let i = 0; i < n; i++) { const a = i / n * TAU, x = A.x + Math.cos(a) * 22, z = A.z + Math.sin(a) * 22; if (x * x + z * z < (AR - 2) * (AR - 2)) spawnEnemy(type, x, z, false); }
+  netBanner('SWARM INCOMING!', 'var(--pink)', 'they came from every side');
 }
 const FLAVOR = ['the pit is warming up', 'they smell your snacks', 'bigger, angrier, louder', 'the crowd goes wild', 'halfway to glory', 'no one leaves the pit', 'they brought friends', 'it is getting loud in here', 'one more minute!'];
 function directorUpdate(dt) {
@@ -1510,12 +1622,12 @@ function directorUpdate(dt) {
   while (RUN.spawnAcc >= 1) { RUN.spawnAcc -= 1; if (alive < cap) { spawnRandom(); alive++; } }
   if (t >= RUN.nextSwarm) { RUN.nextSwarm += 65; swarmRing(); }
   const min = Math.floor(t / 60);
-  if (min > RUN.lastMin && min < 10) { RUN.lastMin = min; if (min !== 5) banner('MINUTE ' + min, 'var(--lav)', FLAVOR[min - 1] || ''); }
-  if (P.char === 'dice') { RUN.diceT -= dt; if (RUN.diceT <= 0) { RUN.diceT = 90; diceRoll(); } }
+  if (min > RUN.lastMin && min < 10) { RUN.lastMin = min; if (min !== 5) netBanner('MINUTE ' + min, 'var(--lav)', FLAVOR[min - 1] || ''); }
 }
 function updateEnemies(dt) {
   for (let i = 0; i < enemies.length; i++) {
     const e = enemies[i]; if (e.dead) continue;
+    if (NET.inRun) P = pickTarget(e);   // co-op: AI below reads P as "the player I'm chasing"
     if (e.boss) { updateBoss(e, dt); continue; }
     const T = e.T;
     e.t += dt; if (e.spawnT < 1) e.spawnT = Math.min(1, e.spawnT + dt * 3);
@@ -1533,7 +1645,7 @@ function updateEnemies(dt) {
         if (e.timer <= 0) {
           e.timer = rand(2.4, 3.2);
           if (e.state === 1 && e.stunT <= 0) { const n = e.elite ? 3 : 1, base = Math.atan2(dx, dz);
-            for (let k = 0; k < n; k++) { const an = base + (k - (n - 1) / 2) * 0.25; ebullets.push({ x: e.x, y: 1.5, z: e.z, vx: Math.sin(an) * 11, vz: Math.cos(an) * 11, r: 0.38, dmg: e.dmg * 1.2, life: 3.5 }); }
+            for (let k = 0; k < n; k++) { const an = base + (k - (n - 1) / 2) * 0.25; addEB({ x: e.x, y: 1.5, z: e.z, vx: Math.sin(an) * 11, vz: Math.cos(an) * 11, r: 0.38, dmg: e.dmg * 1.2, life: 3.5 }); }
             sfx('spit'); }
           e.state = 0;
         }
@@ -1580,13 +1692,9 @@ function updateEnemies(dt) {
           if (d2 < rr * rr && d2 > 1e-6) { const dd = Math.sqrt(d2), k = Math.min(0.5, (rr - dd) / dd * 0.5); e.x += ddx * k; e.z += ddz * k; c++; }
         }
     resolveProps(e, e.r * 0.8); clampArena(e, e.r);
-    // Contact with player
-    const pdx = e.x - P.x, pdz = e.z - P.z, pd = Math.hypot(pdx, pdz), touchR = e.r + 0.55;
-    if (pd < touchR && e.spawnT >= 0.5 && !e.hidden) {
-      if (P.y < 1.1 * e.scale + (T.fly || 0) * 0.7) { if (T.chill && P.invuln <= 0) { P.slowT = 2.2; emit(P.x, 1, P.z, 10, COL.sky, 5, 0.2, 0.5); } hurtPlayer(e.dmg); }
-      if (pd > 0.01) { const k = (touchR - pd) / pd * 0.6; e.x += pdx * k; e.z += pdz * k; }
-    }
+    contactCheck(e);   // contact with the local player (teammates test their own)
   }
+  P = LP || P;
 }
 function compactEnemies() {
   let w = 0;
@@ -1608,7 +1716,7 @@ function specialAI(e, dt, d, nx, nz, spd) {
   const busy = e.stunT > 0;
   switch (e.T.ai) {
     case 'trail':     // Puffshroom: leaves poison puddles behind
-      e.timer -= dt; if (e.timer <= 0) { e.timer = 1.5; if (hazards.length > 80) hazards.shift(); hazards.push({ x: e.x, z: e.z, r: 1.9 * e.scale, life: 5, max: 5, dmg: e.dmg }); }
+      e.timer -= dt; if (e.timer <= 0) { e.timer = 1.5; if (hazards.length > 80) hazards.shift(); addHaz({ x: e.x, z: e.z, r: 1.9 * e.scale, life: 5, max: 5, dmg: e.dmg }); }
       break;
     case 'heal':      // Medimoss: hangs back and heals everything around it
       keepRange(o, d, nx, nz, 7, 11);
@@ -1627,14 +1735,14 @@ function specialAI(e, dt, d, nx, nz, spd) {
         if (e.timer <= 0 || d < 1.2) { e.state = 2; e.timer = 0.7; tele({ shape: 'circle', x: e.x, z: e.z, r: 2.5, dur: 0.7 }); } }
       else { o.spd = 0; e.timer -= dt;
         if (e.timer <= 0) { e.hidden = false; e.state = 0; e.timer = rand(4, 6); emit(e.x, 0.5, e.z, 20, COL.dust, 10, 0.4, 0.6); sfx('slam'); shake(0.1);
-          if (Math.hypot(P.x - e.x, P.z - e.z) < 2.7 && P.y < 1.2) hurtPlayer(e.dmg * 1.3); } }
+          hurtPlayersAt(e.x, e.z, 2.7, e.dmg * 1.3, 1.2); } }
       break;
     case 'leap':      // Hopscotch: marks where you stand, then belly-flops onto it
       if (e.state === 0) { e.timer -= dt; if (e.timer <= 0 && d < 15 && !busy) { e.state = 1; e.timer = 0.6; e.tx = P.x; e.tz = P.z; e.sx = e.x; e.sz = e.z; tele({ shape: 'circle', x: P.x, z: P.z, r: 2.5, dur: 1.1 }); } }
       else if (e.state === 1) { o.spd = 0; e.wob = Math.sin(e.t * 50) * 0.1; e.timer -= dt; if (e.timer <= 0) { e.state = 2; e.timer = 0.5; sfx('jump'); } }
       else { o.spd = 0; e.timer -= dt; const p = 1 - Math.max(0, e.timer) / 0.5; e.x = lerp(e.sx, e.tx, p); e.z = lerp(e.sz, e.tz, p); e.y = Math.sin(p * Math.PI) * 5;
         if (e.timer <= 0) { e.y = 0; e.state = 0; e.timer = rand(2.5, 3.5); emit(e.x, 0.3, e.z, 14, COL.dust, 7, 0.3, 0.5); fxRing(e.x, 0.2, e.z, 0.4, 2.6, 0.3, COL.green); sfx('slam');
-          if (Math.hypot(P.x - e.x, P.z - e.z) < 2.7 && P.y < 1.2) hurtPlayer(e.dmg * 1.2); } }
+          hurtPlayersAt(e.x, e.z, 2.7, e.dmg * 1.2, 1.2); } }
       if (e.state) { o.mx = e.tx - e.x; o.mz = e.tz - e.z; }
       break;
     case 'mortar':    // Lobbo: lobs shells at where you are standing
@@ -1642,13 +1750,13 @@ function specialAI(e, dt, d, nx, nz, spd) {
       e.timer -= dt;
       if (e.timer <= 0 && d < 30 && !busy) { e.timer = rand(3.2, 4.2); e.pulse = 0.3;
         const tx = P.x + rand(-1, 1), tz = P.z + rand(-1, 1), r = 2.6 * (e.elite ? 1.3 : 1);
-        tele({ shape: 'circle', x: tx, z: tz, r, dur: 1.3 }); lobs.push({ sx: e.x, sz: e.z, tx, tz, t: 0, dur: 1.3, r, dmg: e.dmg }); sfx('spit'); }
+        tele({ shape: 'circle', x: tx, z: tz, r, dur: 1.3 }); addLob({ sx: e.x, sz: e.z, tx, tz, t: 0, dur: 1.3, r, dmg: e.dmg }); sfx('spit'); }
       break;
     case 'sniper':    // Eyestalk: long laser sight, then a very fast shot
       keepRange(o, d, nx, nz, 16, 26);
       if (e.state === 0) { e.timer -= dt; if (e.timer <= 0 && d < 34 && !busy) { e.state = 1; e.timer = 1.0; e.dirX = nx; e.dirZ = nz; tele({ shape: 'rect', x: e.x, z: e.z, yaw: Math.atan2(nx, nz), w: 0.9, len: 40, dur: 1.0 }); } }
       else { o.spd = 0; o.mx = e.dirX; o.mz = e.dirZ; e.timer -= dt;
-        if (e.timer <= 0) { e.state = 0; e.timer = rand(3.5, 4.5); ebullets.push({ x: e.x, y: 1.4, z: e.z, vx: e.dirX * 44, vz: e.dirZ * 44, r: 0.45, dmg: e.dmg, life: 1.0 }); sfx('zap'); } }
+        if (e.timer <= 0) { e.state = 0; e.timer = rand(3.5, 4.5); addEB({ x: e.x, y: 1.4, z: e.z, vx: e.dirX * 44, vz: e.dirZ * 44, r: 0.45, dmg: e.dmg, life: 1.0 }); sfx('zap'); } }
       break;
     case 'drum':      // Thumpkin: war drum hastes every monster nearby
       e.timer -= dt; if (e.timer <= 0) { e.timer = 0.6; e.pulse = 0.25; queryRadius(e.x, e.z, 8, m => { if (m !== e && !m.boss) m.hasteT = 1.0; }); }
@@ -1678,7 +1786,7 @@ function specialAI(e, dt, d, nx, nz, spd) {
       const g = e.gem;
       if (g) { const gx = g.x - e.x, gz = g.z - e.z, gd = Math.hypot(gx, gz) || 1; o.mx = gx / gd; o.mz = gz / gd; o.spd *= 1.2;
         if (gd < 1.2 + e.r * 0.5) { const idx = drops.indexOf(g);
-          if (idx >= 0) { drops[idx] = drops[drops.length - 1]; drops.pop(); RUN.gemCount--; e.ate += g.v; e.scale = Math.min(e.T.scale * (e.elite ? 1.5 : 1) * 1.8, e.scale * 1.025); e.maxHp += 3; e.hp += 3; e.pulse = 0.2; }
+          if (idx >= 0) { drops[idx] = drops[drops.length - 1]; drops.pop(); RUN.gemCount--; e.ate += g.v; if (g.id) netEv(['r', g.id]); e.scale = Math.min(e.T.scale * (e.elite ? 1.5 : 1) * 1.8, e.scale * 1.025); e.maxHp += 3; e.hp += 3; e.pulse = 0.2; }
           e.gem = null; e.gemT = 0; } }
       break;
     }
@@ -1690,7 +1798,7 @@ function specialAI(e, dt, d, nx, nz, spd) {
     case 'spinner':   // Whirligig: plants itself and sprays a bullet spiral
       if (e.state === 0) { keepRange(o, d, nx, nz, 10, 16); e.timer -= dt; if (e.timer <= 0 && d < 26 && !busy) { e.state = 1; e.timer = 2.2; e.fireT = 0; } }
       else { o.spd = 0; e.timer -= dt; e.spin += dt * 2.6; e.fireT = (e.fireT || 0) - dt;
-        if (e.fireT <= 0) { e.fireT = 0.14; for (let k = 0; k < 2; k++) { const an = e.spin + k * Math.PI; ebullets.push({ x: e.x, y: 1.0, z: e.z, vx: Math.sin(an) * 7.5, vz: Math.cos(an) * 7.5, r: 0.4, dmg: e.dmg * 0.7, life: 6 }); } sfx('spit'); }
+        if (e.fireT <= 0) { e.fireT = 0.14; for (let k = 0; k < 2; k++) { const an = e.spin + k * Math.PI; addEB({ x: e.x, y: 1.0, z: e.z, vx: Math.sin(an) * 7.5, vz: Math.cos(an) * 7.5, r: 0.4, dmg: e.dmg * 0.7, life: 6 }); } sfx('spit'); }
         if (e.timer <= 0) { e.state = 0; e.timer = rand(3.5, 5); } }
       break;
   }
@@ -1706,7 +1814,7 @@ function updateHazards(dt) {
   }
   for (let i = lobs.length - 1; i >= 0; i--) {
     const l = lobs[i]; l.t += dt;
-    if (l.t >= l.dur) { lobs.splice(i, 1); explosion(l.tx, l.tz, l.r, 0, 0); if (Math.hypot(P.x - l.tx, P.z - l.tz) < l.r + 0.4 && P.y < 1.5) hurtPlayer(l.dmg); }
+    if (l.t >= l.dur) { lobs.splice(i, 1); if (!l.nod) explosion(l.tx, l.tz, l.r, 0, l.dmg); }   // nod: a client's copy (the host's explosion event does the damage)
   }
 }
 
@@ -1744,8 +1852,9 @@ const mindFloor = t => 1 + t / 300 * 0.5;            // threat can never fall be
 const mindCeil = t => 1.6 + t / 60 * 0.65;           // ...and cannot rise faster than this (4.9 at 5:00, 8.1 at 10:00)
 const expectedLevel = t => 1 + t / 28;
 const counterAvailable = k => RUN.t >= Math.min(ETYPES[k].unlock * 0.6, 150) && RUN.t >= 60;
-const spawnRate = () => (1.15 + RUN.t * 0.02) * (bosses.length ? 0.45 : 1) * RUN.dir.rateMul;
-const spawnCap = () => Math.min(420, 40 + RUN.t * 0.6 + RUN.dir.capAdd);
+// co-op: N players = N times the spawns ("double as hard with double the people")
+const spawnRate = () => (1.15 + RUN.t * 0.02) * (bosses.length ? 0.45 : 1) * RUN.dir.rateMul * coopN();
+const spawnCap = () => Math.min(NET.inRun ? 480 : 420, (40 + RUN.t * 0.6 + RUN.dir.capAdd) * Math.pow(coopN(), 0.6));
 function applyHeat(D) {
   const h = D.heat;
   D.hpMul = 1 + (h - 1) * 0.7; D.dmgMul = 1 + (h - 1) * 0.15; D.rateMul = Math.min(2.4, 1 + (h - 1) * 0.3);
@@ -1776,16 +1885,16 @@ function mindEvaluate(D) {
   D.mood = dom > 0.5 ? 'you are dominating' : dom > 0.15 ? 'you are comfortable' : dom > -0.3 ? 'you are under pressure' : 'you are struggling';
   D.dmgWin = D.takenWin = D.killsWin = 0;
 }
-function mindSay(text) { const el = $('mindMsg'); el.classList.remove('show'); void el.offsetWidth; el.textContent = '🧠 “' + text + '”'; el.classList.add('show'); sfx('teleport'); }
+function mindSay(text) { netEv(['m', text]); const el = $('mindMsg'); el.classList.remove('show'); void el.offsetWidth; el.textContent = '🧠 “' + text + '”'; el.classList.add('show'); sfx('teleport'); }
 function sendSquad() {
   const D = RUN.dir, read = D.reads[0];
   const ahead = D.heat - mindFloor(RUN.t) > 0.3;
   let pool = read && ahead ? COUNTERS[read[0]].types.filter(counterAvailable) : [], say;
   if (pool.length) say = pick(COUNTERS[read[0]].say);
   else { pool = Object.keys(ETYPES).filter(k => ETYPES[k].w > 0 && RUN.t >= ETYPES[k].unlock); say = pick(MIND_GENERIC); }
-  const n = Math.min(12, 2 + Math.floor(D.heat * 1.2)), base = P.face;
+  const A = netAnchor(), n = Math.min(12, 2 + Math.floor(D.heat * 1.2)) * coopN(), base = A.face || 0;
   for (let i = 0; i < n; i++) {
-    const a = base + (i - (n - 1) / 2) * 0.16, r = rand(20, 26), p = { x: P.x + Math.sin(a) * r, z: P.z + Math.cos(a) * r };
+    const a = base + (i - (n - 1) / 2) * 0.16, r = rand(20, 26), p = { x: A.x + Math.sin(a) * r, z: A.z + Math.cos(a) * r };
     clampArena(p, 2); spawnEnemy(pick(pool), p.x, p.z, D.heat > 3 && i === Math.floor(n / 2));
   }
   mindSay(say);
@@ -1806,15 +1915,15 @@ function spawnBoss(kind, restore = null) {
     r: D.r, maxHp: D.hp, hp: D.hp, speed: D.speed, dmg: D.dmg * dmgScale(), model, state: 'enter', timer: 1.6, atk: 0, flash: 0, flashOn: false, slowT: 0, stunT: 0,
     kx: 0, kz: 0, kr: 0.97, cdBlade: 0, cdBoom: 0, yaw: 0, t: 0, dead: false, scale: 1, phase: 1, elite: false, fireT: 0, spin: 0 };
   if (restore) Object.assign(b, restore, { y: 0, state: 'walk', timer: 2 });  // loaded from a saved run
-  else { const k = 1 + (RUN.dir.heat - 1) * 0.45; b.maxHp = b.hp = Math.round(D.hp * k); }  // the Pit Mind beefs up bosses
+  else { const k = (1 + (RUN.dir.heat - 1) * 0.45) * coopN(); b.maxHp = b.hp = Math.round(D.hp * k); }  // the Pit Mind (and every extra player) beefs up bosses
   clampArena(b, b.r + 4);
   enemies.push(b); bosses.push(b);
-  if (!restore) { banner('⚠ ' + D.name + ' ⚠', 'var(--red)', kind === 'king' ? 'the final showdown' : 'a mini-boss crashes the party'); sfx('boss'); shake(0.6); }
+  if (!restore) { netBanner('⚠ ' + D.name + ' ⚠', 'var(--red)', kind === 'king' ? 'the final showdown' : 'a mini-boss crashes the party', 'boss'); sfx('boss'); shake(0.6); }
   Sound.setIntensity(2);
   $('bossbar').classList.remove('hidden'); setText($('bossname'), D.name);
 }
 function radialBullets(b, n, off, spd) {
-  for (let i = 0; i < n; i++) { const an = off + i / n * TAU; ebullets.push({ x: b.x, y: 1.6, z: b.z, vx: Math.sin(an) * spd, vz: Math.cos(an) * spd, r: 0.5, dmg: b.dmg * 0.6, life: 5 }); }
+  for (let i = 0; i < n; i++) { const an = off + i / n * TAU; addEB({ x: b.x, y: 1.6, z: b.z, vx: Math.sin(an) * spd, vz: Math.cos(an) * spd, r: 0.5, dmg: b.dmg * 0.6, life: 5 }); }
   sfx('spit');
 }
 function startBossAttack(b) {
@@ -1832,7 +1941,7 @@ function startBossAttack(b) {
       b.yaw = Math.atan2(b.cdx, b.cdz); tele({ shape: 'rect', x: b.x, z: b.z, yaw: b.yaw, w: 6, len: 36, dur: b.timer }); sfx('warn'); }
     else if (atk === 'meteors') { const n = p2 ? 11 : 7;
       for (let i = 0; i < n; i++) { const mx = i === 0 ? P.x : P.x + rand(-10, 10), mz = i === 0 ? P.z : P.z + rand(-10, 10), dmg = b.dmg * 1.2;
-        tele({ shape: 'circle', x: mx, z: mz, r: 3.4, dur: 1.1 + i * 0.12, onDone: () => { explosion(mx, mz, 3.4, 0, 0); if (Math.hypot(P.x - mx, P.z - mz) < 3.9 && P.y < 1.5) hurtPlayer(dmg); } }); }
+        tele({ shape: 'circle', x: mx, z: mz, r: 3.4, dur: 1.1 + i * 0.12, onDone: () => explosion(mx, mz, 3.4, 0, dmg) }); }
       sfx('warn'); b.state = 'walk'; b.timer = 2.6; }
     else if (atk === 'spiral') { b.state = 'spiral'; b.timer = 2.6; b.fireT = 0; b.spin = rand(TAU); }
     else { const types = ['chonk', 'ramhorn', 'spitter', 'splitter'];
@@ -1847,14 +1956,14 @@ function updateBoss(b, dt) {
   let spd = 0, face = true;
   const enr = b.phase === 2 ? 1.35 : 1, rig = b.model.rig;
   let sy = 1;
-  if (b.kind === 'king' && b.phase === 1 && b.hp < b.maxHp * 0.5) { b.phase = 2; banner('THE MOSH KING IS ENRAGED!', 'var(--red)'); sfx('boss'); shake(0.5); }
+  if (b.kind === 'king' && b.phase === 1 && b.hp < b.maxHp * 0.5) { b.phase = 2; netBanner('THE MOSH KING IS ENRAGED!', 'var(--red)', '', 'boss'); sfx('boss'); shake(0.5); }
   switch (b.state) {
     case 'enter': b.timer -= dt; b.y = -8 * Math.max(0, b.timer / 1.6); if (Math.random() < 0.6) emit(b.x + rand(-3, 3), 0.3, b.z + rand(-3, 3), 2, COL.dust, 7, 0.5, 0.7); shake(0.25);
       if (b.timer <= 0) { b.y = 0; b.state = 'walk'; b.timer = 1.5; } break;
     case 'walk': spd = b.speed * enr * (b.slowT > 0 ? 0.7 : 1); b.timer -= dt * enr; if (b.timer <= 0) startBossAttack(b); break;
     case 'stompUp': { face = false; b.timer -= dt; const p = 1 - Math.max(0, b.timer); b.x = lerp(b.sx, b.tx, p); b.z = lerp(b.sz, b.tz, p); b.y = Math.sin(p * Math.PI) * 9;
       if (b.timer <= 0) { b.y = 0; fxRing(b.x, 0.3, b.z, 1, 8, 0.5, COL.peach); fxRing(b.x, 0.3, b.z, 0.5, 11, 0.7, COL.white); emit(b.x, 0.4, b.z, 40, COL.dust, 12, 0.5, 0.8);
-        shake(0.7); sfx('slam'); if (Math.hypot(P.x - b.x, P.z - b.z) < 7.8 && P.y < 1.2) hurtPlayer(b.dmg * 1.6); b.state = 'walk'; b.timer = 1.8; }
+        shake(0.7); sfx('slam'); hurtPlayersAt(b.x, b.z, 7.8, b.dmg * 1.6, 1.2); b.state = 'walk'; b.timer = 1.8; }
       break; }
     case 'sporeCharge': b.timer -= dt; sy = 1 + (0.8 - b.timer) * 0.3;
       if (b.timer <= 0) { radialBullets(b, 18, 0, 10); later(0.35, () => { if (!b.dead) radialBullets(b, 18, Math.PI / 18, 10); }); b.state = 'walk'; b.timer = 2.0; } break;
@@ -1862,15 +1971,13 @@ function updateBoss(b, dt) {
     case 'charging': face = false; b.x += b.cdx * 46 * dt; b.z += b.cdz * 46 * dt; b.timer -= dt; emit(b.x, 0.3, b.z, 2, COL.dust, 6, 0.5, 0.5);
       if (b.timer <= 0 || Math.hypot(b.x, b.z) > AR - b.r - 0.5) { b.state = 'walk'; b.timer = 1.4; shake(0.4); } break;
     case 'spiral': { b.timer -= dt; b.fireT -= dt; b.spin += dt * 2.2;
-      if (b.fireT <= 0) { b.fireT = 0.08; const arms = b.phase === 2 ? 3 : 2; for (let k = 0; k < arms; k++) { const an = b.spin + k * TAU / arms; ebullets.push({ x: b.x, y: 2, z: b.z, vx: Math.sin(an) * 11, vz: Math.cos(an) * 11, r: 0.55, dmg: b.dmg * 0.5, life: 5 }); } sfx('spit'); }
+      if (b.fireT <= 0) { b.fireT = 0.08; const arms = b.phase === 2 ? 3 : 2; for (let k = 0; k < arms; k++) { const an = b.spin + k * TAU / arms; addEB({ x: b.x, y: 2, z: b.z, vx: Math.sin(an) * 11, vz: Math.cos(an) * 11, r: 0.55, dmg: b.dmg * 0.5, life: 5 }); } sfx('spit'); }
       if (b.timer <= 0) { b.state = 'walk'; b.timer = 1.5; } break; }
   }
   b.x += (nx * spd + b.kx) * dt; b.z += (nz * spd + b.kz) * dt; b.kx *= 0.9; b.kz *= 0.9;
   clampArena(b, b.r);
   if (face) b.yaw = lerpAng(b.yaw, Math.atan2(nx, nz), 1 - Math.exp(-5 * dt));
-  const pd = Math.hypot(P.x - b.x, P.z - b.z);
-  if (b.y < 1.5 && b.state !== 'enter' && pd < b.r + 0.6 && P.y < 4) hurtPlayer(b.dmg * (b.state === 'charging' ? 1.6 : 1));
-  if (pd < b.r + 0.6 && pd > 0.01 && b.y < 1.5) { const k = (b.r + 0.6 - pd) / pd; P.x += (P.x - b.x) * k; P.z += (P.z - b.z) * k; }
+  bossContact(b);   // contact always tests the local player, whoever the boss is chasing
   // Model
   const m = b.model; m.root.position.set(b.x, b.y, b.z); m.root.rotation.y = b.yaw;
   const bob = Math.sin(b.t * 6) * 0.05;
@@ -1889,8 +1996,8 @@ function bossDeath(b) {
   for (let i = 0; i < (big ? 40 : 18); i++) dropItem('coin', b.x + rand(-4, 4), b.z + rand(-4, 4), 1);
   dropItem('heart', b.x, b.z); dropItem('magnet', b.x + 1, b.z);
   RUN.bossKills++;
-  banner(big ? '👑 THE KING IS DOWN!' : '🍄 GRUMBLECAP SQUASHED!', 'var(--yellow)');
-  if (big) { clearRunSave(); RUN.victory = true; RUN.endT = 3.0; sfx('victory'); P.invuln = 99; }
+  netBanner(big ? '👑 THE KING IS DOWN!' : '🍄 GRUMBLECAP SQUASHED!', 'var(--yellow)');
+  if (big) { if (!NET.inRun) clearRunSave(); netEv(['end', 1]); RUN.victory = true; RUN.endT = 3.0; sfx('victory'); P.invuln = 99; }
   if (bosses.filter(o => !o.dead).length === 0) { $('bossbar').classList.add('hidden'); Sound.setIntensity(1); }
 }
 
@@ -2028,6 +2135,7 @@ function updateDrops(dt) {
     if (!d.mag && dist < S.magnet) d.mag = true;
     if (d.mag) { d.spd += dt * 45; const st = Math.min(dist, d.spd * dt); d.x += dx / (dist || 1) * st; d.z += dz / (dist || 1) * st; }
     if (dist < 1.2 && !P.dead) {
+      if (NET.inRun && d.id) NET.pkq.push([d.id, d.kind, d.kind === 'gem' ? r2(d.v) : 0]);   // shared XP: teammates gain gems too
       if (d.kind === 'gem') { gainXP(d.v); sfx('gem'); RUN.gemCount--; }
       else if (d.kind === 'coin') { RUN.coins += d.v; sfx('coin'); popNum(P.x, P.y + 2.4, P.z, '+1🪙', 'gold'); }
       else if (d.kind === 'heart') { healPlayer(S.maxHp * 0.3); sfx('heal'); emit(P.x, 1.2, P.z, 12, COL.green, 5, 0.2, 0.6, -2); }
@@ -2221,6 +2329,8 @@ function updateHUD() {
   P.abilities.forEach((a, i) => { const r = slotRefs[i]; if (r) r.style.height = (a.cdNow > 0.3 ? clamp(a.t / a.cdNow, 0, 1) * 100 : 0) + '%'; });
   const b = bosses.find(o => !o.dead); if (b) $('bossfill').style.width = clamp(b.hp / b.maxHp, 0, 1) * 100 + '%';
   $('lockhint').classList.toggle('hidden', pointerLocked || coarse || state !== 'playing');
+  $('coopchip').classList.toggle('hidden', !NET.inRun);
+  if (NET.inRun) setText($('coopchip'), '👥 CO-OP ×' + coopN() + (NET.role === 'host' ? ' · HOST' : ''));
   const D = RUN.dir;
   setText($('mindLv'), 'THREAT ' + D.heat.toFixed(1));
   $('mindFill').style.width = clamp((D.heat - 1) / 8, 0.02, 1) * 100 + '%';
@@ -2332,7 +2442,7 @@ function cleanupRun() {
   for (const e of enemies) if (!e.boss) enemyPool.push(e);
   enemies.length = 0; bosses.length = 0;
   for (const L of [projs, ebullets, drops, mines, patches, stars, teles, timers, fx.rings, fx.beams, fx.sectors, hazards, lobs]) L.length = 0;
-  pCount = 0; clearNums(); $('bossbar').classList.add('hidden');
+  pCount = 0; clearNums(); $('bossbar').classList.add('hidden'); netCleanupRemotes();
 }
 function goMenu() {
   cleanupRun(); state = 'menu'; hideRunModels(); camera.clearViewOffset();
@@ -2406,31 +2516,39 @@ function renderPause() {
 let pausedAt = 0;
 function pauseGame() {
   if (state !== 'playing' || RUN.endT > 0) return;
-  state = 'paused'; pausedAt = performance.now(); saveRun(true); clearKeys(); unlockPointer(); Sound.duck(true); renderPause(); showScreen('pause');
+  state = 'paused'; pausedAt = performance.now(); saveRun(true);
+  $('bSaveQuit').classList.toggle('hidden', NET.inRun);
+  $('bQuit').textContent = NET.inRun ? '🚪 Leave co-op run' : '✖ Abandon run';
+  $('pauseNote').textContent = NET.inRun ? '⚠ Co-op: the game keeps running while you are paused!' : ''; clearKeys(); unlockPointer(); Sound.duck(true); renderPause(); showScreen('pause');
 }
 function resumeGame() { if (state !== 'paused') return; state = 'playing'; Sound.duck(false); showScreen(null); lockPointer(); }
 
 /* =====================================================================
    24. RUN LIFECYCLE
    ===================================================================== */
-function startRun(id) {
-  Sound.init(); cleanupRun(); hideRunModels(); clearRunSave();
+function startRun(id, opt = {}) {
+  Sound.init(); cleanupRun(); hideRunModels(); if (!opt.mp) clearRunSave();
   SAVE.last = id; persist();
   P = { char: id, x: 0, z: 0, y: 0, vy: 0, face: Math.PI, hp: 1, xp: 0, level: 1, xpNext: xpNeed(1), abilities: [], passives: [],
     invuln: 1, hurtT: 0, dashT: 0, dashCd: 0, dx: 0, dz: 0, moving: false, dead: false, animT: 0, slowT: 0, pullX: 0, pullZ: 0, hazT: 0 };
+  LP = P;
+  if (opt.mp) { P.x = Math.cos(opt.angle) * 4; P.z = Math.sin(opt.angle) * 4; }
   S = {}; recompute(); P.hp = S.maxHp;
   RUN = { t: 0, kills: 0, coins: 0, dmgBy: {}, dmgTaken: 0, rerolls: 2 + (SAVE.shop.reroll || 0), revives: SAVE.shop.revive ? 1 : 0, nextSwarm: 55, midDone: false, finalDone: false,
     diceT: 90, spawnAcc: 0, endT: 0, victory: false, pendingLevels: 0, gemCount: 0, lastMin: 0, healAcc: 0, bossKills: 0, dir: newDirector() };
   const C = CHARS[id], starts = C.start === 'random' ? shuffle(AB_IDS.slice()).slice(0, 2) : C.start;
   for (const a of starts) P.abilities.push({ id: a, lvl: 1, t: 0.6, cdNow: 1 });
   const m = CHAR_MODELS[id]; m.root.visible = true; m.rig.rotation.set(0, 0, 0); m.rig.scale.set(1, 1, 1);
-  cam.yaw = 0; cam.pitch = 0.5; cam.fx = 0; cam.fz = 0; cam.fy = 0; camera.clearViewOffset();
-  for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, e = spawnEnemy('blobby', Math.cos(a) * 18, Math.sin(a) * 18); e.spawnT = 0; }
+  cam.yaw = 0; cam.pitch = 0.5; cam.fx = P.x; cam.fz = P.z; cam.fy = 0; camera.clearViewOffset();
+  if (!opt.mp || NET.role === 'host') for (let i = 0; i < 8 * coopN(); i++) { const a = i / (8 * coopN()) * TAU, e = spawnEnemy('blobby', Math.cos(a) * 18, Math.sin(a) * 18); e.spawnT = 0; }
   state = 'playing'; buildSlots(); showScreen(null); Sound.setIntensity(1); lockPointer();
-  banner('SURVIVE THE PIT!', 'var(--mauve)', C.name + ' · 10:00 until the King arrives');
+  if (opt.mp) banner('CO-OP ×' + coopN() + '!', 'var(--teal)', coopN() > 1 ? coopN() + ' players · ' + coopN() + '× the monsters · stick together' : 'solo room · invite friends with the code');
+  else banner('SURVIVE THE PIT!', 'var(--mauve)', C.name + ' · 10:00 until the King arrives');
 }
 function endRun(victory) {
-  clearRunSave(); state = 'results'; unlockPointer(); clearKeys(); Sound.setIntensity(0);
+  const wasMP = NET.inRun;
+  if (!wasMP) clearRunSave();
+  state = 'results'; unlockPointer(); clearKeys(); Sound.setIntensity(0);
   const greed = 1 + (SAVE.shop.greed || 0) * 0.1;
   const bonus = Math.floor(RUN.kills / 10) + Math.floor(RUN.t / 30) * 2 + RUN.bossKills * 40 + (victory ? 150 : 0);
   const earned = Math.round((RUN.coins + bonus) * greed);
@@ -2443,11 +2561,19 @@ function endRun(victory) {
   $('resSub').textContent = `${CHARS[P.char].em} ${CHARS[P.char].name} · ${victory ? 'You toppled the Mosh King!' : 'The crowd got you this time.'}${newBest ? ' · NEW BEST TIME!' : ''}`;
   $('resStats').innerHTML = [['TIME', fmtTime(RUN.t)], ['KILLS', RUN.kills], ['LEVEL', P.level], ['PEAK THREAT', RUN.dir.peak.toFixed(1)], ['COINS', '+' + earned]].map(s => `<div class="rstat"><div class="v">${s[1]}</div><div class="l">${s[0]}</div></div>`).join('');
   const rows = Object.entries(RUN.dmgBy).sort((a, b2) => b2[1] - a[1]), max = rows.length ? rows[0][1] : 1;
+  $('bAgain').textContent = wasMP ? '↩ Back to the room' : '↻ Play again';
+  $('bChar').classList.toggle('hidden', wasMP);
+  if (wasMP) { $('resSub').textContent += ' · Co-op ×' + coopN(); endMPRun(); }
   $('resDmg').innerHTML = rows.map(([k, v]) => `<div class="dmgrow"><span class="n">${DMG_NAMES[k] || k}</span><div class="b"><i style="width:${v / max * 100}%"></i></div><span class="v">${Math.round(v).toLocaleString()}</span></div>`).join('') || '<div class="muted">No damage dealt</div>';
   showScreen('results');
 }
 function quitRun() {
   // Abandoning keeps the coins you picked up, but no time/kill bonus, and deletes the saved run.
+  if (NET.inRun) {   // co-op: leave the room; the others keep playing
+    SAVE.coins += RUN.coins; SAVE.runs++; persist(); NET.inRun = false; NET.role = 'solo';
+    if (NET.mp && NET.mp.room) NET.mp.leave().catch(() => {});
+    goMenu(); return;
+  }
   clearRunSave(); SAVE.coins += RUN.coins; SAVE.runs++; persist(); goMenu();
 }
 
@@ -2458,7 +2584,7 @@ function quitRun() {
    ===================================================================== */
 const RUN_KEY = 'monstermosh_run_v1';
 const r2 = v => Math.round(v * 100) / 100;
-const canSaveRun = () => P && RUN && !P.dead && RUN.endT <= 0 && ['playing', 'paused', 'levelup'].includes(state);
+const canSaveRun = () => !NET.inRun && P && RUN && !P.dead && RUN.endT <= 0 && ['playing', 'paused', 'levelup'].includes(state);
 function snapshotRun() {
   return {
     v: 1, savedAt: Date.now(),
@@ -2490,7 +2616,7 @@ function continueRun() {
   P = Object.assign({ y: 0, vy: 0, invuln: 2, hurtT: 0, dashT: 0, dashCd: 0, dx: 0, dz: 0, moving: false, dead: false, animT: 0, slowT: 0, pullX: 0, pullZ: 0, hazT: 0 }, s.P);
   P.abilities = s.P.abilities.filter(a => AB[a.id]).map(a => ({ id: a.id, lvl: a.lvl, t: 0.6, cdNow: 1 }));
   P.passives = s.P.passives.filter(p => PASSIVES[p.id]);
-  S = {}; recompute(); P.hp = clamp(s.P.hp, 1, S.maxHp);
+  LP = P; S = {}; recompute(); P.hp = clamp(s.P.hp, 1, S.maxHp);
   RUN = Object.assign({ spawnAcc: 0, endT: 0, victory: false, gemCount: 0, healAcc: 0 }, s.RUN);
   RUN.dir = Object.assign(newDirector(), s.RUN.dir || {}); applyHeat(RUN.dir);
   for (const [type, x, z, hp, maxHp, elite] of s.enemies) {
@@ -2584,11 +2710,12 @@ click('bShop', () => { state = 'shop'; renderShop(); showScreen('shop'); });
 click('bHow', () => { state = 'howto'; showScreen('howto'); });
 click('bSet', () => { state = 'settings'; renderSettings($('setMenu')); showScreen('settings'); });
 click('shopBack', goMenu); click('howBack', goMenu); click('setBack', goMenu);
-click('bResume', resumeGame); click('bQuit', () => { if (confirm('Abandon this run? You keep the coins you picked up, but the save is deleted.')) quitRun(); });
+click('bResume', resumeGame); click('bQuit', () => { if (confirm(NET.inRun ? 'Leave this co-op run? You keep the coins you picked up.' : 'Abandon this run? You keep the coins you picked up, but the save is deleted.')) quitRun(); });
 click('bSaveQuit', () => { saveRun(); goMenu(); });
 click('bCont', continueRun);
 click('bReroll', reroll);
-click('bAgain', () => startRun(P.char)); click('bChar', goSelect); click('bMenu', goMenu);
+click('bAgain', () => { if (NET.mp && NET.mp.room) goMP(); else startRun(P.char); }); click('bChar', goSelect);
+click('bMenu', () => { if (NET.mp && NET.mp.room) NET.mp.leave().catch(() => {}); goMenu(); });
 
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
 
@@ -2610,16 +2737,21 @@ function updateGame(rdt) {
   const dt = RUN.endT > 0 ? rdt * 0.35 : rdt;
   RUN.t += dt; numBudget = 14;
   RUN.saveT = (RUN.saveT || 0) + rdt; if (RUN.saveT >= 15) { RUN.saveT = 0; saveRun(true); }
+  if (NET.inRun) netPre(dt);
   rebuildGrid();
   updatePlayer(dt);
-  if (!P.dead) { updateAbilities(dt); directorUpdate(dt); }
+  if (!P.dead) updateAbilities(dt);
+  if (NET.inRun ? NET.role === 'host' : !P.dead) directorUpdate(dt);   // co-op: only the host runs spawns, bosses and the Pit Mind
+  if (P.char === 'dice' && !P.dead) { RUN.diceT -= dt; if (RUN.diceT <= 0) { RUN.diceT = 90; diceRoll(); } }
   updateProjs(dt); updateWorldAbilities(dt);
-  updateEnemies(dt); updateEnemyBullets(dt); updateHazards(dt); updateDrops(dt);
+  if (isClient()) updateGhosts(dt); else updateEnemies(dt);
+  updateEnemyBullets(dt); updateHazards(dt); updateDrops(dt);
   updateFx(dt); updateParticles(dt);
   compactEnemies();
   updateCamera(rdt);
   drawWorld();
   updateHUD();
+  if (NET.inRun) netPost(rdt);
   if (RUN.endT > 0) { RUN.endT -= rdt; if (RUN.endT <= 0) { endRun(RUN.victory); return; } }
   if (RUN.pendingLevels > 0 && state === 'playing' && !P.dead && RUN.endT <= 0) openLevelUp();
 }
@@ -2627,7 +2759,7 @@ let lastT = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, Math.max(0, (now - lastT) / 1000)); lastT = now;
-  if (state === 'playing') updateGame(dt);
+  if (state === 'playing' || (NET.inRun && (state === 'levelup' || state === 'paused'))) updateGame(dt);   // co-op never pauses the world
   else if (state === 'levelup' || state === 'paused' || state === 'results') { /* frozen */ }
   else {
     const sel = state === 'select';
@@ -2648,6 +2780,489 @@ function frame(now) {
   renderer.render(scene, camera);
 }
 
+
+/* =====================================================================
+   28. CO-OP MULTIPLAYER (1-4 players)
+   Sync pattern (MULTIPLAYER.md §4): HOST-AUTHORITATIVE co-op.
+   - The host's browser runs the monster simulation, spawns, bosses and the Pit Mind.
+     It broadcasts a compact world snapshot ('w', 8 Hz, unreliable) and a reliable batch
+     of events ('ev': kills, drops, enemy bullets, telegraphs, area hits, banners).
+   - Every player owns their own monster: position via setPlayer at 15 Hz (unreliable).
+     Their abilities run locally against their copy of the monsters and send the
+     damage to the host ('hit' batches); kills are confirmed by the host.
+   - XP is shared: whoever grabs a gem tells everyone ('pk') and the whole team gains it.
+     Coins and hearts belong to whoever grabs them.
+   - Downed players can be revived by a teammate standing next to them for 3 seconds.
+   - If the host leaves (or hides the tab) the server picks a new host, who promotes its
+     copy of the world and carries on.
+   Difficulty: monsters spawn N times faster with N players, and bosses get N times the HP.
+   ===================================================================== */
+const MP_CFG = { url: 'https://mp.zdstudios.network', key: 'pk_lFgq7i3PFaO889o0xOeJOhvbMRk6jaat' };
+let LP = null;   // the local player object (P is temporarily swapped to a teammate while the host runs enemy AI)
+const NET = { mp: null, connecting: null, wired: false, inRun: false, role: 'solo', n: 1, runId: null, runPlayers: new Set(), myChar: null,
+  evq: [], hq: [], pkq: [], remotes: new Map(), pd: new Map(), targets: [], sendT: 0, plT: 0, uiT: 0, did: 0, pfx: 'x', maxSid: 0, revT: {}, cdTimer: null };
+const ETK = Object.keys(ETYPES), ETI = Object.fromEntries(ETK.map((k, i) => [k, i]));
+const r1 = v => Math.round(v * 10) / 10;
+const isClient = () => NET.inRun && NET.role === 'client';
+const isHostSim = () => !NET.inRun || NET.role === 'host';
+const coopN = () => NET.inRun ? Math.max(1, NET.n) : 1;
+const netEv = a => { if (NET.inRun && NET.role === 'host') NET.evq.push(a); };
+function withLP(fn) { const s = P; P = LP; try { fn(); } finally { P = s; } }
+// Area damage that can hit any player: the host checks itself and tells everyone else to check themselves.
+function hurtPlayersAt(x, z, r, dmg, maxY, broadcast = true) {
+  if (LP && Math.hypot(LP.x - x, LP.z - z) < r && LP.y < maxY) withLP(() => hurtPlayer(dmg));
+  if (broadcast) netEv(['a', r1(x), r1(z), r1(r), Math.round(dmg), maxY]);
+}
+function addEB(b) { ebullets.push(b); netEv(['b', r1(b.x), r1(b.y), r1(b.z), r1(b.vx), r1(b.vz), b.r, Math.round(b.dmg), b.life]); }
+function addHaz(h) { hazards.push(h); netEv(['h', r1(h.x), r1(h.z), r1(h.r), h.life, Math.round(h.dmg)]); }
+function addLob(l) { lobs.push(l); netEv(['l', r1(l.sx), r1(l.sz), r1(l.tx), r1(l.tz), l.dur, r1(l.r)]); }
+function netBanner(text, color, sub = '', snd = '') { banner(text, color, sub); netEv(['n', text, color, sub, snd]); }
+const escHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- Targeting: monsters chase the nearest living player ---------- */
+function netTargets() {
+  const out = [];
+  if (LP && !LP.dead) out.push(LP);
+  for (const r of NET.remotes.values()) if (r.connected && !r.proxy.dead) out.push(r.proxy);
+  return out.length ? out : [LP];
+}
+function pickTarget(e) {
+  if (!e.tgt || RUN.t > e.tgtUntil || e.tgt.dead || !NET.targets.includes(e.tgt)) {
+    let best = LP, bd = Infinity;
+    for (const t of NET.targets) { const d = (t.x - e.x) ** 2 + (t.z - e.z) ** 2; if (d < bd) { bd = d; best = t; } }
+    e.tgt = best; e.tgtUntil = RUN.t + 0.5;
+  }
+  return e.tgt;
+}
+const netAnchor = () => NET.inRun && NET.targets.length ? pick(NET.targets) : P;
+
+/* ---------- Contact damage (shared by host simulation and client ghosts) ---------- */
+function contactCheck(e) {
+  const T = e.T, pdx = e.x - LP.x, pdz = e.z - LP.z, pd = Math.hypot(pdx, pdz), touchR = e.r + 0.55;
+  if (pd < touchR && e.spawnT >= 0.5 && !e.hidden) {
+    if (LP.y < 1.1 * e.scale + (T.fly || 0) * 0.7) withLP(() => { if (T.chill && P.invuln <= 0) { P.slowT = 2.2; emit(P.x, 1, P.z, 10, COL.sky, 5, 0.2, 0.5); } hurtPlayer(e.dmg); });
+    if (pd > 0.01) { const k = (touchR - pd) / pd * 0.6; e.x += pdx * k; e.z += pdz * k; }
+  }
+}
+function bossContact(b) {
+  const pd = Math.hypot(LP.x - b.x, LP.z - b.z);
+  if (b.y < 1.5 && b.state !== 'enter' && pd < b.r + 0.6 && LP.y < 4) withLP(() => hurtPlayer(b.dmg * (b.state === 'charging' ? 1.6 : 1)));
+  if (pd < b.r + 0.6 && pd > 0.01 && b.y < 1.5) { const k = (b.r + 0.6 - pd) / pd; LP.x += (LP.x - b.x) * k; LP.z += (LP.z - b.z) * k; }
+}
+
+/* ---------- Host: snapshot, events, applying teammates' hits ---------- */
+function sendSnapshot() {
+  const E = [];
+  for (const e of enemies) {
+    if (e.dead || e.boss) continue;
+    E.push(e.sid, ETI[e.type], Math.round(e.x * 10), Math.round(e.z * 10), Math.round(e.y * 10), Math.round(angDiff(e.yaw, 0) * 100),
+      Math.ceil(e.hp), (e.elite ? 1 : 0) | (e.hidden ? 2 : 0) | ((e.state & 7) << 2), Math.round(e.scale * 100));
+  }
+  const B = bosses.filter(b => !b.dead).map(b => [b.sid, b.kind, r1(b.x), r1(b.z), r1(b.y), r2(angDiff(b.yaw, 0)), Math.ceil(b.hp), b.maxHp, b.phase, b.flash > 0 ? 1 : 0, b.state === 'charging' ? 1 : 0]);
+  const D = RUN.dir;
+  NET.mp.send('w', { t: r2(RUN.t), k: RUN.kills, h: r2(D.heat), rd: D.reads, md: D.mood, n: NET.n, E, B }, undefined, { unreliable: true });
+}
+function flushEvents() {
+  while (NET.evq.length) NET.mp.send('ev', NET.evq.splice(0, 500));
+}
+function applyHits(list) {
+  const map = new Map(); for (const e of enemies) if (!e.dead) map.set(e.sid, e);
+  for (const h of list) {
+    if (!Array.isArray(h)) continue;
+    const e = map.get(h[0]); if (!e || e.dead || e.hidden) continue;
+    if (h[4] > 0) e.stunT = Math.max(e.stunT, Math.min(3, h[4]));
+    if (h[5] > 0) e.slowT = Math.max(e.slowT, Math.min(3, h[5]));
+    const dmg = +h[1] || 0; if (dmg <= 0) continue;
+    e.hp -= Math.min(dmg, 1e6); e.flash = 0.1; e.lastHit = RUN.t; RUN.dir.dmgWin += dmg;
+    if (!e.boss) { e.kx += clamp(+h[2] || 0, -40, 40) * (1 - (e.kr || 0)); e.kz += clamp(+h[3] || 0, -40, 40) * (1 - (e.kr || 0)); }
+    if (e.hp <= 0) killEnemy(e);
+  }
+}
+function netHostCheckEnd() {
+  if (RUN.endT > 0) return;
+  let alive = LP && !LP.dead;
+  for (const r of NET.remotes.values()) if (r.connected && !r.proxy.dead) alive = true;
+  if (!alive) { RUN.endT = 2.2; RUN.victory = false; netEv(['end', 0]); banner('MOSHED!', 'var(--red)', 'the whole team went down'); sfx('defeat'); }
+}
+
+/* ---------- Client: applying the host's snapshot and events ---------- */
+function applySnapshot(d) {
+  if (!d || !Array.isArray(d.E)) return;
+  if (Math.abs(d.t - RUN.t) > 1.5) RUN.t = d.t; else RUN.t += (d.t - RUN.t) * 0.3;
+  RUN.kills = d.k | 0; NET.n = d.n || NET.n;
+  const D = RUN.dir; D.heat = d.h || 1; D.peak = Math.max(D.peak, D.heat); D.reads = Array.isArray(d.rd) ? d.rd.filter(r => COUNTERS[r[0]]) : []; D.mood = d.md || ''; applyHeat(D);
+  const map = new Map(); for (const e of enemies) if (!e.boss && !e.dead) map.set(e.sid, e);
+  const seen = new Set(), now = performance.now();
+  for (let i = 0; i + 8 < d.E.length; i += 9) {
+    const sid = d.E[i]; if (sid > NET.maxSid) NET.maxSid = sid;
+    if (NET.pd.has(sid) && now - NET.pd.get(sid) < 900) continue;
+    const type = ETK[d.E[i + 1]]; if (!type) continue;
+    const x = d.E[i + 2] / 10, z = d.E[i + 3] / 10, f = d.E[i + 7];
+    let e = map.get(sid);
+    if (!e) { e = spawnEnemy(type, x, z, !!(f & 1)); e.sid = sid; }
+    e.nx = x; e.nz = z; e.ny = d.E[i + 4] / 10; e.nyaw = d.E[i + 5] / 100;
+    const hp = d.E[i + 6]; e.hp = RUN.t - e.lastHit < 0.4 ? Math.min(e.hp, hp) : hp; e.maxHp = Math.max(e.maxHp, hp);
+    e.hidden = !!(f & 2); e.state = (f >> 2) & 7; e.scale = d.E[i + 8] / 100;
+    seen.add(sid);
+  }
+  for (const e of enemies) if (!e.boss && !e.dead && !seen.has(e.sid)) e.dead = true;
+  const bseen = new Set();
+  for (const a of (d.B || [])) {
+    const [sid, kind, x, z, y, yaw, hp, maxHp, phase, fl, ch] = a; if (!BOSSES[kind]) continue;
+    bseen.add(sid); if (sid > NET.maxSid) NET.maxSid = sid;
+    let b = bosses.find(o => o.sid === sid && !o.dead);
+    if (!b) b = spawnBoss(kind, { sid, x, z, hp, maxHp, phase });
+    b.nx = x; b.nz = z; b.ny = y; b.nyaw = yaw; b.maxHp = maxHp; b.phase = phase; b.state = ch ? 'charging' : 'walk';
+    b.hp = RUN.t - (b.lastHit || -9) < 0.4 ? Math.min(b.hp, hp) : hp; if (fl) b.flash = 0.1;
+  }
+  for (const b of bosses) if (!b.dead && !bseen.has(b.sid)) removeBossLocal(b);
+  if (NET.maxSid >= sidCounter) sidCounter = NET.maxSid + 1;
+}
+function removeBossLocal(b) {
+  b.dead = true; scene.remove(b.model.root);
+  b.model.root.traverse(o => { if (o.material && o.material !== basicMat) o.material.dispose(); });
+  emit(b.x, 3, b.z, 60, b.T.pcol, 16, 0.55, 1.0); fxRing(b.x, 0.4, b.z, 1, 12, 0.6, COL.gold); sfx('explode'); shake(0.8);
+  if (!bosses.some(o => !o.dead && o !== b)) { $('bossbar').classList.add('hidden'); Sound.setIntensity(1); }
+}
+function removeDropById(id) {
+  for (let i = 0; i < drops.length; i++) if (drops[i].id === id) { if (drops[i].kind === 'gem') RUN.gemCount--; drops[i] = drops[drops.length - 1]; drops.pop(); return; }
+}
+function applyEvents(list) {
+  if (!Array.isArray(list)) return;
+  for (const ev of list) {
+    if (!Array.isArray(ev)) continue;
+    switch (ev[0]) {
+      case 'k': { const e = enemies.find(o => o.sid === ev[1] && !o.dead && !o.boss); if (e) { emit(e.x, 0.8 * e.scale + (e.T.fly || 0), e.z, e.elite ? 30 : 10, e.T.pcol, 9, 0.28 * e.scale, 0.6, 18); sfx('kill'); e.dead = true; } break; }
+      case 'g': drops.push({ id: ev[1], kind: ev[2], x: ev[3], z: ev[4], v: ev[5], y: 0.6, vy: 4, mag: false, spd: 0, t: rand(0, 6) }); if (ev[2] === 'gem') RUN.gemCount++; break;
+      case 'x': gainXP(+ev[1] || 0); break;
+      case 'r': removeDropById(ev[1]); break;
+      case 'b': ebullets.push({ x: ev[1], y: ev[2], z: ev[3], vx: ev[4], vz: ev[5], r: ev[6], dmg: ev[7], life: ev[8] }); break;
+      case 't': teles.push({ shape: ev[1], x: ev[2], z: ev[3], r: ev[4], w: ev[5], len: ev[6], yaw: ev[7], dur: ev[8], t: 0 }); break;
+      case 'h': if (hazards.length > 80) hazards.shift(); hazards.push({ x: ev[1], z: ev[2], r: ev[3], life: ev[4], max: ev[4], dmg: ev[5] }); break;
+      case 'l': lobs.push({ sx: ev[1], sz: ev[2], tx: ev[3], tz: ev[4], dur: ev[5], r: ev[6], t: 0, nod: true }); break;
+      case 'e': explosion(ev[1], ev[2], ev[3], 0, ev[4]); break;
+      case 'a': fxRing(ev[1], 0.3, ev[2], 0.5, ev[3], 0.4, COL.peach); emit(ev[1], 0.4, ev[2], 14, COL.dust, 8, 0.4, 0.6); hurtPlayersAt(ev[1], ev[2], ev[3], ev[4], ev[5], false); break;
+      case 'n': banner(escHTML(ev[1]), ev[2], escHTML(ev[3] || '')); if (ev[4]) sfx(ev[4]); break;
+      case 'm': mindSay(String(ev[1])); break;
+      case 'end':
+        if (RUN.endT > 0) break;
+        RUN.victory = !!ev[1]; RUN.endT = ev[1] ? 3 : 2.2; P.invuln = 99;
+        if (ev[1]) sfx('victory'); else { banner('MOSHED!', 'var(--red)', 'the whole team went down'); sfx('defeat'); }
+        break;
+    }
+  }
+}
+function applyPickups(list) {
+  if (!Array.isArray(list)) return;
+  for (const p of list) { if (!Array.isArray(p)) continue; removeDropById(p[0]); if (p[1] === 'gem') gainXP(Math.min(+p[2] || 0, 500)); }
+}
+// Client ghosts: smooth monsters toward the host's positions; handle contact and Pullip pull on ourselves
+function updateGhosts(dt) {
+  const k = 1 - Math.exp(-12 * dt);
+  for (const e of enemies) {
+    if (e.dead) continue;
+    if (e.nx === undefined) { e.nx = e.x; e.nz = e.z; }
+    e.x += (e.nx - e.x) * k; e.z += (e.nz - e.z) * k; e.y += ((e.ny || 0) - e.y) * k;
+    if (e.nyaw !== undefined) e.yaw = lerpAng(e.yaw, e.nyaw, k);
+    e.t += dt; e.flash -= dt; e.slowT -= dt; e.stunT -= dt;
+    if (e.boss) {
+      const m = e.model; m.root.position.set(e.x, e.y, e.z); m.root.rotation.y = e.yaw;
+      const bob = Math.sin(e.t * 6) * 0.05; m.rig.scale.set(1 - bob, 1 + bob, 1 - bob);
+      const fl = e.flash > 0; if (fl !== e.flashOn) { e.flashOn = fl; for (const mt of m.mats) mt.emissive.setRGB(fl ? 0.7 : 0, fl ? 0.7 : 0, fl ? 0.7 : 0); }
+      bossContact(e); continue;
+    }
+    if (e.spawnT < 1) e.spawnT = Math.min(1, e.spawnT + dt * 3);
+    e.wob = 0; e.pulse -= dt;
+    contactCheck(e);
+    if (e.T.ai === 'magnet' && e.state === 1 && !LP.dead && LP.dashT <= 0) {
+      const dx = LP.x - e.x, dz = LP.z - e.z, d = Math.hypot(dx, dz);
+      if (d < 13 && d > 2) { LP.pullX -= dx / d * 3.2; LP.pullZ -= dz / d * 3.2; e.gemT -= dt; if (e.gemT <= 0) { e.gemT = 0.12; fxBeam(e.x, 1.4, e.z, LP.x, 1.0 + LP.y, LP.z, 0.18, 0.14, COL.blue); } }
+    }
+  }
+}
+// Client: tell the host about stuns/slows our abilities applied (aura, slam, chain...)
+function queueStatusHits() {
+  for (const e of enemies) {
+    if (e.dead || e.boss) continue;
+    const st = e.stunT > 0 ? RUN.t + e.stunT : 0, sl = e.slowT > 0 ? RUN.t + e.slowT : 0;
+    if (st > (e.sentSt || 0) + 0.2 || sl > (e.sentSl || 0) + 0.2) { NET.hq.push([e.sid, 0, 0, 0, r2(Math.max(0, e.stunT)), r2(Math.max(0, e.slowT))]); e.sentSt = st; e.sentSl = sl; }
+  }
+}
+
+/* ---------- Teammates: models, name tags, revives ---------- */
+function makeRemote(p) {
+  const c = CHARS[p.data && p.data.c] ? p.data.c : 'brutus', model = makeChar(c);
+  model.root.visible = true;
+  const tag = document.createElement('div'); tag.className = 'ptag'; $('tags').appendChild(tag);
+  const x = +(p.data && p.data.x) || 0, z = +(p.data && p.data.z) || 0;
+  const r = { id: p.id, name: p.name || 'Player', c, model, tag, x, z, y: 0, face: 0, px: x, pz: z, connected: p.connected !== false, animT: 0,
+    proxy: { x, z, y: 0, face: 0, dead: false, dashT: 0, invuln: 1e9, pullX: 0, pullZ: 0, slowT: 0, hurtT: 0, hazT: 9, remote: true } };
+  NET.remotes.set(p.id, r); return r;
+}
+function dropRemote(id) {
+  const r = NET.remotes.get(id); if (!r) return;
+  scene.remove(r.model.root); r.tag.remove(); NET.remotes.delete(id); delete NET.revT[id];
+}
+function netCleanupRemotes() { for (const id of [...NET.remotes.keys()]) dropRemote(id); $('team').innerHTML = ''; }
+function buildRemotes() {
+  netCleanupRemotes();
+  for (const p of NET.mp.playerList) if (p.id !== NET.mp.playerId && NET.runPlayers.has(p.id)) makeRemote(p);
+}
+function updateRemotes(dt) {
+  const mp = NET.mp, W = innerWidth, H = innerHeight;
+  for (const r of NET.remotes.values()) {
+    const p = mp.players.get(r.id), d = (p && p.data) || {};
+    r.connected = !!p && p.connected !== false;
+    if (p && d.x !== undefined) {
+      let tx = +d.x, tz = +d.z;
+      try { const pr = mp.predict(r.id, ['x', 'z'], { maxAheadMs: 200 }); if (pr && isFinite(pr.x) && isFinite(pr.z)) { tx = pr.x; tz = pr.z; } } catch (e) { /* no prediction yet */ }
+      const k = 1 - Math.exp(-14 * dt);
+      r.px = r.x; r.pz = r.z; r.x += (tx - r.x) * k; r.z += (tz - r.z) * k; r.y += ((+d.y || 0) - r.y) * k; r.face = lerpAng(r.face, +d.f || 0, k);
+    }
+    const dead = !!d.d, speed = Math.hypot(r.x - r.px, r.z - r.pz) / Math.max(dt, 1e-3);
+    Object.assign(r.proxy, { x: r.x, z: r.z, y: r.y, face: r.face, dead: dead || !r.connected, pullX: 0, pullZ: 0 });
+    const m = r.model; m.root.position.set(r.x, r.y, r.z); m.root.rotation.y = r.face; m.root.visible = r.connected;
+    r.animT += dt * (speed > 0.5 ? 1 : 0.4);
+    animChar(m, r.animT, dead ? 0 : clamp(speed / 6, 0, 1), r.y > 0.05, false, dt);
+    m.rig.rotation.z = lerp(m.rig.rotation.z, dead ? Math.PI / 2 : 0, 1 - Math.exp(-6 * dt));
+    // Revive: stand next to a downed teammate for 3 seconds
+    let rev = 0;
+    if (dead && r.connected && LP && !LP.dead && RUN.endT <= 0 && Math.hypot(LP.x - r.x, LP.z - r.z) < 2.8) {
+      rev = NET.revT[r.id] = (NET.revT[r.id] || 0) + dt;
+      if (Math.random() < 0.4) emit(r.x, 1, r.z, 1, COL.green, 2, 0.2, 0.5, -3);
+      if (rev >= 3) { NET.revT[r.id] = 0; rev = 0; mp.send('rev', { by: mp.playerId }, r.id); banner('🤝 Revived ' + escHTML(r.name) + '!', 'var(--green)'); sfx('heal'); fxRing(r.x, 0.3, r.z, 0.5, 4, 0.5, COL.green); }
+    } else NET.revT[r.id] = 0;
+    // Name tag
+    _pv.set(r.x, r.y + 3.1, r.z).project(camera);
+    const on = r.connected && _pv.z < 1;
+    r.tag.style.display = on ? 'block' : 'none';
+    if (on) {
+      r.tag.style.transform = `translate(${((_pv.x + 1) / 2 * W) | 0}px,${((1 - _pv.y) / 2 * H) | 0}px) translate(-50%,-100%)`;
+      const hpP = clamp((+d.hp || 0) / Math.max(1, +d.mh || 1), 0, 1) * 100;
+      const html = `<b>${escHTML(r.name)}</b>${d.lu ? ' <span class="lu">⬆</span>' : ''}<div class="pbar"><i style="width:${hpP | 0}%"></i></div>` +
+        (dead ? `<div class="pdown">💀 DOWNED${rev > 0 ? ` · reviving ${Math.ceil(3 - rev)}…` : ' · stand next to revive'}</div>` : '');
+      if (r.tag._h !== html) { r.tag._h = html; r.tag.innerHTML = html; }
+    }
+  }
+  NET.uiT -= dt;
+  if (NET.uiT <= 0) {
+    NET.uiT = 0.25;
+    $('team').innerHTML = [...NET.remotes.values()].map(r => {
+      const d = (mp.players.get(r.id) || {}).data || {}, hpP = clamp((+d.hp || 0) / Math.max(1, +d.mh || 1), 0, 1) * 100;
+      return `<div class="tm${d.d ? ' down' : ''}${r.connected ? '' : ' off'}"><span>${CHARS[r.c].em} ${escHTML(r.name)}${r.connected ? '' : ' (lost)'}</span><div class="pbar"><i style="width:${hpP | 0}%"></i></div></div>`;
+    }).join('');
+  }
+}
+
+function predictKill(e) {   // client-side: hide it now, the host confirms with a 'k' event
+  if (e.boss) { e.hp = Math.max(e.hp, 1); return; }
+  e.dead = true; NET.pd.set(e.sid, performance.now());
+  emit(e.x, 0.8 * e.scale + (e.T.fly || 0), e.z, e.elite ? 30 : 10, e.T.pcol, 9, 0.28 * e.scale, 0.6, 18); sfx('kill');
+}
+
+/* ---------- Per-frame hooks called from updateGame ---------- */
+function netPre(dt) {
+  if (!NET.mp) return;
+  updateRemotes(dt);
+  NET.targets = netTargets();
+  if (P.char && state === 'levelup') P.invuln = Math.max(P.invuln, 0.3);   // safe while picking a card (the world keeps running in co-op)
+}
+function netPost(rdt) {
+  const mp = NET.mp; if (!mp || !mp.room) return;
+  NET.plT -= rdt;
+  if (NET.plT <= 0) {
+    NET.plT = 1 / 15;
+    mp.setPlayer({ x: r1(P.x), z: r1(P.z), y: r1(P.y), f: r2(P.face), hp: Math.max(0, Math.ceil(P.hp)), mh: Math.round(S.maxHp), l: P.level, d: P.dead ? 1 : 0, lu: state === 'levelup' ? 1 : 0 }, { unreliable: true });
+  }
+  NET.sendT -= rdt;
+  if (NET.sendT <= 0) {
+    NET.sendT = 0.125;
+    if (NET.role === 'host') { sendSnapshot(); flushEvents(); netHostCheckEnd(); }
+    else { queueStatusHits(); while (NET.hq.length) mp.send('hit', NET.hq.splice(0, 400), 'host'); }
+    if (NET.pkq.length) mp.send('pk', NET.pkq.splice(0, 400));
+  }
+}
+
+/* ---------- Host migration ---------- */
+function promoteToHost() {
+  NET.role = 'host';
+  for (const e of enemies) {
+    if (e.dead) continue;
+    e.tgt = null;
+    if (e.boss) { e.state = 'walk'; e.timer = 1.5; e.y = 0; } else { e.state = 0; e.timer = rand(0.5, 2); e.hidden = false; }
+  }
+  RUN.midDone = RUN.t >= 300 || bosses.some(b => b.kind === 'grumble');
+  RUN.finalDone = RUN.t >= 600 || bosses.some(b => b.kind === 'king');
+  RUN.nextSwarm = RUN.t + 30; RUN.lastMin = Math.floor(RUN.t / 60); RUN.spawnAcc = 0;
+  RUN.dir.evalT = 6; RUN.dir.squadT = 40; applyHeat(RUN.dir);
+  for (const t of teles) t.onDone = null;
+  banner('👑 You are the host now', 'var(--yellow)', 'the pit runs on your computer');
+}
+function demoteToClient() {
+  NET.role = 'client';
+  for (const t of teles) t.onDone = null;
+  for (const e of enemies) { e.nx = e.x; e.nz = e.z; }
+}
+
+/* ---------- Run start / end ---------- */
+function beginCountdown(run) {
+  NET.runId = run.id;
+  const el = $('countdown'); el.classList.remove('hidden');
+  clearInterval(NET.cdTimer);
+  const tick = () => {
+    const left = (run.at - NET.mp.serverTime()) / 1000;
+    if (left <= 0) { clearInterval(NET.cdTimer); el.classList.add('hidden'); startMPRun(run); return; }
+    el.textContent = Math.ceil(left);
+  };
+  tick(); NET.cdTimer = setInterval(tick, 100);
+}
+function startMPRun(run) {
+  const mp = NET.mp; if (!mp || !mp.room) return;
+  NET.runPlayers = new Set(Array.isArray(run.ids) ? run.ids : mp.playerList.map(p => p.id));
+  NET.inRun = true; NET.role = mp.isHost ? 'host' : 'client'; NET.n = Math.max(1, run.n || NET.runPlayers.size);
+  NET.evq.length = 0; NET.hq.length = 0; NET.pkq.length = 0; NET.pd.clear(); NET.revT = {}; NET.did = 0; NET.maxSid = 0;
+  NET.pfx = (mp.playerId || 'x').slice(-4);
+  const ids = [...NET.runPlayers].sort(), idx = Math.max(0, ids.indexOf(mp.playerId));
+  startRun(NET.myChar, { mp: true, angle: idx / Math.max(1, ids.length) * TAU });
+  buildRemotes();
+  NET.targets = netTargets();
+}
+function endMPRun() {
+  // called from endRun(): back to the room lobby afterwards
+  NET.inRun = false; NET.role = 'solo';
+  netCleanupRemotes();
+  const mp = NET.mp; if (!mp || !mp.room) return;
+  mp.setPlayer({ r: 0, d: 0, lu: 0 });
+  if (mp.isHost) { mp.setState('run', null).catch(() => {}); mp.updateRoom({ locked: false }).catch(() => {}); }
+}
+
+/* ---------- Lobby UI ---------- */
+function mpStatus(text, cls) { const s = $('mpStatus'); s.textContent = text; s.className = 'mpstatus ' + (cls || ''); }
+function mpError(msg) { $('mpErr').textContent = msg || ''; }
+const MP_ERRORS = { room_not_found: 'No room with that code. Check the letters and try again.', room_full: 'That room is full (4 players max).',
+  room_locked: 'That room is in the middle of a run. Try again when it ends.', timeout: 'The server took too long to answer. Try again.', not_connected: 'Not connected to the server.' };
+async function mpGuard(label, fn) {
+  mpError(''); const btns = document.querySelectorAll('#mpscreen button'); btns.forEach(b => b.disabled = true); mpStatus(label, 'busy');
+  try { await fn(); } catch (err) { mpError(MP_ERRORS[err && err.code] || (err && err.message) || 'Something went wrong.'); }
+  finally { btns.forEach(b => b.disabled = false); renderMP(); }
+}
+function mpEnsure() {
+  if (NET.mp && NET.mp.connected) return Promise.resolve(NET.mp);
+  if (NET.connecting) return NET.connecting;
+  if (typeof Multiplayer === 'undefined') return Promise.reject(new Error('Could not reach the multiplayer server. Check your internet connection and reload.'));
+  if (!NET.mp) { NET.mp = new Multiplayer({ url: MP_CFG.url, key: MP_CFG.key, name: SAVE.mpName }); wireMP(NET.mp); }
+  NET.connecting = NET.mp.connect().then(() => { NET.connecting = null; return NET.mp; }, err => { NET.connecting = null; throw err; });
+  return NET.connecting;
+}
+const lobbyData = () => ({ c: NET.myChar, r: 0, d: 0, lu: 0 });
+const mpQuick = () => mpGuard('Finding a room…', async () => { const mp = await mpEnsure(); await mp.quickJoin('coop', { type: 'coop', playerData: lobbyData() }); });
+const mpCreate = () => mpGuard('Creating room…', async () => { const mp = await mpEnsure(); await mp.create({ type: 'coop_private', playerData: lobbyData() }); });
+const mpJoinCode = () => {
+  const code = $('mpCode').value.trim().toUpperCase();
+  if (code.length < 4) { mpError('Type the room code your friend gave you.'); return; }
+  mpGuard('Joining ' + code + '…', async () => { const mp = await mpEnsure(); await mp.join(code, { type: 'coop_private', mustExist: true, playerData: lobbyData() }); });
+};
+function goMP() {
+  cleanupRun(); state = 'mp'; hideRunModels(); camera.clearViewOffset(); Sound.setIntensity(0);
+  if (!NET.myChar || !SAVE.unlocked.includes(NET.myChar)) NET.myChar = SAVE.unlocked.includes(SAVE.last) ? SAVE.last : 'brutus';
+  $('mpName').value = SAVE.mpName;
+  showScreen('mpscreen'); renderMP();
+  if (!NET.mp || !NET.mp.connected) mpEnsure().then(renderMP, err => { mpStatus('Offline', 'bad'); mpError(err.message || 'Could not connect.'); });
+}
+function renderMP() {
+  if (state !== 'mp') return;
+  const mp = NET.mp, inRoom = !!(mp && mp.room);
+  if (!mp || NET.connecting) mpStatus('Connecting…', 'busy');
+  else if (mp.connected) mpStatus('● Online', 'ok'); else mpStatus('Offline', 'bad');
+  $('mpOut').classList.toggle('hidden', inRoom); $('mpIn').classList.toggle('hidden', !inRoom);
+  if (!inRoom) return;
+  const room = mp.room, list = mp.playerList, me = mp.me, n = list.length;
+  $('mpRoomCode').textContent = room.id;
+  $('mpRoomKind').textContent = room.private ? 'Private room: share this code' : 'Public room: anyone can Quick Play in';
+  $('mpPlayers').innerHTML = list.map(p => {
+    const c = CHARS[p.data && p.data.c] || CHARS.brutus, host = p.id === room.host, ready = host || (p.data && p.data.r);
+    return `<div class="mpp${p.id === mp.playerId ? ' me' : ''}"><span class="em">${c.em}</span><span class="nm">${host ? '👑 ' : ''}${escHTML(p.name)}${p.id === mp.playerId ? ' (you)' : ''}</span>` +
+      `<span class="st ${ready ? 'ok' : ''}">${p.connected === false ? '📡 reconnecting' : host ? 'host' : ready ? '✓ ready' : '… not ready'}</span></div>`;
+  }).join('') + Array.from({ length: Math.max(0, (room.maxPlayers || 4) - n) }, () => '<div class="mpp empty">empty slot</div>').join('');
+  $('mpChars').innerHTML = CHAR_ORDER.map(id => {
+    const C = CHARS[id], locked = !SAVE.unlocked.includes(id);
+    return `<button class="mpc${id === NET.myChar ? ' sel' : ''}" data-c="${id}" ${locked ? 'disabled title="Unlock in single player"' : ''} style="--cc:${C.color}"><span>${locked ? '🔒' : C.em}</span>${C.name}</button>`;
+  }).join('');
+  for (const b of $('mpChars').querySelectorAll('button')) b.onclick = () => { NET.myChar = b.dataset.c; SAVE.last = NET.myChar; persist(); mp.setPlayer({ c: NET.myChar, r: 0 }); sfx('select'); renderMP(); };
+  $('mpDiff').innerHTML = `👥 <b>${n} player${n > 1 ? 's' : ''}</b> → monsters spawn <b>×${n}</b>${n > 1 ? ` and bosses have <b>×${n}</b> HP` : ''}. XP is shared, so you level up together.`;
+  const isHost = mp.isHost, others = list.filter(p => p.id !== room.host), allReady = others.every(p => p.data && p.data.r);
+  $('mpReady').classList.toggle('hidden', isHost);
+  $('mpReady').textContent = me && me.data && me.data.r ? '✓ Ready! (click to cancel)' : '✋ I\'m ready';
+  $('mpStart').classList.toggle('hidden', !isHost);
+  $('mpStart').disabled = !allReady || room.locked;
+  $('mpStart').textContent = allReady ? `▶ Start run (×${n})` : `Waiting for ${others.filter(p => !(p.data && p.data.r)).length} to ready up…`;
+  $('mpHint').textContent = isHost ? (n === 1 ? 'Invite friends with the code, or start solo.' : 'You are the host: start when everyone is ready.') : 'The host starts the run when everyone is ready.';
+}
+function mpStartRun() {
+  const mp = NET.mp; if (!mp || !mp.isHost) return;
+  const ids = mp.playerList.filter(p => p.connected !== false).map(p => p.id);
+  mp.updateRoom({ locked: true }).catch(() => {});
+  mp.setState('run', { id: Date.now().toString(36), at: mp.serverTime() + 3000, n: ids.length, ids }).catch(err => mpError(err.message));
+}
+function wireMP(mp) {
+  NET.wired = true;
+  const rr = () => renderMP();
+  mp.on('connected', rr); mp.on('joined', rr); mp.on('roomUpdated', rr); mp.on('playerUpdated', (p) => { if (state === 'mp') rr(); });
+  mp.on('playerJoined', p => { rr(); if (state === 'mp') sfx('coin'); });
+  mp.on('playerLeft', (p) => {
+    rr();
+    if (NET.inRun && NET.remotes.has(p.id)) { banner(escHTML(p.name) + ' left the run', 'var(--sub1)'); dropRemote(p.id); if (NET.role === 'host') NET.n = Math.max(1, NET.n - 1); }
+  });
+  mp.on('playerConnection', rr);
+  mp.on('host', (id, iAmHost) => {
+    rr();
+    if (!NET.inRun) return;
+    if (iAmHost && NET.role !== 'host') promoteToHost(); else if (!iAmHost && NET.role === 'host') demoteToClient();
+  });
+  mp.on('left', (room, reason) => {
+    if (NET.inRun) { NET.inRun = false; NET.role = 'solo'; SAVE.coins += RUN.coins; persist(); netCleanupRemotes(); goMenu(); }
+    if (reason && reason !== 'left') mpError('You left the room (' + reason + ').');
+    rr();
+  });
+  mp.on('reconnecting', () => { if (NET.inRun) banner('📡 Reconnecting…', 'var(--peach)'); mpStatus('Reconnecting…', 'busy'); });
+  mp.on('reconnected', () => { if (NET.inRun) banner('📡 Back online', 'var(--green)'); rr(); });
+  mp.on('disconnected', rr);
+  mp.on('error', err => { if (err && err.code === 'rate_limited') console.warn('[mp] rate limited'); });
+  mp.on('state:run', run => { if (run && run.at && run.id !== NET.runId && !NET.inRun && state === 'mp') beginCountdown(run); });
+  mp.onMessage('w', d => { if (isClient()) applySnapshot(d); });
+  mp.onMessage('ev', list => { if (isClient()) applyEvents(list); });
+  mp.onMessage('hit', list => { if (NET.inRun && NET.role === 'host' && Array.isArray(list)) applyHits(list); });
+  mp.onMessage('pk', list => { if (NET.inRun) applyPickups(list); });
+  mp.onMessage('rev', () => {
+    if (!NET.inRun || !P.dead || RUN.endT > 0) return;
+    P.dead = false; P.hp = S.maxHp * 0.4; P.invuln = 2.5; CHAR_MODELS[P.char].rig.rotation.z = 0;
+    banner('🤝 REVIVED!', 'var(--green)', 'back into the pit'); sfx('heal'); fxRing(P.x, 0.3, P.z, 0.5, 5, 0.5, COL.green);
+  });
+}
+$('mpName').addEventListener('change', () => {
+  const v = $('mpName').value.replace(/[^\w \-]/g, '').trim().slice(0, 16) || SAVE.mpName;
+  SAVE.mpName = v; persist(); $('mpName').value = v;
+  if (NET.mp && NET.mp.connected) NET.mp.setName(v).then(renderMP).catch(() => {});
+});
+$('mpCode').addEventListener('input', () => { $('mpCode').value = $('mpCode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
+$('mpCode').addEventListener('keydown', e => { if (e.key === 'Enter') mpJoinCode(); e.stopPropagation(); });
+$('mpName').addEventListener('keydown', e => e.stopPropagation());
+click('bCoop', goMP);
+click('mpQuick', mpQuick); click('mpCreate', mpCreate); click('mpJoin', mpJoinCode);
+click('mpReady', () => { const mp = NET.mp; if (mp && mp.room) { mp.setPlayer({ r: mp.me && mp.me.data && mp.me.data.r ? 0 : 1 }); renderMP(); } });
+click('mpStart', mpStartRun);
+click('mpCopy', () => { const code = $('mpRoomCode').textContent; (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => { $('mpCopy').textContent = '✓ Copied'; }, () => { $('mpCopy').textContent = code; }); setTimeout(() => { $('mpCopy').textContent = '📋 Copy'; }, 1500); });
+click('mpLeave', () => { if (NET.mp && NET.mp.room) NET.mp.leave().catch(() => {}).then(renderMP); });
+click('mpBack', () => { if (NET.mp && NET.mp.room) NET.mp.leave().catch(() => {}); goMenu(); });
+document.addEventListener('visibilitychange', () => {
+  // A hidden tab stops simulating, so hand the world to a teammate whose tab is visible
+  const mp = NET.mp;
+  if (document.hidden && NET.inRun && NET.role === 'host' && mp) {
+    const other = mp.playerList.find(p => p.id !== mp.playerId && p.connected !== false && NET.runPlayers.has(p.id));
+    if (other) mp.transferHost(other.id).catch(() => {});
+  }
+});
+
 /* =====================================================================
    27. BOOT
    ===================================================================== */
@@ -2656,7 +3271,7 @@ $('loading').remove();
 goMenu();
 requestAnimationFrame(frame);
 // Small debug hook for testing in the console
-window.__MM = { get state() { return state; }, get P() { return P; }, get RUN() { return RUN; }, get S() { return S; }, enemies, bosses, startRun, spawnBoss, gainXP, SAVE, AB, applyOption, killAll: () => enemies.forEach(e => !e.boss && killEnemy(e)),
+window.__MM = { get state() { return state; }, get P() { return P; }, get RUN() { return RUN; }, get S() { return S; }, enemies, bosses, startRun, spawnBoss, gainXP, SAVE, AB, applyOption, killAll: () => enemies.forEach(e => !e.boss && killEnemy(e)), NET, goMP,
   // step(n): advance the game n frames at 60fps (auto-picks the first level-up card) — handy for headless testing
   setMove(x, z) { touch.x = x; touch.y = -z; }, spawnEnemy, ETYPES, dropGem, drops, teles, ebullets, hazards,
   step(n = 60, dt = 1 / 60) { for (let i = 0; i < n; i++) { if (state === 'levelup') chooseCard(0); if (state === 'playing') updateGame(dt); } renderer.render(scene, camera); return state; } };
