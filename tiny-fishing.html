@@ -87,24 +87,6 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   #rail{top:112px;bottom:150px;width:38px}
 }
 </style>
-<script data-zd-discreet>/* Discrete Mode: follows the switch on the game library page (shared browser storage) */
-(function(){var FAKE="Fisheries & Resource Economics | Learning Hub",ICON="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232f6fed%22/%3E%3Cpath%20d%3D%22M14%2018h16c3%200%205%202%205%205v23c0-3-2-5-5-5H14zM50%2018H34c-3%200-5%202-5%205v23c0-3%202-5%205-5h16z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E",KEY="zd.discreet",real=null,made=null,saved=[],busy=false;
-function on(){try{return localStorage.getItem(KEY)==="1";}catch(e){return false;}}
-function links(){return document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]');}
-function apply(){if(busy)return;busy=true;try{var d=on();
- if(d){if(document.title!==FAKE){real=document.title;document.title=FAKE;}
-  var ls=links(),i;if(!saved.length&&ls.length){for(i=0;i<ls.length;i++){if(!ls[i].hasAttribute("data-zd")){saved.push([ls[i],ls[i].getAttribute("href")]);}}}
-  for(i=0;i<ls.length;i++){if(ls[i]!==made){ls[i].setAttribute("href",ICON);ls[i].removeAttribute("type");}}
-  if(!ls.length&&!made&&document.head){made=document.createElement("link");made.rel="icon";made.setAttribute("data-zd","1");made.href=ICON;document.head.appendChild(made);}
- }else{if(real!==null&&document.title===FAKE){document.title=real;}real=null;
-  for(var j=0;j<saved.length;j++){if(saved[j][1]===null)saved[j][0].removeAttribute("href");else saved[j][0].setAttribute("href",saved[j][1]);}saved=[];
-  if(made&&made.parentNode){made.parentNode.removeChild(made);}made=null;}
-}catch(e){}busy=false;}
-apply();
-document.addEventListener("DOMContentLoaded",function(){apply();var t=document.querySelector("title");if(t&&window.MutationObserver){new MutationObserver(apply).observe(t,{childList:true,characterData:true,subtree:true});}});
-window.addEventListener("storage",function(e){if(e.key===KEY||e.key===null)apply();});
-window.addEventListener("pageshow",apply);document.addEventListener("visibilitychange",apply);window.addEventListener("focus",apply);
-})();</script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -310,50 +292,50 @@ const MUT=[
 const f_m=v=>fmtm(v), f_x=v=>'×'+(v>=100?v.toFixed(0):v.toFixed(2)), f_n=v=>String(Math.round(v)), f_s=v=>v.toFixed(2)+'s', f_p=v=>Math.round(v*100)+'%', f_ms=v=>fmt(v)+' m/s', f_px=v=>Math.round(v)+' px';
 const UPG=[
  // hook
- {id:'line',grp:'hook',ic:'📏',name:'Line Length',base:20,g:1.4,fn:l=>40*Math.pow(1.115,l),f:f_m,d:'How deep the hook can dive'},
- {id:'cap',grp:'hook',ic:'🧺',name:'Hook Capacity',base:12,g:1.34,fn:l=>3+l,f:l=>f_n(l)+' fish',d:'Fish per cast'},
- {id:'speed',grp:'hook',ic:'⚡',name:'Reel Speed',base:15,g:1.36,fn:l=>26*Math.pow(1.1,l),f:f_ms,d:'Faster casts'},
- {id:'hook',grp:'hook',ic:'🪝',name:'Hook Size',base:25,g:1.33,fn:l=>Math.min(30*(1+0.1*l),260),f:f_px,d:'Catch fish from further away'},
+ {id:'line',grp:'hook',ic:'📏',name:'Line Length',base:20,g:1.26,fn:l=>40*Math.pow(1.1,l),f:f_m,d:'How deep the hook can dive'},
+ {id:'cap',grp:'hook',ic:'🧺',name:'Hook Capacity',base:12,g:1.47,fn:l=>3+Math.floor(l*.95),f:l=>f_n(l)+' fish',d:'Fish per cast'},
+ {id:'speed',grp:'hook',ic:'⚡',name:'Reel Speed',base:15,g:1.41,fn:l=>26*Math.pow(1.066,l),f:f_ms,d:'Faster casts'},
+ {id:'hook',grp:'hook',ic:'🪝',name:'Hook Size',base:25,g:1.47,fn:l=>Math.min(24*(1+0.08*l),110),f:f_px,d:'Catch fish from further away'},
  {id:'auto',grp:'hook',ic:'🤖',name:'Auto-Fisher',base:1500,g:1,max:1,fn:l=>l,f:l=>l?'Unlocked':'Locked',d:'Casts & steers by itself'},
  // net
- {id:'netR',grp:'net',ic:'🕸️',name:'Net Size',base:40,g:1.3,fn:l=>60*Math.pow(1.09,l),f:f_px,d:'Wider net, bigger fish'},
- {id:'netCap',grp:'net',ic:'🐠',name:'Net Capacity',base:50,g:1.3,fn:l=>5+2*l,f:l=>f_n(l)+' fish',d:'Fish per throw'},
- {id:'netReach',grp:'net',ic:'⬇️',name:'Net Reach',base:30,g:1.3,fn:l=>50*Math.pow(1.115,l),f:f_m,d:'Max throw depth'},
- {id:'netCD',grp:'net',ic:'⏱️',name:'Net Speed',base:60,g:1.34,fn:l=>Math.max(.3,2.4*Math.pow(.93,l)),f:f_s,d:'Cooldown between throws'},
+ {id:'netR',grp:'net',ic:'🕸️',name:'Net Size',base:40,g:1.38,fn:l=>60*Math.pow(1.09,l),f:f_px,d:'Wider net, bigger fish'},
+ {id:'netCap',grp:'net',ic:'🐠',name:'Net Capacity',base:50,g:1.38,fn:l=>5+2*l,f:l=>f_n(l)+' fish',d:'Fish per throw'},
+ {id:'netReach',grp:'net',ic:'⬇️',name:'Net Reach',base:30,g:1.38,fn:l=>50*Math.pow(1.1,l),f:f_m,d:'Max throw depth'},
+ {id:'netCD',grp:'net',ic:'⏱️',name:'Net Speed',base:60,g:1.42,fn:l=>Math.max(.3,2.4*Math.pow(.93,l)),f:f_s,d:'Cooldown between throws'},
  // spear
- {id:'spRange',grp:'spear',ic:'🎯',name:'Spear Range',base:40,g:1.28,fn:l=>Math.min(240+45*l,1600),f:v=>fmtm(v/PPM),d:'How far the spear flies'},
- {id:'spPierce',grp:'spear',ic:'🔱',name:'Piercing',base:80,g:1.35,fn:l=>1+l,f:l=>f_n(l)+' fish',d:'Fish per spear'},
- {id:'spCD',grp:'spear',ic:'⏱️',name:'Quick Draw',base:70,g:1.33,fn:l=>Math.max(.12,.9*Math.pow(.93,l)),f:f_s,d:'Reload time'},
- {id:'spDive',grp:'spear',ic:'🤿',name:'Dive Depth',base:40,g:1.3,fn:l=>45*Math.pow(1.115,l),f:f_m,d:'How deep the diver can swim'},
+ {id:'spRange',grp:'spear',ic:'🎯',name:'Spear Range',base:40,g:1.36,fn:l=>Math.min(240+45*l,1600),f:v=>fmtm(v/PPM),d:'How far the spear flies'},
+ {id:'spPierce',grp:'spear',ic:'🔱',name:'Piercing',base:80,g:1.43,fn:l=>1+l,f:l=>f_n(l)+' fish',d:'Fish per spear'},
+ {id:'spCD',grp:'spear',ic:'⏱️',name:'Quick Draw',base:70,g:1.41,fn:l=>Math.max(.12,.9*Math.pow(.93,l)),f:f_s,d:'Reload time'},
+ {id:'spDive',grp:'spear',ic:'🤿',name:'Dive Depth',base:40,g:1.38,fn:l=>45*Math.pow(1.1,l),f:f_m,d:'How deep the diver can swim'},
  // rod
- {id:'rBar',grp:'rod',ic:'📶',name:'Catch Bar',base:50,g:1.3,fn:l=>Math.min(.72,.2+.018*l),f:f_p,d:'Bigger green zone'},
- {id:'rPow',grp:'rod',ic:'💪',name:'Reel Strength',base:60,g:1.32,fn:l=>1+.12*l,f:f_x,d:'Reel in faster'},
- {id:'rReach',grp:'rod',ic:'⬇️',name:'Rod Reach',base:35,g:1.3,fn:l=>40*Math.pow(1.115,l),f:f_m,d:'Max cast depth'},
- {id:'rTrophy',grp:'rod',ic:'🏆',name:'Trophy Value',base:90,g:1.36,fn:l=>4*Math.pow(1.15,l),f:f_x,d:'Fight reward multiplier'},
+ {id:'rBar',grp:'rod',ic:'📶',name:'Catch Bar',base:50,g:1.38,fn:l=>Math.min(.72,.2+.018*l),f:f_p,d:'Bigger green zone'},
+ {id:'rPow',grp:'rod',ic:'💪',name:'Reel Strength',base:60,g:1.4,fn:l=>1+.12*l,f:f_x,d:'Reel in faster'},
+ {id:'rReach',grp:'rod',ic:'⬇️',name:'Rod Reach',base:35,g:1.38,fn:l=>40*Math.pow(1.1,l),f:f_m,d:'Max cast depth'},
+ {id:'rTrophy',grp:'rod',ic:'🏆',name:'Trophy Value',base:90,g:1.44,fn:l=>4*Math.pow(1.15,l),f:f_x,d:'Fight reward multiplier'},
  // traps
  {id:'tCount',grp:'trap',ic:'🪤',name:'More Traps',base:150,g:2,max:11,fn:l=>1+l,f:l=>f_n(l)+' traps',d:'Set another trap'},
- {id:'tCap',grp:'trap',ic:'🦀',name:'Trap Capacity',base:60,g:1.3,fn:l=>2+l,f:l=>f_n(l)+' fish',d:'Fish per harvest'},
- {id:'tSpeed',grp:'trap',ic:'⏱️',name:'Trap Bait',base:80,g:1.32,fn:l=>Math.max(2,28*Math.pow(.93,l)),f:f_s,d:'Fill time'},
- {id:'tReach',grp:'trap',ic:'⬇️',name:'Trap Depth',base:50,g:1.3,fn:l=>30*Math.pow(1.115,l),f:f_m,d:'Max trap depth'},
+ {id:'tCap',grp:'trap',ic:'🦀',name:'Trap Capacity',base:60,g:1.38,fn:l=>2+l,f:l=>f_n(l)+' fish',d:'Fish per harvest'},
+ {id:'tSpeed',grp:'trap',ic:'⏱️',name:'Trap Bait',base:80,g:1.4,fn:l=>Math.max(2,28*Math.pow(.93,l)),f:f_s,d:'Fill time'},
+ {id:'tReach',grp:'trap',ic:'⬇️',name:'Trap Depth',base:50,g:1.38,fn:l=>30*Math.pow(1.1,l),f:f_m,d:'Max trap depth'},
  {id:'tAuto',grp:'trap',ic:'🤖',name:'Auto-Collector',base:4000,g:1,max:1,fn:l=>l,f:l=>l?'Unlocked':'Locked',d:'Collects traps for you'},
  // tnt
- {id:'tR',grp:'tnt',ic:'💥',name:'Blast Radius',base:100,g:1.32,fn:l=>90*Math.pow(1.09,l),f:f_px,d:'Bigger boom'},
- {id:'tntCap',grp:'tnt',ic:'🐟',name:'Blast Capacity',base:120,g:1.3,fn:l=>8+3*l,f:l=>f_n(l)+' fish',d:'Fish per blast'},
- {id:'tntReach',grp:'tnt',ic:'⬇️',name:'Throw Depth',base:90,g:1.3,fn:l=>40*Math.pow(1.115,l),f:f_m,d:'Max blast depth'},
- {id:'tntCD',grp:'tnt',ic:'⏱️',name:'Fuse Craft',base:150,g:1.35,fn:l=>Math.max(.6,4*Math.pow(.93,l)),f:f_s,d:'Cooldown'},
+ {id:'tR',grp:'tnt',ic:'💥',name:'Blast Radius',base:100,g:1.4,fn:l=>90*Math.pow(1.09,l),f:f_px,d:'Bigger boom'},
+ {id:'tntCap',grp:'tnt',ic:'🐟',name:'Blast Capacity',base:120,g:1.38,fn:l=>8+3*l,f:l=>f_n(l)+' fish',d:'Fish per blast'},
+ {id:'tntReach',grp:'tnt',ic:'⬇️',name:'Throw Depth',base:90,g:1.38,fn:l=>40*Math.pow(1.1,l),f:f_m,d:'Max blast depth'},
+ {id:'tntCD',grp:'tnt',ic:'⏱️',name:'Fuse Craft',base:150,g:1.43,fn:l=>Math.max(.6,4*Math.pow(.93,l)),f:f_s,d:'Cooldown'},
  // global
- {id:'price',grp:'all',ic:'💹',name:'Market Price',base:25,g:1.5,fn:l=>Math.pow(1.12,l),f:f_x,d:'All fish sell for more'},
- {id:'luck',grp:'all',ic:'🍀',name:'Lucky Lure',base:200,g:1.55,fn:l=>1+.25*l,f:f_x,d:'Rare mutation chance'}
+ {id:'price',grp:'all',ic:'💹',name:'Market Price',base:26,g:1.66,fn:l=>Math.pow(1.0875,l),f:f_x,d:'All fish sell for more'},
+ {id:'luck',grp:'all',ic:'🍀',name:'Lucky Lure',base:300,g:1.7,fn:l=>1+.25*l,f:f_x,d:'Rare mutation chance'}
 ];
 const UBY={};UPG.forEach(u=>UBY[u.id]=u);
 
 const MODES=[
  {id:'hook',ic:'🎣',name:'Hook & Line',cost:0,hint:'Click to drop the hook • move your mouse to steer • click again to reel up early'},
- {id:'net',ic:'🕸️',name:'Cast Net',cost:150,hint:'Click the water to throw the net • bigger nets catch bigger fish • scroll to look deeper'},
- {id:'spear',ic:'🔱',name:'Spearfishing',cost:600,hint:'Aim & click to throw your spear • scroll / use the rail to dive deeper'},
- {id:'rod',ic:'🎏',name:'Rod & Reel',cost:2500,hint:'Click to cast • click when "!" appears • HOLD to keep the green bar on the fish'},
- {id:'trap',ic:'🪤',name:'Crab Traps',cost:8000,hint:'Traps fill by themselves, even in other modes • click a ready trap to collect'},
- {id:'tnt',ic:'💣',name:'Dynamite',cost:25000,hint:'Click to throw dynamite (costs coins) • huge area, huge hauls'}
+ {id:'net',ic:'🕸️',name:'Cast Net',cost:300,hint:'Click the water to throw the net • bigger nets catch bigger fish • scroll to look deeper'},
+ {id:'spear',ic:'🔱',name:'Spearfishing',cost:1500,hint:'Aim & click to throw your spear • scroll / use the rail to dive deeper'},
+ {id:'rod',ic:'🎏',name:'Rod & Reel',cost:6000,hint:'Click to cast • click when "!" appears • HOLD to keep the green bar on the fish'},
+ {id:'trap',ic:'🪤',name:'Crab Traps',cost:20000,hint:'Traps fill by themselves, even in other modes • click a ready trap to collect'},
+ {id:'tnt',ic:'💣',name:'Dynamite',cost:60000,hint:'Click to throw dynamite (costs coins) • huge area, huge hauls'}
 ];
 
 /* ================= SAVE ================= */
@@ -1041,9 +1023,10 @@ function drawSnow(dt){
   ctx.restore();
 }
 /* ---- fx ---- */
-function addBubble(x,y,n){for(let i=0;i<(n||1);i++)parts.push({k:'b',x:x+rr(-6,6),y:y+rr(-4,4),vx:rr(-8,8),vy:rr(-40,-90),life:0,max:rr(1.2,2.6),r:rr(1.5,4.5)});}
+function capParts(){if(parts.length>420)parts.splice(0,parts.length-420);}
+function addBubble(x,y,n){capParts();for(let i=0;i<(n||1);i++)parts.push({k:'b',x:x+rr(-6,6),y:y+rr(-4,4),vx:rr(-8,8),vy:rr(-40,-90),life:0,max:rr(1.2,2.6),r:rr(1.5,4.5)});}
 function addSplash(x,y,n){for(let i=0;i<(n||14);i++)parts.push({k:'d',x:x+rr(-10,10),y:y,vx:rr(-120,120),vy:rr(-260,-80),life:0,max:rr(.5,1),r:rr(1.5,4),g:700});}
-function addSpark(x,y,col,n,sp){for(let i=0;i<(n||8);i++){const a=Math.random()*TAU,v=rr(40,sp||180);parts.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0,max:rr(.4,.9),r:rr(1.5,3.5),col:col||'#fff',g:0});}}
+function addSpark(x,y,col,n,sp){capParts();for(let i=0;i<(n||8);i++){const a=Math.random()*TAU,v=rr(40,sp||180);parts.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0,max:rr(.4,.9),r:rr(1.5,3.5),col:col||'#fff',g:0});}}
 function addText(x,y,txt,col,size){texts.push({x,y,txt,col:col||'#fff',size:size||18,life:0,max:1.3});}
 function addRing(x,y,r1,col,dur,w){rings.push({x,y,r:0,r1,t:0,dur:dur||.5,col:col||'#fff',w:w||4});}
 function addFly(sp,mut,x0,y0,x1,y1,dur,s,flip){flies.push({sp,mut,x0,y0,x1,y1,t:0,dur:dur||.7,s:s||1,flip:flip||1,rot:rr(-1,1)});}
@@ -1146,7 +1129,7 @@ const HHR={fish:.18,tall:.4,long:.1,round:.4,eel:.12,ray:.4,shark:.15,whale:.18,
 const tipWY=()=>boat.tipY+camPx,deckWY=()=>boat.deckY+camPx;
 const hookR=()=>Math.min(st('hook'),Math.min(W,H)*.3);
 const hookSpeedPx=()=>st('speed')*PPM;
-const DENS=()=>24*clamp(W/1100,.7,1.3);
+const DENS=()=>19*clamp(W/1100,.7,1.3);
 let initFill=false;
 
 /* ---------- economy ---------- */
@@ -1183,8 +1166,10 @@ function addCatch(sp,mut,d){
 /* ---------- fish world ---------- */
 function makeFish(y,offscreen,spo,xo,dirO,vxo){
   const d=y/PPM,sp=spo||pickSpecies(d),mut=rollMut(),dir=dirO||(Math.random()<.5?1:-1);
-  const deep=sp.zone===LASTZ?1+Math.min(1.2,Math.max(0,(d-4600)/6000)):1;
-  const s=(mut===3?1.6:1)*rr(.9,1.12)*deep*(W<600?.8:1),L=sp.size*s;
+  let s=(mut===3?1.4:1)*rr(.9,1.12)*(W<600?.8:1);
+  const maxL=Math.max(90,Math.min(W*.3,H*.46))*(mut===3?1.15:1);   /* never bigger than ~1/3 of the screen */
+  if(sp.size*s>maxL)s=maxL/sp.size;
+  const L=sp.size*s;
   const f={sp,mut,dir,s,L,y,t:Math.random()*10,ph:Math.random()*TAU,
     hw:L*(sp.vert?.3:.4),hh:Math.max(10,L*(sp.vert?.5:(HHR[sp.shape]||.2)))};
   f.vx=vxo||dir*sp.spd*rr(.7,1.3)*(sp.vert?.4:1);
@@ -1197,7 +1182,7 @@ function spawnAt(y,offscreen){
 }
 function ensureFish(){
   const hk=curMode==='hook'&&hook.st!=='idle';
-  const look=curMode==='hook'&&hook.st==='down'?clamp(st('line')*PPM-hook.y,H*.9,H*5):H*.9;
+  const look=curMode==='hook'&&hook.st==='down'?clamp(st('line')*PPM-hook.y,H*.9,H*2.2):H*.9;
   const y0=Math.max(30,camPx-H*.45),y1=Math.max(y0+H,camPx+H*1.45+(curMode==='hook'?look:0));
   let n=0;
   for(let i=fish.length-1;i>=0;i--){const f=fish[i];
@@ -1205,7 +1190,7 @@ function ensureFish(){
     if(f.y>=y0&&f.y<=y1)n++;
   }
   const target=Math.ceil((y1-y0)/H*DENS());
-  let guard=0;const lim=hk?60:6;
+  let guard=0;const lim=hk?14:6;
   while(n<target&&guard<lim){
     const y=rr(y0,y1),vis=!initFill&&y>camPx-80&&y<camPx+H+80;
     spawnAt(y,vis);n++;guard++;
