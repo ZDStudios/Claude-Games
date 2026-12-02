@@ -4281,7 +4281,7 @@ void main() {
         <div><span>Money earned</span><b>$${e.money}</b></div>
         <div><span>Best ever</span><b>$${zd.bestMoney}</b></div>
       </div>
-      ${n?`<p>Next shift: busier, less patient customers.</p>`:`<p>Earn at least 2½ stars to unlock the next shift.</p>`}`,[[`Next Shift`,n?``:`ghost`,()=>this.onStart?.(e.level+1)],[`Retry Shift`,`ghost`,()=>this.onStart?.(e.level)],[`Main Menu`,`alt`,()=>this.onQuit?.()]])}},Ud=class{renderer;scene=new Pn;camera=new Va(70,1,.03,60);input;player;world;hud;interaction;fridge;particles;prep;stove;oven;microwave;bin;shift;menus;smokeTmp=new U;state=`menu`;sensitivity=1;clock=new mo;time=0;fps=60;burnWarning=!1;warnT=0;constructor(e,t){this.renderer=new El({canvas:e,antialias:!0,powerPreference:`high-performance`}),this.renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5)),this.renderer.shadowMap.enabled=!0,this.renderer.shadowMap.type=2,this.renderer.toneMapping=4,this.renderer.toneMappingExposure=1.05,this.scene.background=new K(2830648),this.scene.add(this.camera),this.input=new Dl(e),this.player=new Ol(this.camera),this.world=new pu(this.scene,this.camera),this.hud=new hu(t),au(this.world),Ju(this.world),this.fridge=new Yu(this.world),this.particles=new $u(this.scene),this.prep=new ld(this.world,this.particles),this.stove=new xd(this),this.oven=new Sd(this),this.microwave=new Cd(this),this.bin=new wd(this),this.resetKitchen(),this.interaction=new vu(this),this.interaction.itemUses.push(e=>e.type===`bowl`?e.contents.map(e=>e.ing?.cook===`raw`?e.ing.def.id:``).sort().join(`,`)===`egg,flour,milk`?{label:`Whisk into batter`,run:()=>{for(let t of[...e.contents])this.world.destroy(t);this.world.addToContainer(this.world.spawn(Hu(`batter`)),e),$.whisk();let t=e.root.getWorldPosition(this.smokeTmp);this.particles.emit(`puff`,t.x,t.y+.1,t.z,6,16774080)}}:e.contents.length?{label:`Need milk + flour + egg to whisk`,run:()=>{}}:null:null),this.world.onEnterContainer=(e,t)=>{let n=e.ing;n&&n.def.crack&&n.form===`whole`&&(t.type===`pan`||t.type===`bowl`)&&(n.form=`cracked`,Vu(e),$.chop())},this.shift=new Nd(this),this.shift.onEnd=e=>this.endShift(e),this.menus=new Hd(t),this.menus.onStart=e=>this.startShift(e),this.menus.onResume=()=>this.resume(),this.menus.onQuit=()=>this.toMenu(),this.menus.onSettings=()=>this.applySettings(),this.input.onLockChange=e=>{!e&&this.state===`playing`&&this.pause()},this.applySettings(),this.toMenu(),window.addEventListener(`resize`,()=>this.resize()),this.resize()}resetKitchen(){for(let e of[...this.world.items])e.loc.t!==`container`&&this.world.destroy(e);this.prep.reset(),this.stove.reset(),this.oven.reset(),this.microwave.reset();let e=this.world.surfaces.find(e=>e.name===`Island`);this.world.placeOnSurface(this.world.spawn(sd()),e,new U(.75,0,.2),0),this.particles.clear(),this.world.held=null}applySettings(){this.sensitivity=Rd.sensitivity,$.setVolume(Rd.volume)}startShift(e){$.unlock(),this.resetKitchen(),this.fridge.open=!1,this.oven.open=!1,this.player.reset(0,2.2,0),this.shift.start(e),this.menus.hide(),this.hud.show(!0),this.hud.updateShift(this.shift,0,!0),this.hud.toast(`Shift ${e} — orders incoming!`,`info`,2),this.state=`playing`,this.input.requestLock()}pause(){this.state===`playing`&&(this.state=`paused`,$.silenceLoops(),this.hud.showBoard(null),this.menus.pause(),this.input.exitLock())}resume(){this.menus.hide(),this.state=`playing`,this.input.requestLock()}toMenu(){this.state=`menu`,this.shift.running=!1,$.silenceLoops(),this.hud.show(!1),this.input.exitLock(),this.player.reset(-2.6,2.6,-.75),this.menus.main()}endShift(e){this.state=`summary`,$.silenceLoops(),$.bell(),this.hud.showBoard(null),this.hud.show(!1),this.input.exitLock(),this.menus.summary(e)}onHeatResult(e,t,n){e.cooked&&(n?$.ding():$.softDing()),e.burnt&&($.poof(),this.particles.emit(`smoke`,t.x,t.y+.1,t.z,14,2763306),this.hud.toast(`Something burnt!`,`bad`))}emitBurntSmoke(e){for(let t of this.world.items)t.ing?.cook!==`burnt`||Math.random()>e*5||(t.root.getWorldPosition(this.smokeTmp),t.loc.t===`held`&&(this.smokeTmp.y+=.05),this.particles.emit(`smoke`,this.smokeTmp.x,this.smokeTmp.y+.05,this.smokeTmp.z,1,4473924))}resize(){let e=window.innerWidth||1280,t=window.innerHeight||720;this.renderer.setSize(e,t,!1),this.camera.aspect=e/t,this.camera.updateProjectionMatrix()}start(){this.renderer.setAnimationLoop(()=>this.frame())}frame(){let e=Math.min(this.clock.getDelta(),.05);this.fps+=(1/Math.max(e,.001)-this.fps)*.05,this.tick(e),this.renderer.render(this.scene,this.camera)}tick(e){this.time+=e,this.update(e),this.input.endFrame()}update(e){this.state===`playing`&&(this.player.look(this.input.mouseDX,this.input.mouseDY,this.sensitivity),this.player.update(e,this.input,this.world.colliders),this.world.update(e,()=>$.drop()),this.interaction.update()),this.fridge.update(e),this.prep.update(e),this.state===`playing`?(this.burnWarning=!1,this.stove.update(e),this.oven.update(e),this.microwave.update(e),this.emitBurntSmoke(e),this.warnT-=e,this.burnWarning&&this.warnT<=0&&($.warn(),this.warnT=.45),this.shift.update(e),this.state===`playing`&&(this.hud.updateShift(this.shift,e),this.hud.showBoard(this.input.isDown(`Tab`)?this.shift:null),(this.input.wasPressed(`Escape`)||this.input.wasPressed(`KeyP`))&&this.pause())):this.state===`menu`&&(this.player.yaw=-.75+Math.sin(this.time*.15)*.35,this.player.update(0,this.input,this.world.colliders)),this.bin.update(e),this.particles.update(e),this.hud.update(e)}},Wd=document.getElementById(`game`),Gd=new Ud(Wd,document.getElementById(`ui`));Gd.start(),Wd.addEventListener(`click`,()=>{$.unlock(),Gd.state===`playing`&&!Gd.input.locked&&Gd.input.requestLock()});var Kd={aim(e,t,n){let r=Gd.camera.position,i=e-r.x,a=t-r.y,o=n-r.z;Gd.player.yaw=Math.atan2(-i,-o),Gd.player.pitch=Math.atan2(a,Math.hypot(i,o))},at(e,t){Gd.player.reset(e,t,Gd.player.yaw)},frame:async()=>{Gd.tick(1/60)},step(e){for(let t=0;t<e*60;t++)Gd.tick(1/60)},render(){Gd.renderer.render(Gd.scene,Gd.camera)},async click(){await Kd.frame();let e=Kd.status();return Gd.input.clicked=!0,await Kd.frame(),{did:e.click,...Kd.status()}},async use(){await Kd.frame();let e=Kd.status();return Gd.input.pressed.add(`KeyE`),await Kd.frame(),{did:e.e,...Kd.status()}},async key(e){return await Kd.frame(),Gd.input.pressed.add(e),await Kd.frame(),Kd.status()},status(){let e=Gd.interaction.actions;return{held:Gd.world.held?.fullName??null,click:e.click?.label??null,e:e.e?.label??null}},async look(e,t,n){return Kd.aim(e,t,n),await Kd.frame(),Kd.status()}};window.__game=Gd,window.T=Kd,window.__cs={Y,X,Z,Ll,Group:G,Mesh:vi,Sprite:$r,SpriteMaterial:zr};</script>
+      ${n?`<p>Next shift: busier, less patient customers.</p>`:`<p>Earn at least 2½ stars to unlock the next shift.</p>`}`,[[`Next Shift`,n?``:`ghost`,()=>this.onStart?.(e.level+1)],[`Retry Shift`,`ghost`,()=>this.onStart?.(e.level)],[`Main Menu`,`alt`,()=>this.onQuit?.()]])}},Ud=class{renderer;scene=new Pn;camera=new Va(70,1,.03,60);input;player;world;hud;interaction;fridge;particles;prep;stove;oven;microwave;bin;shift;menus;smokeTmp=new U;state=`menu`;sensitivity=1;clock=new mo;time=0;fps=60;burnWarning=!1;warnT=0;constructor(e,t){this.renderer=new El({canvas:e,antialias:!0,powerPreference:`high-performance`}),this.renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5)),this.renderer.shadowMap.enabled=!0,this.renderer.shadowMap.type=2,this.renderer.toneMapping=4,this.renderer.toneMappingExposure=1.05,this.scene.background=new K(2830648),this.scene.add(this.camera),this.input=new Dl(e),this.player=new Ol(this.camera),this.world=new pu(this.scene,this.camera),this.hud=new hu(t),au(this.world),Ju(this.world),this.fridge=new Yu(this.world),this.particles=new $u(this.scene),this.prep=new ld(this.world,this.particles),this.stove=new xd(this),this.oven=new Sd(this),this.microwave=new Cd(this),this.bin=new wd(this),this.resetKitchen(),this.interaction=new vu(this),this.interaction.itemUses.push(e=>e.type===`bowl`?e.contents.map(e=>e.ing?.cook===`raw`?e.ing.def.id:``).sort().join(`,`)===`egg,flour,milk`?{label:`Whisk into batter`,run:()=>{for(let t of[...e.contents])this.world.destroy(t);this.world.addToContainer(this.world.spawn(Hu(`batter`)),e),$.whisk();let t=e.root.getWorldPosition(this.smokeTmp);this.particles.emit(`puff`,t.x,t.y+.1,t.z,6,16774080)}}:e.contents.length?{label:`Need milk + flour + egg to whisk`,run:()=>{}}:null:null),this.world.onEnterContainer=(e,t)=>{let n=e.ing;n&&n.def.crack&&n.form===`whole`&&(t.type===`pan`||t.type===`bowl`)&&(n.form=`cracked`,Vu(e),$.chop())},this.shift=new Nd(this),this.shift.onEnd=e=>this.endShift(e),this.menus=new Hd(t),this.menus.onStart=e=>this.startShift(e),this.menus.onResume=()=>this.resume(),this.menus.onQuit=()=>this.toMenu(),this.menus.onSettings=()=>this.applySettings(),this.input.onLockChange=e=>{!e&&this.state===`playing`&&this.pause()},this.applySettings(),this.toMenu(),window.addEventListener(`resize`,()=>this.resize()),this.resize()}resetKitchen(){for(let e of[...this.world.items])e.loc.t!==`container`&&this.world.destroy(e);this.prep.reset(),this.stove.reset(),this.oven.reset(),this.microwave.reset();let e=this.world.surfaces.find(e=>e.name===`Island`);this.world.placeOnSurface(this.world.spawn(sd()),e,new U(.75,0,.2),0),this.particles.clear(),this.world.held=null}applySettings(){this.sensitivity=Rd.sensitivity,$.setVolume(Rd.volume)}startShift(e){$.unlock(),this.resetKitchen(),this.fridge.open=!1,this.oven.open=!1,this.player.reset(0,2.2,0),this.shift.start(e),this.menus.hide(),this.hud.show(!0),this.hud.updateShift(this.shift,0,!0),this.hud.toast(`Shift ${e} — orders incoming!`,`info`,2),this.state=`playing`,this.input.requestLock()}pause(){this.state===`playing`&&(this.state=`paused`,$.silenceLoops(),this.hud.showBoard(null),this.menus.pause(),this.input.exitLock())}resume(){this.menus.hide(),this.state=`playing`,this.input.requestLock()}toMenu(){this.state=`menu`,this.shift.running=!1,$.silenceLoops(),this.hud.show(!1),this.input.exitLock(),this.player.reset(-2.6,2.6,-.75),this.menus.main()}endShift(e){this.state=`summary`,$.silenceLoops(),$.bell(),this.hud.showBoard(null),this.hud.show(!1),this.input.exitLock(),this.menus.summary(e)}onHeatResult(e,t,n){e.cooked&&(n?$.ding():$.softDing()),e.burnt&&($.poof(),this.particles.emit(`smoke`,t.x,t.y+.1,t.z,14,2763306),this.hud.toast(`Something burnt!`,`bad`))}emitBurntSmoke(e){for(let t of this.world.items)t.ing?.cook!==`burnt`||Math.random()>e*5||(t.root.getWorldPosition(this.smokeTmp),t.loc.t===`held`&&(this.smokeTmp.y+=.05),this.particles.emit(`smoke`,this.smokeTmp.x,this.smokeTmp.y+.05,this.smokeTmp.z,1,4473924))}resize(){let e=window.innerWidth||1280,t=window.innerHeight||720;this.renderer.setSize(e,t,!1),this.camera.aspect=e/t,this.camera.updateProjectionMatrix()}start(){this.renderer.setAnimationLoop(()=>this.frame())}frame(){let e=Math.min(this.clock.getDelta(),.05);this.fps+=(1/Math.max(e,.001)-this.fps)*.05,this.tick(e),this.renderer.render(this.scene,this.camera)}tick(e){this.time+=e,this.update(e),this.input.endFrame()}update(e){this.state===`playing`&&(this.player.look(this.input.mouseDX,this.input.mouseDY,this.sensitivity),this.player.update(e,this.input,this.world.colliders),this.world.update(e,()=>$.drop()),this.interaction.update()),this.fridge.update(e),this.prep.update(e),this.state===`playing`?(this.burnWarning=!1,this.stove.update(e),this.oven.update(e),this.microwave.update(e),this.emitBurntSmoke(e),this.warnT-=e,this.burnWarning&&this.warnT<=0&&($.warn(),this.warnT=.45),this.shift.update(e),this.state===`playing`&&(this.hud.updateShift(this.shift,e),this.hud.showBoard(this.input.isDown(`Tab`)?this.shift:null),(this.input.wasPressed(`Escape`)||this.input.wasPressed(`KeyP`))&&this.pause())):this.state===`menu`&&(this.player.yaw=-.75+Math.sin(this.time*.15)*.35,this.player.update(0,this.input,this.world.colliders)),this.bin.update(e),this.particles.update(e),this.hud.update(e)}},Wd=document.getElementById(`game`),Gd=new Ud(Wd,document.getElementById(`ui`));Gd.start(),Wd.addEventListener(`click`,()=>{$.unlock(),Gd.state===`playing`&&!Gd.input.locked&&Gd.input.requestLock()});var Kd={aim(e,t,n){let r=Gd.camera.position,i=e-r.x,a=t-r.y,o=n-r.z;Gd.player.yaw=Math.atan2(-i,-o),Gd.player.pitch=Math.atan2(a,Math.hypot(i,o))},at(e,t){Gd.player.reset(e,t,Gd.player.yaw)},frame:async()=>{Gd.tick(1/60)},step(e){for(let t=0;t<e*60;t++)Gd.tick(1/60)},render(){Gd.renderer.render(Gd.scene,Gd.camera)},async click(){await Kd.frame();let e=Kd.status();return Gd.input.clicked=!0,await Kd.frame(),{did:e.click,...Kd.status()}},async use(){await Kd.frame();let e=Kd.status();return Gd.input.pressed.add(`KeyE`),await Kd.frame(),{did:e.e,...Kd.status()}},async key(e){return await Kd.frame(),Gd.input.pressed.add(e),await Kd.frame(),Kd.status()},status(){let e=Gd.interaction.actions;return{held:Gd.world.held?.fullName??null,click:e.click?.label??null,e:e.e?.label??null}},async look(e,t,n){return Kd.aim(e,t,n),await Kd.frame(),Kd.status()}};window.__game=Gd,window.T=Kd,window.__cs={Y,X,Z,Ll,Group:G,Mesh:vi,Sprite:$r,SpriteMaterial:zr,audio:$,recipes:Dd,refreshVisual:Vu};</script>
   <style>*{box-sizing:border-box;margin:0;padding:0}html,body{color:#fff;-webkit-user-select:none;user-select:none;background:#1d2228;width:100%;height:100%;font-family:Trebuchet MS,Segoe UI,system-ui,sans-serif;overflow:hidden}#game{width:100%;height:100%;display:block;position:fixed;inset:0}#ui{pointer-events:none;position:fixed;inset:0}.hidden{display:none!important}.crosshair{background:#fff;border-radius:50%;width:6px;height:6px;margin:-3px 0 0 -3px;transition:transform .1s;position:absolute;top:50%;left:50%;box-shadow:0 0 0 2px #00000059}.crosshair.active{background:#ffd54a;transform:scale(1.7)}.prompt{flex-direction:column;align-items:center;gap:4px;display:flex;position:absolute;top:calc(50% + 26px);left:50%;transform:translate(-50%)}.prompt div{white-space:nowrap;background:#14181eb8;border-radius:6px;padding:4px 10px;font-size:15px}.prompt b{color:#ffd54a;margin-right:6px}.chopbar{background:#00000080;border-radius:5px;width:160px;height:10px;position:absolute;top:calc(50% + 92px);left:50%;overflow:hidden;transform:translate(-50%)}.chopbar i{background:linear-gradient(90deg,#7bd88f,#ffd54a);width:0;height:100%;display:block}.held{background:#14181eb8;border-radius:10px;max-width:46vw;padding:8px 14px;font-size:15px;position:absolute;bottom:18px;left:18px}.held small{color:#aab4be;text-transform:uppercase;letter-spacing:.08em;font-size:12px;display:block}.stats{gap:10px;display:flex;position:absolute;top:16px;left:18px}.stats>div{background:#14181eb8;border-radius:10px;padding:6px 12px;font-size:18px;font-weight:700}.stars{color:#ffd54a;letter-spacing:2px}.stars .off{color:#4b525a}.timer.low{color:#ff7b6b}.orders{flex-direction:column;gap:8px;width:230px;display:flex;position:absolute;top:16px;right:16px}.order{color:#333;background:#fffaebf2;border-radius:8px;padding:6px 10px 8px;font-size:14px;box-shadow:0 3px 8px #0000004d}.order .t{justify-content:space-between;font-weight:700;display:flex}.order .bar{background:#ddd;border-radius:3px;height:6px;margin-top:5px;overflow:hidden}.order .bar i{background:#4caf50;height:100%;display:block}.order.warn .bar i{background:#f39c12}.order.danger .bar i{background:#e74c3c}.order.danger{animation:.4s infinite shake}@keyframes shake{0%,to{transform:translate(0)}25%{transform:translate(-2px)}75%{transform:translate(2px)}}.toast{text-shadow:0 2px 6px #0009;white-space:nowrap;font-size:26px;font-weight:700;transition:opacity .4s,transform .4s;position:absolute;top:22%;left:50%;transform:translate(-50%)}.toast.good{color:#8df5a0}.toast.bad{color:#ff8a7a}.toast.info{color:#fff}.hint{color:#d4dbe2;background:#14181e8c;border-radius:8px;padding:5px 12px;font-size:13px;position:absolute;bottom:18px;left:50%;transform:translate(-50%)}.board{background:#0a0e148c;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px;padding:40px;display:flex;position:absolute;inset:0}.ticket{color:#333;background:#fffbea;border-radius:4px;width:220px;padding:14px 16px 18px;font-family:Courier New,monospace;position:relative;box-shadow:0 6px 20px #0006}.ticket:before{content:"";background:#9aa5b1;border-radius:3px;width:30px;height:12px;margin-left:-15px;position:absolute;top:-8px;left:50%}.ticket h3{border-bottom:2px dashed #ccc;margin-bottom:6px;padding-bottom:6px;font-size:17px}.ticket li{padding:2px 0;font-size:14px;list-style:none}.ticket .price{color:#777;margin-top:8px;font-size:13px}.board .empty{color:#ddd;font-size:22px}.screen{pointer-events:auto;background:radial-gradient(#141e288c,#0a0c10e0);justify-content:center;align-items:center;display:flex;position:absolute;inset:0}.panel{color:#2d3436;text-align:center;background:#fffaf0;border-radius:18px;min-width:360px;max-width:560px;padding:30px 38px;box-shadow:0 16px 50px #00000080}.panel h1{color:#e07a5f;letter-spacing:1px;text-shadow:3px 3px #f2cc8f;margin-bottom:4px;font-size:46px}.panel h2{color:#e07a5f;margin-bottom:14px;font-size:30px}.panel p{color:#555;margin:8px 0}.panel .sub{color:#81b29a;margin-bottom:18px;font-weight:700}.btn{cursor:pointer;color:#fff;background:#81b29a;border:none;border-radius:12px;width:100%;margin:10px 0;padding:12px;font-family:inherit;font-size:18px;font-weight:700;display:block;box-shadow:0 4px #5e8f77}.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(2px);box-shadow:0 2px #5e8f77}.btn.alt{background:#e07a5f;box-shadow:0 4px #b65c45}.btn.ghost{color:#444;background:#d9d4c7;box-shadow:0 4px #b4ae9f}.row{justify-content:space-between;align-items:center;gap:14px;margin:14px 0;font-size:16px;display:flex}.row input[type=range]{accent-color:#e07a5f;flex:1}.row span{text-align:right;min-width:40px}.summary{text-align:left;margin:14px 0;font-size:18px}.summary div{border-bottom:1px dashed #ddd;justify-content:space-between;padding:6px 0;display:flex}.bigstars{color:#f4b400;letter-spacing:4px;margin:6px 0;font-size:40px}.bigstars .off{color:#ddd}.help{text-align:left;color:#444;font-size:14px;line-height:1.6}.help kbd{background:#eee;border:1px solid #ccc;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:inherit;font-size:12px}.newbest{color:#e07a5f;font-size:18px;font-weight:700}
 </style>
 <script data-zd-discreet>/* Discrete Mode: follows the switch on the game library page (shared browser storage) */
@@ -4307,25 +4307,39 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
   <canvas id="game"></canvas>
   <div id="ui"></div>
 <script>
-/* Chef Shift: online VERSUS mode.
+/* Chef Shift: online multiplayer (Co-op and Versus).
  *
- * Sync pattern (MULTIPLAYER.md §4): server script for the match rules (ready/start,
- * countdown, shared seed + clock, result collection, leaderboard) and client-
- * authoritative avatars. Each chef simulates their own copy of the kitchen; only
- * the ghost avatars (setPlayer, unreliable, 12 Hz), live scores and match control
- * are synced. Single-player is untouched; the server is only contacted once the
- * player opens the Multiplayer menu.
+ * CO-OP: everyone cooks in ONE shared kitchen.
+ *   Sync pattern: server-ordered action replay + host corrections.
+ *   - Every chef action (click / E / Q) is sent as {kind, target id, label, camera pose}
+ *     with mp.send(..., 'all', {self:true}). The server relays messages in one order, so
+ *     every client (the actor included) replays the same actions in the same order with
+ *     the game's own interaction code, using that chef's own "hands" (heldOf).
+ *   - Items get a net id (nid) at spawn; spawns happen in the same order everywhere.
+ *   - The room host owns orders, money, stars and expiry. It broadcasts new orders at
+ *     once and a correction ('cs') twice a second (orders, stats, cook progress, appliance
+ *     switches). A correction is only applied when the receiver has replayed exactly the
+ *     same number of actions as the host had, so it is never stale.
+ * VERSUS: separate identical kitchens, same seeded orders, ghost rivals (as before).
+ * Match flow (countdown, shared clock, results) runs in the server script.
+ * Single-player is untouched; the server is only contacted from the Online menu.
  */
 (function () {
   'use strict';
   const MP_CFG = { url: 'https://mp.zdstudios.network', key: 'pk_ZSHfuJHJTzwhfa5lDReoIjJMCoGZiM2u' };
   const NAME_KEY = 'chefshift.mpname';
   const SEND_HZ = 12;
+  const SYNC_MS = 500;
   const COLORS = [0xe07a5f, 0x3d85c6, 0x81b29a, 0xf2cc8f, 0xb47cd6, 0xf28fb1];
+  const MODES = {
+    coop: { icon: '🤝', name: 'Co-op', desc: 'One kitchen, shared orders. Cook together and earn as a team.' },
+    versus: { icon: '⚔️', name: 'Versus', desc: 'Your own kitchen, same orders. Most money wins.' },
+  };
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lsGet = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const r2 = (v) => Math.round(v * 100) / 100;
   function mulberry32(a) {
     return function () {
       a |= 0; a = (a + 0x6d2b79f5) | 0;
@@ -4342,17 +4356,31 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
   }
 
   function install(game, cs) {
-    const menus = game.menus, shift = game.shift;
-    let mp = null;            // Multiplayer instance (created lazily)
-    let connecting = null;
-    let match = null;         // the round this client is playing: {round, level, seed, startAt, endsAt}
-    let myResult = null;      // sent result for the current round
-    let screen = null;        // which MP screen is showing: home | lobby | waiting | results
-    let lastSend = 0, lastSent = '';
+    const menus = game.menus, shift = game.shift, world = game.world, inter = game.interaction;
+    let mp = null, connecting = null;
+    let match = null;         // {round, level, seed, startAt, endsAt, started, mode}
+    let myResult = null;
+    let screen = null;        // home | lobby | waiting | results | board
+    let lastSend = 0, lastSent = '', lastSync = 0;
     let orderRng = null;
     let mpMsg = '';
 
-    // ---------- styles + DOM overlays ----------
+    // co-op replication state
+    let nidCounter = 0;
+    let actionCount = 0;
+    let remote = false;       // true while replaying another chef's action
+    let allowEnd = false;
+    const heldOf = new Map(); // playerId -> item in that chef's hands
+    let chefServed = {};
+    const staticTargets = [...world.targets].filter((t) => t.kind !== 'item');
+    const staticIdx = new Map(staticTargets.map((t, i) => [t, i]));
+
+    const isCoop = () => !!(match && match.mode === 'coop');
+    const inRoom = () => !!(mp && mp.room);
+    const inMatch = () => !!(match && inRoom() && !myResult);
+    const coopLive = () => inMatch() && isCoop();
+
+    // ---------- styles + overlays ----------
     const style = document.createElement('style');
     style.textContent = `
       .mp-score{position:absolute;top:64px;left:18px;background:#14181eb8;border-radius:10px;padding:6px 10px;font-size:14px;min-width:190px;color:#fff}
@@ -4361,20 +4389,37 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       .mp-score .hd{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#aab4be}
       .mp-count{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);font-size:84px;font-weight:800;color:#fff;text-shadow:0 4px 16px #000a;text-align:center}
       .mp-count small{display:block;font-size:20px;font-weight:700;color:#ffd54a}
-      .panel .mp-list{text-align:left;margin:10px 0;background:#f3ecdf;border-radius:10px;padding:8px 12px}
-      .panel .mp-list div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #e4dccb}
+      .panel .mp-list{text-align:left;margin:8px 0;background:#f3ecdf;border-radius:10px;padding:6px 12px}
+      .panel .mp-list div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #e4dccb}
       .panel .mp-list div:last-child{border-bottom:none}
-      .panel .mp-code{font-size:34px;font-weight:800;letter-spacing:6px;color:#e07a5f;user-select:all;pointer-events:auto}
-      .panel .mp-in{font:inherit;font-size:17px;padding:9px 12px;border-radius:10px;border:2px solid #d9d4c7;width:100%;margin:6px 0;text-align:center}
-      .panel .mp-err{color:#c0392b;font-weight:700;min-height:1em}
+      .panel .mp-label{display:block;text-align:left;font-size:13px;font-weight:700;color:#777;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+      .panel .mp-in{font:inherit;font-size:17px;padding:10px 12px;border-radius:10px;border:2px solid #d9d4c7;width:100%;text-align:center;background:#fff}
+      .panel .mp-joinrow{display:flex;gap:8px;align-items:stretch}
+      .panel .mp-joinrow .mp-in{flex:1;text-transform:uppercase;letter-spacing:3px}
+      .panel .mp-joinrow .btn{width:auto;margin:0;padding:0 22px}
+      .panel .mp-or{display:flex;align-items:center;gap:10px;color:#aaa;font-size:13px;margin:14px 0 4px}
+      .panel .mp-or:before,.panel .mp-or:after{content:"";flex:1;height:1px;background:#e0d9ca}
+      .panel .mp-small{font-size:13px;color:#888;margin:-4px 0 6px}
+      .panel .mp-err{color:#c0392b;font-weight:700;min-height:1.2em;margin-top:8px}
       .panel .mp-dim{color:#888;font-size:14px}
+      .panel .mp-codebox{background:#f3ecdf;border-radius:12px;padding:10px;margin:6px 0 4px}
+      .panel .mp-code{font-size:36px;font-weight:800;letter-spacing:8px;color:#e07a5f;user-select:all}
+      .panel .mp-modes{display:flex;gap:10px;margin:4px 0}
+      .panel .mp-mode{flex:1;border:3px solid #e4dccb;border-radius:12px;padding:10px;background:#fff;text-align:center;font:inherit;color:#444}
+      .panel .mp-mode b{display:block;font-size:18px;margin:2px 0}
+      .panel .mp-mode span{font-size:12.5px;color:#777;line-height:1.3;display:block}
+      .panel .mp-mode.on{border-color:#e07a5f;background:#fff4ee}
+      .panel button.mp-mode{cursor:pointer}
+      .panel .mp-row2{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:10px 0}
+      .panel select{font:inherit;font-size:16px;padding:6px 10px;border-radius:8px}
+      .panel .btns.mp-two{display:flex;gap:10px}.panel .btns.mp-two .btn{margin:6px 0}
       .panel table.mp-res{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
       .panel table.mp-res td,.panel table.mp-res th{padding:5px 6px;border-bottom:1px solid #e4dccb}
       .panel table.mp-res tr.me td{font-weight:800;color:#e07a5f}
-      .panel select{font:inherit;font-size:16px;padding:6px 10px;border-radius:8px}`;
+      .panel .mp-team{display:flex;justify-content:center;gap:18px;margin:10px 0;font-size:15px}
+      .panel .mp-team b{display:block;font-size:24px;color:#2d3436}`;
     document.head.appendChild(style);
-    const hudRoot = game.hud.root;
-    const scoreEl = document.createElement('div'); scoreEl.className = 'mp-score'; scoreEl.style.display = 'none'; hudRoot.appendChild(scoreEl);
+    const scoreEl = document.createElement('div'); scoreEl.className = 'mp-score'; scoreEl.style.display = 'none'; game.hud.root.appendChild(scoreEl);
     const countEl = document.createElement('div'); countEl.className = 'mp-count'; countEl.style.display = 'none';
     document.getElementById('ui').appendChild(countEl);
 
@@ -4382,58 +4427,219 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
     const origMain = menus.main.bind(menus);
     menus.main = function () {
       origMain();
-      if (inRoom()) return showLobby(); // returning to menu while in a room → lobby
+      if (inRoom()) return showLobby();
       const btns = menus.screen.querySelector('.btns');
       const b = document.createElement('button');
-      b.className = 'btn alt'; b.textContent = '🌐 Multiplayer (Versus)';
-      b.onclick = (e) => { e.stopPropagation(); showHome(); };
+      b.className = 'btn alt'; b.textContent = '🌐 Play Online';
+      b.onclick = (e) => { e.stopPropagation(); cs.audio.unlock?.(); cs.audio.ui?.(); showHome(); };
       btns.insertBefore(b, btns.children[1] || null);
     };
     const origQuit = menus.onQuit;
-    menus.onQuit = () => {
-      if (inMatch()) { forfeit(); return; }
-      origQuit();
-    };
+    menus.onQuit = () => { if (inMatch()) return quitMatch(); origQuit(); };
     const origPause = menus.pause.bind(menus);
     menus.pause = function () {
       origPause();
       if (!inMatch()) return;
-      const p = menus.screen.querySelector('.panel h2');
-      if (p) p.insertAdjacentHTML('afterend', '<p class="mp-dim">Versus match: the clock and your customers keep going while paused.</p>');
+      const h = menus.screen.querySelector('.panel h2');
+      if (h) h.insertAdjacentHTML('afterend', `<p class="mp-dim">${isCoop() ? 'Online co-op: the kitchen keeps going while you are paused.' : 'Versus match: the clock and your customers keep going while paused.'}</p>`);
       const quit = [...menus.screen.querySelectorAll('.btn')].find((b) => b.textContent === 'Quit to Menu');
-      if (quit) quit.textContent = 'Forfeit match';
+      if (quit) quit.textContent = isCoop() ? 'Leave Kitchen' : 'Forfeit Match';
     };
 
-    // Seeded order picks: everyone gets the same recipe sequence.
+    // ---------- game hooks ----------
+    // Net ids for items (deterministic: same spawn order on every client).
+    const origWorldSpawn = world.spawn.bind(world);
+    world.spawn = (e) => { e.nid = ++nidCounter; return origWorldSpawn(e); };
+
+    // Orders: versus = seeded picks; co-op = only the host creates orders.
     const origSpawn = shift.spawnOrder.bind(shift);
     shift.spawnOrder = function () {
+      if (coopLive()) {
+        if (!mp.isHost) return;
+        const before = new Set(shift.orders.map((o) => o.id));
+        origSpawn();
+        const o = shift.orders.find((x) => !before.has(x.id));
+        if (o) mp.send('ord', orderTuple(o));
+        return;
+      }
       if (!orderRng || !inMatch()) return origSpawn();
       const real = Math.random; let first = true;
       Math.random = () => (first ? ((first = false), orderRng()) : real());
       try { return origSpawn(); } finally { Math.random = real; }
     };
+    const origEnd = shift.end.bind(shift);
+    shift.end = function () {
+      if (coopLive() && !mp.isHost && !allowEnd) return; // the host decides when the team's shift ends
+      return origEnd();
+    };
 
-    // Per-frame: server clock drives the shift timer; avatars; network sends.
+    // Local input → network actions in co-op (prompts still computed locally).
+    const origInter = inter.update.bind(inter);
+    inter.update = function () {
+      if (!coopLive()) return origInter();
+      const inp = game.input;
+      const c = inp.clicked, e = inp.pressed.has('KeyE'), q = inp.pressed.has('KeyQ');
+      inp.clicked = false; inp.pressed.delete('KeyE'); inp.pressed.delete('KeyQ');
+      origInter();
+      inp.clicked = c; if (e) inp.pressed.add('KeyE'); if (q) inp.pressed.add('KeyQ');
+      const a = inter.actions;
+      if (c && a.click) sendAct('c', a.click.label);
+      else if (e && a.e) sendAct('e', a.e.label);
+      if (q && world.held) sendAct('q', '');
+    };
+
+    // Mute other chefs' clatter and info toasts; keep order / money sounds.
+    for (const k of ['pickup', 'place', 'drop', 'click', 'chop', 'ignite', 'door', 'whisk', 'trash', 'pour', 'error', 'ui']) {
+      const f = cs.audio[k];
+      if (typeof f === 'function') cs.audio[k] = function (...a) { if (remote) return; return f.apply(this, a); };
+    }
+    const origToast = game.hud.toast.bind(game.hud);
+    game.hud.toast = (t, kind, d) => { if (remote && (kind === 'info' || kind === undefined)) return; origToast(t, kind, d); };
+
+    // Per frame.
     const origUpdate = game.update.bind(game);
     game.update = function (dt) {
       if (inMatch() && match.started) {
         const left = Math.max(0, (match.endsAt - mp.serverTime()) / 1000);
         shift.timeLeft = Math.min(shift.timeLeft, left + dt);
       }
+      if (coopLive() && !mp.isHost) for (const o of shift.orders) o.patience = Math.max(o.patience, 0.06); // host expires orders
       origUpdate(dt);
-      if (inMatch() && match.started && shift.running && game.state === 'paused') shift.update(dt); // no pause advantage
+      if (inMatch() && match.started && shift.running && game.state === 'paused') shift.update(dt);
       if (mp) { frameNet(); updateGhosts(dt); updateCountdown(); }
     };
 
+    // ---------- co-op: actions ----------
+    function targetRef(t) {
+      if (!t) return null;
+      if (t.kind === 'item') return t.nid ? { i: t.nid } : null;
+      const s = staticIdx.get(t);
+      return s === undefined ? null : { s };
+    }
+    function itemByNid(n) { for (const it of world.items) if (it.nid === n) return it; return null; }
+    function deref(r) { return !r ? null : r.i ? itemByNid(r.i) : staticTargets[r.s] || null; }
+
+    function sendAct(k, label) {
+      const ref = targetRef(inter.target);
+      if (k !== 'q' && !ref) return;
+      const cam = game.camera, p = inter.point, pl = game.player;
+      mp.send('act', {
+        k, r: ref, l: label,
+        p: [+p.x.toFixed(3), +p.y.toFixed(3), +p.z.toFixed(3)],
+        c: [+cam.position.x.toFixed(3), +cam.position.y.toFixed(3), +cam.position.z.toFixed(3), +pl.yaw.toFixed(4), +pl.pitch.toFixed(4)],
+      }, 'all', { self: true });
+    }
+
+    function validHeld(it) { return it && world.items.has(it) && it.loc.t === 'held' ? it : null; }
+
+    function replay(from, d) {
+      if (!coopLive() || !d || !Array.isArray(d.c)) return;
+      actionCount++;
+      const tgt = deref(d.r);
+      if (d.k !== 'q') {
+        if (!tgt) return;
+        if (tgt.kind === 'item' && !['surface', 'slot', 'floor'].includes(tgt.loc.t)) return;
+      }
+      const isMe = from === mp.playerId;
+      const cam = game.camera, pl = game.player;
+      const saved = { pos: cam.position.clone(), rx: cam.rotation.x, ry: cam.rotation.y, yaw: pl.yaw, pitch: pl.pitch };
+      world.held = validHeld(heldOf.get(from));
+      cam.position.set(d.c[0], d.c[1], d.c[2]);
+      cam.rotation.set(d.c[4], d.c[3], 0);
+      pl.yaw = d.c[3]; pl.pitch = d.c[4];
+      cam.updateMatrixWorld();
+      const servedBefore = shift.served;
+      remote = !isMe;
+      try {
+        if (d.k === 'q') { if (world.held) inter.drop(world.held); }
+        else {
+          const pt = cam.position.clone().set(d.p[0], d.p[1], d.p[2]);
+          const acts = inter.resolve(tgt, world.held, pt);
+          const a = d.k === 'c' ? acts.click : acts.e;
+          if (a && a.label === d.l) a.run();
+        }
+      } catch (err) {
+        console.warn('[coop] replay failed', err);
+      } finally {
+        remote = false;
+        const now = validHeld(world.held);
+        heldOf.set(from, now);
+        if (shift.served > servedBefore) chefServed[from] = (chefServed[from] || 0) + 1;
+        if (!isMe && now) attachToGhost(from, now);
+        world.held = validHeld(heldOf.get(mp.playerId));
+        cam.position.copy(saved.pos); cam.rotation.set(saved.rx, saved.ry, 0);
+        pl.yaw = saved.yaw; pl.pitch = saved.pitch;
+        cam.updateMatrixWorld();
+      }
+    }
+
+    // ---------- co-op: host authority ----------
+    const orderTuple = (o) => [o.id, o.recipe.id, o.slot, r2(o.patience), r2(o.maxPatience)];
+
+    function addOrder(x, fx) {
+      const [id, rid, slot, p, maxP] = x;
+      const recipe = cs.recipes.find((r) => r.id === rid);
+      if (!recipe || shift.orders.some((o) => o.id === id) || !shift.tickets[slot]) return;
+      const clash = shift.orders.find((o) => o.slot === slot);
+      if (clash) { shift.removeOrder(clash); shift.customers.leave(clash.slot); }
+      const o = { id, recipe, patience: p, maxPatience: maxP, slot };
+      shift.orders.push(o);
+      const tk = shift.tickets[slot];
+      tk.order = o; tk.mesh.visible = true; shift.drawTicket(tk);
+      shift.customers.arrive(slot, recipe.emoji);
+      shift.nextId = Math.max(shift.nextId, id + 1);
+      if (fx) { cs.audio.bell?.(); game.hud.toast(`New order: ${recipe.name}`, 'info', 1.5); }
+    }
+
+    function sendSync() {
+      const ings = [];
+      for (const it of world.items) if (it.ing && it.nid) ings.push([it.nid, r2(it.ing.heat || 0), it.ing.cook, it.ing.form, it.ing.chop || 0]);
+      const ov = game.oven, mw = game.microwave;
+      mp.send('cs', {
+        n: actionCount,
+        s: [shift.money, shift.tips, shift.rep, shift.served, shift.failed, shift.wrong],
+        o: shift.orders.map(orderTuple),
+        i: ings,
+        a: { b: game.stove.burners.map((b) => (b.on ? 1 : 0)), ov: [ov.on ? 1 : 0, ov.open ? 1 : 0], mw: [mw.running ? 1 : 0, mw.open ? 1 : 0, r2(mw.timeLeft || 0)], fr: game.fridge.open ? 1 : 0 },
+      });
+    }
+
+    function applySync(d) {
+      if (!coopLive() || mp.isHost || d.n !== actionCount) return; // stale or ahead: wait for the next one
+      [shift.money, shift.tips, shift.rep, shift.served, shift.failed, shift.wrong] = d.s;
+      const hostIds = new Set(d.o.map((x) => x[0]));
+      for (const o of [...shift.orders]) {
+        if (hostIds.has(o.id)) continue;
+        shift.removeOrder(o); shift.customers.leave(o.slot, '😡');
+        game.hud.toast(`${o.recipe.name} order expired! -1 ★`, 'bad', 2.4);
+        cs.audio.angry?.();
+      }
+      for (const x of d.o) {
+        const ex = shift.orders.find((o) => o.id === x[0]);
+        if (ex) ex.patience = x[3]; else addOrder(x, true);
+      }
+      const byNid = new Map(); for (const it of world.items) if (it.nid) byNid.set(it.nid, it);
+      for (const [nid, heat, cook, form, chop] of d.i) {
+        const it = byNid.get(nid); if (!it || !it.ing) continue;
+        const ing = it.ing; ing.heat = heat; ing.chop = chop;
+        if (ing.cook !== cook || ing.form !== form) { ing.cook = cook; ing.form = form; cs.refreshVisual(it); }
+      }
+      const a = d.a;
+      game.stove.burners.forEach((b, i) => { b.on = !!a.b[i]; });
+      const ov = game.oven, mw = game.microwave;
+      if (ov.on !== !!a.ov[0]) { ov.on = !!a.ov[0]; ov.drawDisplay(); }
+      ov.open = !!a.ov[1];
+      mw.running = !!a.mw[0]; mw.open = !!a.mw[1]; mw.timeLeft = a.mw[2];
+      game.fridge.open = !!a.fr;
+    }
+
     // ---------- connection ----------
-    function inRoom() { return !!(mp && mp.room); }
-    function inMatch() { return !!(match && inRoom() && !myResult); }
     function myName() { return lsGet(NAME_KEY, '') || 'Chef ' + Math.floor(100 + Math.random() * 900); }
 
     function ensureConnected() {
       if (mp && mp.connected) return Promise.resolve();
       if (connecting) return connecting;
-      if (typeof window.Multiplayer !== 'function') return Promise.reject(new Error('Multiplayer service could not be loaded (offline?)'));
+      if (typeof window.Multiplayer !== 'function') return Promise.reject(new Error('Online play could not load (are you offline?)'));
       if (!mp) {
         const params = new URLSearchParams(location.search);
         mp = new window.Multiplayer({ url: MP_CFG.url, key: MP_CFG.key, name: myName(), identity: params.has('mptab') ? 'tab' : 'device' });
@@ -4447,22 +4653,40 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       const toast = (t, k = 'info') => game.hud.toast(t, k, 2.2);
       const refresh = () => { if (screen === 'lobby') renderLobby(); else if (screen === 'waiting') renderWaiting(); };
       mp.on('playerJoined', (p) => { if (inMatch()) toast(`${p.name} joined`); refresh(); });
-      mp.on('playerLeft', (p) => { removeGhost(p.id); if (game.state === 'playing') toast(`${p.name} left`, 'bad'); refresh(); });
+      mp.on('playerLeft', (p) => {
+        const it = validHeld(heldOf.get(p.id));
+        if (it && coopLive()) { const g = ghosts.get(p.id); const pos = g ? g.root.position.clone().setY(1.0) : game.camera.position.clone(); world.drop(it, pos, 0); }
+        heldOf.delete(p.id);
+        removeGhost(p.id);
+        if (game.state === 'playing') toast(`${p.name} left`, 'bad');
+        refresh();
+      });
       mp.on('playerConnection', (p, on) => { if (game.state === 'playing') toast(`${p.name} ${on ? 'reconnected' : 'lost connection'}`, on ? 'info' : 'bad'); refresh(); });
-      mp.on('playerUpdated', (p, ch) => { if (ch && ('rdy' in ch || 'out' in ch || 'nm' in ch)) refresh(); });
+      mp.on('playerUpdated', (p, ch) => { if (ch && ('md' in ch || 'lv' in ch || 'out' in ch)) refresh(); });
       mp.on('host', () => refresh());
       mp.on('reconnecting', () => { if (game.state === 'playing') toast('Connection lost, reconnecting…', 'bad'); });
       mp.on('reconnected', () => { if (game.state === 'playing') toast('Reconnected', 'good'); onMatchState(); });
-      mp.on('disconnected', () => { if (screen) { mpMsg = 'Disconnected from server.'; } });
+      mp.on('disconnected', () => { if (screen) mpMsg = 'Disconnected from the server.'; });
       mp.on('left', (room, reason) => {
         clearGhosts(); match = null; myResult = null;
         if (reason && reason !== 'left' && reason !== 'replaced') { mpMsg = `You left the room (${reason}).`; if (game.state !== 'playing') showHome(); }
       });
       mp.on('error', (e) => { if (e && e.code === 'rate_limited') return; console.warn('[mp]', e); });
       mp.on('state', () => onMatchState());
+      mp.onMessage('act', (d, from) => replay(from, d));
+      mp.onMessage('ord', (x, from) => { if (coopLive() && !mp.isHost && from === mp.room.host) addOrder(x, true); });
+      mp.onMessage('cs', (d, from) => { if (from === mp.room?.host) applySync(d); });
+      mp.onMessage('end', (d, from) => {
+        if (!coopLive() || mp.isHost || from !== mp.room.host) return;
+        [shift.money, shift.tips, shift.rep, shift.served, shift.failed, shift.wrong] = d.s;
+        if (d.c) chefServed = d.c;
+        allowEnd = true; try { shift.end(); } finally { allowEnd = false; }
+      });
     }
 
     // ---------- match flow ----------
+    function hostData() { return (mp.room && mp.players.get(mp.room.host)?.data) || {}; }
+
     function onMatchState() {
       if (!inRoom()) return;
       const m = mp.getState('match');
@@ -4472,22 +4696,28 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       }
       if (match && match.round === m.round && m.phase === 'playing' && !match.started && mp.serverTime() >= m.startAt) startClock();
       if (m.phase === 'results') {
-        if (match && !myResult && match.round === m.round) sendResult(collect(), false); // timed out server-side
+        if (match && !myResult && match.round === m.round) sendResult(collect(), false);
         else if (game.state !== 'playing' && game.state !== 'paused' && screen !== 'home' && screen !== 'board') showResults();
       }
       if (m.phase === 'lobby' && (screen === 'results' || screen === 'waiting')) { match = null; myResult = null; showLobby(); }
       if (screen === 'waiting') renderWaiting();
-      if (screen === 'lobby') renderLobby();
     }
 
     function beginRound(m) {
-      match = { round: m.round, level: m.level, seed: m.seed, startAt: m.startAt, endsAt: m.endsAt, started: false };
+      const mode = hostData().md === 'versus' ? 'versus' : 'coop';
+      match = { round: m.round, level: m.level, seed: m.seed, startAt: m.startAt, endsAt: m.endsAt, started: false, mode };
       myResult = null; screen = null; lastSent = '';
-      orderRng = mulberry32(m.seed);
-      mp.setPlayer({ rdy: false, out: false, m: 0, sv: 0, st: 0 });
+      orderRng = mode === 'versus' ? mulberry32(m.seed) : null;
+      // co-op: identical fresh kitchen everywhere
+      clearGhosts(); heldOf.clear(); chefServed = {}; actionCount = 0; nidCounter = 0;
+      mp.setPlayer({ out: false, m: 0, sv: 0, st: 0 });
       game.startShift(m.level);           // resets kitchen, shows HUD, state=playing
       shift.running = false;              // frozen until the shared start time
-      shift.onEnd = (r) => { if (match && !myResult) sendResult(r, false); else game.endShift(r); };
+      shift.onEnd = (r) => {
+        if (!match || myResult) return game.endShift(r);
+        if (isCoop() && mp.isHost) mp.send('end', { s: [shift.money, shift.tips, shift.rep, shift.served, shift.failed, shift.wrong], c: chefServed });
+        sendResult(r, false);
+      };
       scoreEl.style.display = '';
     }
 
@@ -4496,7 +4726,7 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       shift.running = true;
       shift.nextOrderIn = 3;
       shift.timeLeft = Math.max(0, (match.endsAt - mp.serverTime()) / 1000);
-      game.hud.toast('Service! Same orders for everyone — fastest kitchen wins', 'info', 2.4);
+      game.hud.toast(isCoop() ? 'Service! Orders are shared — work as a team' : 'Service! Same orders for everyone — fastest kitchen wins', 'info', 2.4);
     }
 
     function updateCountdown() {
@@ -4504,7 +4734,7 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       const ms = match.startAt - mp.serverTime();
       if (ms <= 0) { countEl.style.display = 'none'; startClock(); return; }
       countEl.style.display = '';
-      countEl.innerHTML = `${Math.ceil(ms / 1000)}<small>Shift ${match.level} · Versus${game.input.locked ? '' : ' · click to grab the mouse'}</small>`;
+      countEl.innerHTML = `${Math.ceil(ms / 1000)}<small>${MODES[match.mode].icon} ${MODES[match.mode].name} · Shift ${match.level}${game.input.locked ? '' : ' · click to grab the mouse'}</small>`;
     }
 
     function collect() {
@@ -4512,56 +4742,70 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
     }
 
     function sendResult(r, forfeit) {
-      myResult = { ...r, forfeit };
+      const coop = isCoop();
+      myResult = { ...r, forfeit, coop };
+      if (match) match.final = { ...r, chefs: { ...chefServed } };
       mp.setPlayer({ out: true, m: r.money, sv: r.served, st: r.stars });
-      mp.send('result', { ...r, forfeit }, 'server');
+      // Co-op team scores stay off the versus leaderboard (the script skips forfeits).
+      mp.send('result', { ...r, forfeit: forfeit || coop }, 'server');
       shift.onEnd = (x) => game.endShift(x);
       shift.running = false;
       orderRng = null;
       countEl.style.display = 'none';
-      game.endShift(r);                   // silences loops, hides HUD, frees the mouse (its summary is replaced below)
+      game.endShift(r);                   // silences loops, hides HUD, frees the mouse (summary replaced below)
       scoreEl.style.display = 'none';
       clearGhosts();
       const m = mp.getState('match');
       if (m && m.phase === 'results') showResults(); else showWaiting();
     }
 
-    function forfeit() {
+    function quitMatch() {
       if (!inMatch()) return;
-      const r = collect(); shift.running = false;
-      sendResult(r, true);
+      if (isCoop()) return leaveRoom();   // the team keeps cooking without you
+      shift.running = false;
+      sendResult(collect(), true);
     }
 
-    // ---------- screens ----------
-    function btnRow(list) { return list; }
     async function leaveRoom(toHome) {
-      match = null; myResult = null; clearGhosts();
+      match = null; myResult = null; clearGhosts(); heldOf.clear();
       try { if (inRoom()) await mp.leave(); } catch {}
       screen = null;
       if (toHome) showHome(); else game.toMenu();
     }
+
+    // ---------- screens ----------
+    function wireBtn(sel, fn) {
+      const b = menus.screen.querySelector(sel); if (!b) return;
+      b.onclick = (e) => { e.stopPropagation(); cs.audio.unlock?.(); cs.audio.ui?.(); fn(); };
+    }
+    const stopKeys = (el) => el && el.addEventListener('keydown', (e) => e.stopPropagation());
 
     function showHome() {
       screen = 'home';
       const err = mpMsg; mpMsg = '';
       menus.back = () => showHome();
       menus.show(
-        `<h2>Versus</h2><p>Up to 4 chefs, identical kitchens, the same orders on the same clock. Most money at the end of the shift wins. Rival chefs appear as ghosts in your kitchen.</p>
-         <input class="mp-in" id="mp-name" maxlength="20" placeholder="Your chef name" value="${esc(lsGet(NAME_KEY, ''))}">
-         <input class="mp-in" id="mp-code" maxlength="8" placeholder="Room code (to join a friend)" style="text-transform:uppercase">
+        `<h2>Play Online</h2>
+         <div class="sub" style="margin-bottom:6px">Cook together with friends, or race them.</div>
+         <label class="mp-label" for="mp-name">Your chef name</label>
+         <input class="mp-in" id="mp-name" maxlength="20" placeholder="Chef name" value="${esc(lsGet(NAME_KEY, ''))}">
+         <button class="btn" id="mp-create" style="margin-top:16px">Create a Room</button>
+         <div class="mp-small">You'll get a code to send to your friends.</div>
+         <div class="mp-or">have a code?</div>
+         <div class="mp-joinrow"><input class="mp-in" id="mp-code" maxlength="6" placeholder="CODE"><button class="btn alt" id="mp-join">Join</button></div>
+         <div class="mp-or">or</div>
+         <button class="btn ghost" id="mp-quick">Quick Match with anyone</button>
          <div class="mp-err" id="mp-err">${esc(err)}</div>
-         <p class="mp-dim" id="mp-status">${mp && mp.connected ? 'Connected' : ''}</p>`,
-        btnRow([
-          ['Quick Play', '', () => go('quick')],
-          ['Create Private Room', 'alt', () => go('create')],
-          ['Join by Code', 'ghost', () => go('join')],
-          ['Leaderboard', 'ghost', () => showBoard()],
-          ['Back', 'ghost', () => leaveRoom()],
-        ]),
+         <div class="mp-dim" id="mp-status"></div>`,
+        [['Leaderboard', 'ghost', () => showBoard()], ['Back', 'ghost', () => leaveRoom()]],
       );
-      const nameIn = menus.screen.querySelector('#mp-name');
-      nameIn.onkeydown = (e) => e.stopPropagation();
-      menus.screen.querySelector('#mp-code').onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') go('join'); };
+      menus.screen.querySelector('.btns').classList.add('mp-two');
+      stopKeys(menus.screen.querySelector('#mp-name'));
+      const code = menus.screen.querySelector('#mp-code');
+      code.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') go('join'); });
+      wireBtn('#mp-create', () => go('create'));
+      wireBtn('#mp-join', () => go('join'));
+      wireBtn('#mp-quick', () => go('quick'));
     }
 
     async function go(kind) {
@@ -4570,21 +4814,23 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       const name = (q('#mp-name')?.value || '').trim().slice(0, 20);
       const code = (q('#mp-code')?.value || '').trim().toUpperCase();
       if (name) lsSet(NAME_KEY, name);
-      if (kind === 'join' && !code) { errEl.textContent = 'Enter a room code first.'; return; }
+      if (kind === 'join' && !code) { errEl.textContent = 'Type the code your friend sent you.'; q('#mp-code').focus(); return; }
       errEl.textContent = ''; status.textContent = 'Connecting…';
-      menus.screen.querySelectorAll('.btn').forEach((b) => (b.disabled = true));
+      const all = menus.screen.querySelectorAll('button');
+      all.forEach((b) => (b.disabled = true));
       try {
         await ensureConnected();
         if (name && mp.name !== name) await mp.setName(name);
         status.textContent = kind === 'quick' ? 'Finding a kitchen…' : 'Joining…';
-        const playerData = { rdy: false, out: false };
+        const playerData = { out: false };
         if (kind === 'quick') await mp.quickJoin('versus', { type: 'match', playerData });
         else if (kind === 'create') await mp.create({ type: 'private', playerData });
         else await mp.join(code, { mustExist: true, playerData });
+        if (mp.isHost && !mp.me?.data?.md) mp.setPlayer({ md: 'coop', lv: 1 });
         showLobby();
       } catch (e) {
-        const msg = { room_not_found: 'No room with that code.', room_full: 'That room is full.', room_locked: 'That match has already started.', bad_key: 'Game key rejected.' }[e && e.code] || (e && e.message) || 'Could not connect.';
-        if (screen === 'home') { q('#mp-err').textContent = msg; q('#mp-status').textContent = ''; menus.screen.querySelectorAll('.btn').forEach((b) => (b.disabled = false)); }
+        const msg = { room_not_found: 'No room with that code. Check it and try again.', room_full: 'That room is full (4 chefs max).', room_locked: 'That room is in the middle of a shift. Try again in a few minutes.', bad_key: 'Game key rejected.' }[e && e.code] || (e && e.message) || 'Could not connect.';
+        if (screen === 'home') { q('#mp-err').textContent = msg; q('#mp-status').textContent = ''; all.forEach((b) => (b.disabled = false)); }
       }
     }
 
@@ -4592,68 +4838,64 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       if (!inRoom()) return showHome();
       screen = 'lobby';
       menus.back = () => showLobby();
-      const m = mp.getState('match') || {};
       const best = (() => { try { return JSON.parse(localStorage.getItem('chefshift.save') || '{}').bestLevel || 1; } catch { return 1; } })();
       const maxLevel = Math.max(10, (mp.config && mp.config.maxLevel) || 10, best);
-      const opts = Array.from({ length: maxLevel }, (_, i) => `<option value="${i + 1}" ${i + 1 === (m.level || 1) ? 'selected' : ''}>Shift ${i + 1}</option>`).join('');
+      const opts = Array.from({ length: maxLevel }, (_, i) => `<option value="${i + 1}">Shift ${i + 1}</option>`).join('');
       menus.show(
         `<h2>Kitchen Lobby</h2>
-         ${mp.room.private ? `<div class="mp-dim">Room code — send it to a friend</div><div class="mp-code">${esc(mp.room.id)}</div>` : `<div class="mp-dim">Public room ${esc(mp.room.id)}</div>`}
+         ${mp.room.private
+          ? `<div class="mp-codebox"><div class="mp-dim">Send this code to your friends</div><div class="mp-code">${esc(mp.room.id)}</div></div>`
+          : `<div class="mp-dim">Public kitchen · anyone can join</div>`}
+         <span class="mp-label">Game mode</span>
+         <div class="mp-modes" id="mp-modes"></div>
+         <div class="mp-row2"><span class="mp-label" style="margin:0">Shift</span><span id="mp-levelbox"><select id="mp-level">${opts}</select></span></div>
+         <span class="mp-label">Chefs <span id="mp-count"></span></span>
          <div class="mp-list" id="mp-players"></div>
-         <div class="row" id="mp-levelrow">Shift level <select id="mp-level">${opts}</select></div>
-         <p class="mp-dim" id="mp-hint"></p>
-         ${mp.config && mp.config.motd ? `<p class="mp-dim">${esc(mp.config.motd)}</p>` : ''}`,
-        [
-          ['Ready', '', () => { mp.setPlayer({ rdy: !mp.me?.data?.rdy }); renderLobby(); }],
-          ['Start Shift', 'alt', () => startMatch()],
-          ['Leave Room', 'ghost', () => leaveRoom(true)],
-        ],
+         <p class="mp-dim" id="mp-hint"></p>`,
+        [['Start Shift', '', () => startMatch()], ['Leave Room', 'ghost', () => leaveRoom(true)]],
       );
       const sel = menus.screen.querySelector('#mp-level');
-      sel.onchange = () => {}; sel.onkeydown = (e) => e.stopPropagation();
+      stopKeys(sel);
+      sel.onchange = () => { if (mp.isHost) mp.setPlayer({ lv: +sel.value }); };
       renderLobby();
-    }
-
-    function playerRows(withReady) {
-      const list = [...mp.playerList].sort((a, b) => a.joined - b.joined);
-      return list.map((p) => {
-        const tags = [];
-        if (p.id === mp.room.host) tags.push('👑 host');
-        if (!p.connected) tags.push('⚠ reconnecting');
-        if (withReady) tags.push(p.data?.rdy ? '✅ ready' : '… not ready');
-        return `<div><span>${p.id === mp.playerId ? '<b>' : ''}${esc(p.name)}${p.id === mp.playerId ? ' (you)</b>' : ''}</span><span>${tags.join(' · ')}</span></div>`;
-      }).join('');
     }
 
     function renderLobby() {
       if (screen !== 'lobby' || !inRoom()) return;
       const q = (s) => menus.screen.querySelector(s);
-      const box = q('#mp-players'); if (!box) return;
-      box.innerHTML = playerRows(true);
-      const btns = [...menus.screen.querySelectorAll('.btns .btn')];
-      const ready = !!mp.me?.data?.rdy;
-      btns[0].textContent = ready ? 'Not ready' : 'Ready';
-      const all = mp.playerList.filter((p) => p.connected);
-      const allReady = all.length > 0 && all.every((p) => p.data?.rdy);
-      btns[1].style.display = mp.isHost ? '' : 'none';
-      btns[1].disabled = !allReady;
-      btns[1].style.opacity = allReady ? '' : '.5';
-      q('#mp-level').disabled = !mp.isHost;
-      q('#mp-hint').textContent = mp.isHost
-        ? (allReady ? (all.length < 2 ? 'Everyone is ready (you can also wait for rivals).' : 'Everyone is ready!') : 'Waiting for every chef to ready up…')
-        : 'The host picks the shift and starts the match.';
+      if (!q('#mp-players')) return;
+      const hd = hostData(), host = mp.isHost;
+      const mode = hd.md === 'versus' ? 'versus' : 'coop';
+      const modes = q('#mp-modes');
+      modes.innerHTML = Object.entries(MODES).map(([id, m]) =>
+        `<${host ? 'button' : 'div'} class="mp-mode ${id === mode ? 'on' : ''}" data-mode="${id}">${m.icon}<b>${m.name}</b><span>${m.desc}</span></${host ? 'button' : 'div'}>`).join('');
+      if (host) modes.querySelectorAll('button').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); cs.audio.ui?.(); mp.setPlayer({ md: b.dataset.mode }); renderLobby(); }));
+      const sel = q('#mp-level');
+      if (host) { sel.disabled = false; if (document.activeElement !== sel) sel.value = String(hd.lv || 1); }
+      else { sel.disabled = true; sel.value = String(hd.lv || 1); }
+      const list = [...mp.playerList].sort((a, b) => a.joined - b.joined);
+      q('#mp-count').textContent = `(${list.length}/${mp.room.maxPlayers || 4})`;
+      q('#mp-players').innerHTML = list.map((p) =>
+        `<div><span>${p.id === mp.playerId ? '<b>' : ''}${esc(p.name)}${p.id === mp.playerId ? ' (you)</b>' : ''}</span><span>${p.id === mp.room.host ? '👑 host' : ''}${p.connected ? '' : ' ⚠ reconnecting'}</span></div>`).join('');
+      const startBtn = [...menus.screen.querySelectorAll('.btns .btn')][0];
+      startBtn.style.display = host ? '' : 'none';
+      const hostName = mp.players.get(mp.room.host)?.name || 'the host';
+      q('#mp-hint').textContent = host
+        ? (list.length < 2 ? 'Waiting for friends? You can start now or wait for them to join.' : 'Pick a mode and press Start when everyone is here.')
+        : `Waiting for ${hostName} to start the shift…`;
     }
 
     function startMatch() {
       if (!mp.isHost) return;
       const level = +menus.screen.querySelector('#mp-level').value || 1;
+      mp.setPlayer({ lv: level });
       mp.send('start', { level }, 'server');
     }
 
     function showWaiting() {
       screen = 'waiting';
       menus.back = () => showWaiting();
-      menus.show(`<h2>Shift over!</h2><p>Waiting for the other chefs to finish…</p><div class="mp-list" id="mp-live"></div>`, [
+      menus.show(`<h2>Shift over!</h2><p>Waiting for the other chefs…</p><div class="mp-list" id="mp-live"></div>`, [
         ['Leave Room', 'ghost', () => leaveRoom()],
       ]);
       renderWaiting();
@@ -4665,7 +4907,7 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       const res = mp.getState('results') || {};
       box.innerHTML = [...mp.playerList].map((p) => {
         const r = res[p.id];
-        return `<div><span>${esc(p.name)}</span><span>${r ? `$${r.money} · done` : `$${p.data?.m ?? 0} · cooking…`}</span></div>`;
+        return `<div><span>${esc(p.name)}</span><span>${r ? 'done ✔' : 'still cooking…'}</span></div>`;
       }).join('');
     }
 
@@ -4675,29 +4917,41 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       menus.back = () => showResults();
       const m = mp.getState('match') || {};
       const res = mp.getState('results') || {};
-      const rows = Object.entries(res).sort((a, b) => (a[1].forfeit - b[1].forfeit) || (b[1].money - a[1].money));
-      const medal = ['🥇', '🥈', '🥉', '4th'];
-      const myRank = rows.findIndex(([id]) => id === mp.playerId);
-      const head = rows.length > 1 && myRank === 0 ? '🏆 You win!' : rows.length > 1 && myRank > 0 ? `You placed ${medal[myRank] || myRank + 1}` : 'Results';
-      const table = rows.map(([id, r], i) => `<tr class="${id === mp.playerId ? 'me' : ''}"><td>${medal[i] || i + 1}</td><td>${esc(r.name)}${r.forfeit ? ' <span class="mp-dim">(forfeit)</span>' : ''}</td><td>$${r.money}</td><td>${r.served}</td><td>${'★'.repeat(Math.round(r.stars))}</td></tr>`).join('');
+      const coop = match ? isCoop() : Object.values(res).some((r) => r.forfeit) && hostData().md !== 'versus';
+      let body;
+      if (coop && match && match.final) {
+        const f = match.final, chefs = f.chefs || {};
+        const names = new Map([...mp.playerList].map((p) => [p.id, p.name]));
+        for (const [id, r] of Object.entries(res)) if (!names.has(id)) names.set(id, r.name);
+        const stars = '★'.repeat(Math.round(f.stars)) + '<span style="opacity:.3">' + '★'.repeat(5 - Math.round(f.stars)) + '</span>';
+        const rows = [...names].sort((a, b) => (chefs[b[0]] || 0) - (chefs[a[0]] || 0))
+          .map(([id, n]) => `<tr class="${id === mp.playerId ? 'me' : ''}"><td>${esc(n)}</td><td>${chefs[id] || 0} ${(chefs[id] || 0) === 1 ? 'dish' : 'dishes'}</td></tr>`).join('');
+        body = `<h2>Team shift over!</h2><div class="mp-dim">🤝 Co-op · Shift ${m.level || ''}</div>
+          <div class="bigstars">${stars}</div>
+          <div class="mp-team"><div><b>$${f.money}</b>earned</div><div><b>${f.served}</b>served</div><div><b>${f.failed}</b>missed</div></div>
+          <table class="mp-res"><tr><th>Chef</th><th>Served</th></tr>${rows}</table>`;
+      } else {
+        const rows = Object.entries(res).sort((a, b) => (a[1].forfeit - b[1].forfeit) || (b[1].money - a[1].money));
+        const medal = ['🥇', '🥈', '🥉', '4th'];
+        const myRank = rows.findIndex(([id]) => id === mp.playerId);
+        const head = rows.length > 1 && myRank === 0 ? '🏆 You win!' : rows.length > 1 && myRank > 0 ? `You placed ${medal[myRank] || myRank + 1}` : 'Results';
+        const table = rows.map(([id, r], i) => `<tr class="${id === mp.playerId ? 'me' : ''}"><td>${medal[i] || i + 1}</td><td>${esc(r.name)}${r.forfeit ? ' <span class="mp-dim">(forfeit)</span>' : ''}</td><td>$${r.money}</td><td>${r.served}</td><td>${'★'.repeat(Math.round(r.stars))}</td></tr>`).join('');
+        body = `<h2>${head}</h2><div class="mp-dim">⚔️ Versus · Shift ${m.level || ''}</div>
+          <table class="mp-res"><tr><th></th><th>Chef</th><th>Money</th><th>Served</th><th>Stars</th></tr>${table || '<tr><td colspan="5">No results</td></tr>'}</table>`;
+      }
       const btns = [];
       if (mp.isHost) {
-        btns.push(['Rematch (same shift)', '', () => mp.send('start', { level: m.level || 1 }, 'server')]);
-        btns.push([`Next Shift (${(m.level || 1) + 1})`, 'alt', () => mp.send('start', { level: (m.level || 1) + 1 }, 'server')]);
+        btns.push(['Play Again', '', () => mp.send('start', { level: m.level || 1 }, 'server')]);
+        btns.push([`Next Shift (${(m.level || 1) + 1})`, 'alt', () => { mp.setPlayer({ lv: (m.level || 1) + 1 }); mp.send('start', { level: (m.level || 1) + 1 }, 'server'); }]);
         btns.push(['Back to Lobby', 'ghost', () => mp.send('lobby', {}, 'server')]);
       }
       btns.push(['Leave Room', 'ghost', () => leaveRoom()]);
-      menus.show(
-        `<h2>${head}</h2><div class="mp-dim">Versus · Shift ${m.level || ''}</div>
-         <table class="mp-res"><tr><th></th><th>Chef</th><th>Money</th><th>Served</th><th>Stars</th></tr>${table || '<tr><td colspan="5">No results</td></tr>'}</table>
-         ${mp.isHost ? '' : '<p class="mp-dim">Waiting for the host to start the next shift…</p>'}`,
-        btns,
-      );
+      menus.show(body + (mp.isHost ? '' : '<p class="mp-dim">Waiting for the host to start the next shift…</p>'), btns);
     }
 
     async function showBoard() {
       screen = 'board';
-      menus.show('<h2>Best Shifts</h2><div class="mp-list" id="mp-lb">Loading…</div>', [
+      menus.show('<h2>Best Versus Shifts</h2><div class="mp-list" id="mp-lb">Loading…</div>', [
         ['This week', '', () => fill('week')], ['All time', 'ghost', () => fill('all')], ['Back', 'ghost', () => showHome()],
       ]);
       async function fill(period) {
@@ -4718,35 +4972,38 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
     function frameNet() {
       if (!inMatch() || !mp.connected) return;
       const now = performance.now();
+      if (coopLive() && mp.isHost && match.started && now - lastSync > SYNC_MS) { lastSync = now; sendSync(); }
       if (now - lastSend < 1000 / SEND_HZ) return;
       lastSend = now;
       const p = game.player;
       const d = {
-        x: Math.round(p.pos.x * 100) / 100, z: Math.round(p.pos.z * 100) / 100,
-        yw: Math.round(p.yaw * 100) / 100, pt: Math.round(p.pitch * 100) / 100,
-        h: game.world.held?.fullName || '',
+        x: r2(p.pos.x), z: r2(p.pos.z), yw: r2(p.yaw), pt: r2(p.pitch),
+        h: world.held?.fullName || '',
         m: shift.money, sv: shift.served, st: shift.stars,
       };
       const key = JSON.stringify(d);
       if (key === lastSent) return;
       lastSent = key;
       mp.setPlayer(d, { unreliable: true });
-      renderScore();
     }
 
     let scoreT = 0;
     function renderScore() {
       if (!inMatch()) { scoreEl.style.display = 'none'; return; }
       const t = performance.now(); if (t - scoreT < 250) return; scoreT = t;
-      const rows = mp.playerList.map((p) => ({
-        id: p.id, name: p.name, out: !!p.data?.out,
-        m: p.id === mp.playerId ? shift.money : p.data?.m ?? 0,
-      })).sort((a, b) => b.m - a.m);
-      scoreEl.innerHTML = '<div class="hd"><span>Versus</span><span>$</span></div>' + rows.map((r, i) =>
+      scoreEl.style.display = '';
+      if (isCoop()) {
+        const list = [...mp.playerList].sort((a, b) => a.joined - b.joined);
+        scoreEl.innerHTML = '<div class="hd"><span>🤝 Kitchen crew</span><span>served</span></div>' + list.map((p) =>
+          `<div class="${p.id === mp.playerId ? 'me' : ''} ${p.connected ? '' : 'out'}"><span>${esc(p.name)}</span><span>${chefServed[p.id] || 0}</span></div>`).join('');
+        return;
+      }
+      const rows = mp.playerList.map((p) => ({ id: p.id, name: p.name, out: !!p.data?.out, m: p.id === mp.playerId ? shift.money : p.data?.m ?? 0 })).sort((a, b) => b.m - a.m);
+      scoreEl.innerHTML = '<div class="hd"><span>⚔️ Versus</span><span>$</span></div>' + rows.map((r, i) =>
         `<div class="${r.id === mp.playerId ? 'me' : ''} ${r.out ? 'out' : ''}"><span>${i + 1}. ${esc(r.name)}${r.out ? ' ✔' : ''}</span><span>$${r.m}</span></div>`).join('');
     }
 
-    // ---------- ghost chefs ----------
+    // ---------- other chefs ----------
     const ghosts = new Map();
     function makeLabel() {
       const { ctx, tex } = cs.Ll(256, 96);
@@ -4768,20 +5025,34 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       l.tex.needsUpdate = true;
     }
     function colorFor(id) { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0; return COLORS[Math.abs(h) % COLORS.length]; }
-    function makeGhost(p) {
+    function makeGhost(p, solid) {
       const root = new cs.Group();
       const col = colorFor(p.id);
-      const ghost = (c) => cs.X(c, { opacity: 0.55, smooth: true });
-      cs.Z(root, cs.Y.cyl(0.24, 0.28, 1.05, 14), ghost(0xf4f1ea), [0, 0.6, 0]);       // chef coat
-      cs.Z(root, cs.Y.box(0.36, 0.5, 0.04), ghost(col), [0, 0.55, -0.25]);              // apron (front = -z)
+      const mat = (c) => cs.X(c, solid ? { smooth: true } : { opacity: 0.55, smooth: true });
+      cs.Z(root, cs.Y.cyl(0.24, 0.28, 1.05, 14), mat(0xf4f1ea), [0, 0.6, 0]);        // chef coat
+      cs.Z(root, cs.Y.box(0.36, 0.5, 0.04), mat(col), [0, 0.55, -0.25]);             // apron (front = -z)
       const head = new cs.Group(); head.position.set(0, 1.42, 0); root.add(head);
-      cs.Z(head, cs.Y.sph(0.17, 14, 10), ghost(0xf0c8a0), [0, 0, 0]);
-      cs.Z(head, cs.Y.cyl(0.15, 0.13, 0.22, 12), ghost(0xffffff), [0, 0.22, 0]);        // toque
-      cs.Z(head, cs.Y.sph(0.17, 12, 8), ghost(0xffffff), [0, 0.36, 0]);
-      cs.Z(head, cs.Y.box(0.2, 0.05, 0.05), ghost(0x222222), [0, 0.03, -0.16]);        // eyes band shows facing
+      cs.Z(head, cs.Y.sph(0.17, 14, 10), mat(0xf0c8a0), [0, 0, 0]);
+      cs.Z(head, cs.Y.cyl(0.15, 0.13, 0.22, 12), mat(0xffffff), [0, 0.22, 0]);       // toque
+      cs.Z(head, cs.Y.sph(0.17, 12, 8), mat(0xffffff), [0, 0.36, 0]);
+      cs.Z(head, cs.Y.box(0.2, 0.05, 0.05), mat(0x222222), [0, 0.03, -0.16]);       // eyes band shows facing
+      const hand = new cs.Group(); hand.position.set(0.12, 1.02, -0.42); hand.scale.setScalar(0.85); root.add(hand);
       const label = makeLabel(); label.spr.position.set(0, 2.15, 0); root.add(label.spr);
       game.scene.add(root);
-      return { root, head, label, x: p.data.x, z: p.data.z, yaw: p.data.yw || 0 };
+      const d = p.data || {};
+      return { root, head, hand, label, x: d.x ?? 0, z: d.z ?? 0, yaw: d.yw || 0, solid };
+    }
+    function ghostFor(id) {
+      let g = ghosts.get(id);
+      if (!g) { const p = mp.players.get(id) || { id, name: 'Chef', data: {} }; g = makeGhost(p, isCoop()); ghosts.set(id, g); }
+      return g;
+    }
+    function attachToGhost(id, item) {
+      const g = ghostFor(id);
+      item.root.removeFromParent();
+      item.root.position.set(0, 0, 0);
+      item.root.rotation.set(0, item.type === 'knife' ? Math.PI / 2 : 0, 0);
+      g.hand.add(item.root);
     }
     function removeGhost(id) {
       const g = ghosts.get(id); if (!g) return;
@@ -4789,16 +5060,16 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       ghosts.delete(id);
     }
     function clearGhosts() { for (const id of [...ghosts.keys()]) removeGhost(id); }
-    function lerpAngle(a, b, t) { let d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * t; }
+    function lerpAngle(a, b, t) { const d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * t; }
     function updateGhosts(dt) {
       if (!inMatch() || (game.state !== 'playing' && game.state !== 'paused')) { if (ghosts.size) clearGhosts(); return; }
       renderScore();
+      const coop = isCoop();
       const seen = new Set();
       for (const p of mp.playerList) {
-        if (p.id === mp.playerId || p.data?.x == null || p.data?.out || !p.connected) continue;
+        if (p.id === mp.playerId || p.data?.x == null || (!coop && (p.data?.out || !p.connected))) continue;
         seen.add(p.id);
-        let g = ghosts.get(p.id);
-        if (!g) { g = makeGhost(p); ghosts.set(p.id, g); }
+        const g = ghostFor(p.id);
         const pr = mp.predict(p.id, ['x', 'z']) || p.data;
         const k = 1 - Math.exp(-dt * 12);
         g.x += (pr.x - g.x) * k; g.z += (pr.z - g.z) * k;
@@ -4806,12 +5077,12 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
         g.root.position.set(g.x, 0, g.z);
         g.root.rotation.y = g.yaw;
         g.head.rotation.x = (p.data.pt || 0) * 0.6;
-        drawLabel(g.label, p.name, p.data.h || '');
+        drawLabel(g.label, p.name, coop ? '' : p.data.h || '');
       }
-      for (const id of [...ghosts.keys()]) if (!seen.has(id)) removeGhost(id);
+      for (const id of [...ghosts.keys()]) if (!seen.has(id) && !(coop && heldOf.get(id))) removeGhost(id);
     }
 
-    window.__mp = { get mp() { return mp; }, get match() { return match; }, showHome };
+    window.__mp = { get mp() { return mp; }, get match() { return match; }, showHome, get heldOf() { return heldOf; }, get actionCount() { return actionCount; } };
     if (game.state === 'menu' && menus.visible) menus.main(); // the menu was drawn before this hook existed
   }
 
