@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T05:42:58.213Z",
+  "generated_at": "2026-12-02T06:20:48.072Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Every game is a single standalone HTML file that runs in the browser. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -772,8 +772,8 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "monster-mosh.html",
-        "size_bytes": 243144,
-        "lines": 3281,
+        "size_bytes": 243335,
+        "lines": 3285,
         "line_endings": "mixed",
         "rendering": [
           "three.js r160"
@@ -817,8 +817,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-02T09:08:52+08:00",
-      "last_commit": "ae2e140"
+      "last_changed": "2026-12-02T13:52:39+08:00",
+      "last_commit": "01e4abc"
     },
     {
       "id": "deepdelve",
