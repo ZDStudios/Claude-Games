@@ -354,19 +354,20 @@ function audioInit(){
   if(AC)return;
   try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.35;master.connect(AC.destination);}catch(e){AC=null;}
 }
+let voices=0;
 function tone(f0,f1,dur,type,vol,delay){
-  if(!AC||!save.snd)return;
+  if(!AC||!save.snd||voices>=18)return;
   const t=AC.currentTime+(delay||0);const o=AC.createOscillator(),g=AC.createGain();
   o.type=type||'sine';o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
   g.gain.setValueAtTime(vol||.2,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
-  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02);
+  voices++;o.onended=()=>{voices--;};o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02);
 }
 function noise(dur,fc,vol,delay,type){
-  if(!AC||!save.snd)return;
+  if(!AC||!save.snd||voices>=18)return;
   const t=AC.currentTime+(delay||0);const n=Math.floor(AC.sampleRate*dur);
   const b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
   const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type=type||'lowpass';f.frequency.value=fc;const g=AC.createGain();g.gain.value=vol||.3;
-  s.connect(f);f.connect(g);g.connect(master);s.start(t);
+  voices++;s.onended=()=>{voices--;};s.connect(f);f.connect(g);g.connect(master);s.start(t);
 }
 const SFX={
   splash:()=>{noise(.35,1800,.35);tone(300,120,.2,'sine',.15);},
@@ -380,6 +381,8 @@ const SFX={
   no:()=>{tone(200,150,.18,'square',.12);},
   newfish:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,f,.18,'triangle',.18,i*.09));}
 };
+/* throttle repeat sounds so mass catches don't spawn hundreds of audio nodes */
+['pop','coin','sell','splash','bite'].forEach(k=>{const fn=SFX[k];let last=0;SFX[k]=(a)=>{const n=performance.now();if(n-last<70)return;last=n;fn(a);};});
 /* ================= SPRITES ================= */
 const SH={};
 function eye(c,x,y,r,col){
@@ -1027,9 +1030,9 @@ function capParts(){if(parts.length>420)parts.splice(0,parts.length-420);}
 function addBubble(x,y,n){capParts();for(let i=0;i<(n||1);i++)parts.push({k:'b',x:x+rr(-6,6),y:y+rr(-4,4),vx:rr(-8,8),vy:rr(-40,-90),life:0,max:rr(1.2,2.6),r:rr(1.5,4.5)});}
 function addSplash(x,y,n){for(let i=0;i<(n||14);i++)parts.push({k:'d',x:x+rr(-10,10),y:y,vx:rr(-120,120),vy:rr(-260,-80),life:0,max:rr(.5,1),r:rr(1.5,4),g:700});}
 function addSpark(x,y,col,n,sp){capParts();for(let i=0;i<(n||8);i++){const a=Math.random()*TAU,v=rr(40,sp||180);parts.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0,max:rr(.4,.9),r:rr(1.5,3.5),col:col||'#fff',g:0});}}
-function addText(x,y,txt,col,size){texts.push({x,y,txt,col:col||'#fff',size:size||18,life:0,max:1.3});}
-function addRing(x,y,r1,col,dur,w){rings.push({x,y,r:0,r1,t:0,dur:dur||.5,col:col||'#fff',w:w||4});}
-function addFly(sp,mut,x0,y0,x1,y1,dur,s,flip){flies.push({sp,mut,x0,y0,x1,y1,t:0,dur:dur||.7,s:s||1,flip:flip||1,rot:rr(-1,1)});}
+function addText(x,y,txt,col,size){if(texts.length>=14)texts.shift();texts.push({x,y,txt,col:col||'#fff',size:size||18,life:0,max:1.3});}
+function addRing(x,y,r1,col,dur,w){if(rings.length>=10)rings.shift();rings.push({x,y,r:0,r1,t:0,dur:dur||.5,col:col||'#fff',w:w||4});}
+function addFly(sp,mut,x0,y0,x1,y1,dur,s,flip){if(flies.length>=30)return;flies.push({sp,mut,x0,y0,x1,y1,t:0,dur:dur||.7,s:s||1,flip:flip||1,rot:rr(-1,1)});}
 function updateFx(dt){
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life+=dt;if(p.life>p.max){parts.splice(i,1);continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.g)p.vy+=p.g*dt;if(p.k==='b')p.vx+=Math.sin(T*3+p.life*5)*20*dt;if(p.k==='d'&&p.y>0&&p.vy>0)parts.splice(i,1);}
   for(let i=texts.length-1;i>=0;i--){const t=texts[i];t.life+=dt;t.y-=40*dt;if(t.life>t.max)texts.splice(i,1);}
@@ -1160,8 +1163,20 @@ function addCatch(sp,mut,d){
   let e=save.dex[sp.id];
   if(!e){e=save.dex[sp.id]={n:0,m:0};newSpecies(sp);}
   e.n++;e.m|=1<<mut;
-  if(mut>=3)toast('<b style="color:'+MUT[mut].col+'">'+MUT[mut].n+'</b>&nbsp;'+sp.name+'! +'+fmt(v),sp);
+  if(mut>=3)noteMut(sp,mut,v);
   return v;
+}
+/* mutation toasts are batched: one toast per burst instead of one per fish */
+let mutB=null;
+function noteMut(sp,mut,v){
+  if(!mutB){mutB={n:[0,0,0,0,0],tot:0,sp:null,best:0};setTimeout(flushMut,160);}
+  mutB.n[mut]++;mutB.tot+=v;if(mut>=mutB.best){mutB.best=mut;mutB.sp=sp;}
+}
+function flushMut(){
+  const b=mutB;mutB=null;if(!b)return;
+  const parts=[];for(let m=4;m>=3;m--)if(b.n[m])parts.push('<b style="color:'+MUT[m].col+'">'+MUT[m].n+(b.n[m]>1?' ×'+b.n[m]:'')+'</b>');
+  const one=b.n[3]+b.n[4]===1;
+  toast(parts.join(' ')+(one?'&nbsp;'+b.sp.name:'')+'! +'+fmt(b.tot),b.sp);
 }
 /* ---------- fish world ---------- */
 function makeFish(y,offscreen,spo,xo,dirO,vxo){
@@ -1263,7 +1278,7 @@ function autoTarget(sp){
 }
 function deliverHook(){
   hook.delivered=true;let tot=0;const dx=boat.deckX,dy=deckWY();
-  hook.caught.forEach((c,i)=>{const v=addCatch(c.sp,c.mut,c.d);tot+=v;if(i<16)addFly(c.sp,c.mut,hook.x+c.ox*.6,hook.y+c.oy*.7,dx,dy,.5+i*.035,Math.min(.5,60/c.sp.size),1);});
+  hook.caught.forEach((c,i)=>{const v=addCatch(c.sp,c.mut,c.d);tot+=v;if(i<10)addFly(c.sp,c.mut,hook.x+c.ox*.6,hook.y+c.oy*.7,dx,dy,.5+i*.03,Math.min(.5,60/c.sp.size),1);});
   if(hook.caught.length){addText(dx,dy-30,'+'+fmt(tot),'#ffd23f',26);SFX.sell();addSpark(dx,dy,'#ffd23f',10,160);}
   hook.caught=[];
 }
@@ -1925,7 +1940,7 @@ function init(){
   requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame);});
 }
 init();
-window.__game={save:()=>save,fish,hook,set:(k,v)=>{save[k]=v;},setMode,onAction,ptr,get camPx(){return camPx;},get view(){return view;},set view(v){view=v;},traps:()=>traps,SPECIES,ZONES};
+window.__game={save:()=>save,fish,hook,fx:()=>({p:parts.length,t:texts.length,r:rings.length,f:flies.length,toast:document.getElementById('toasts').children.length}),set:(k,v)=>{save[k]=v;},setMode,onAction,ptr,get camPx(){return camPx;},get view(){return view;},set view(v){view=v;},traps:()=>traps,SPECIES,ZONES};
 </script>
 </body>
 </html>
