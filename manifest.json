@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T06:56:16.761Z",
+  "generated_at": "2026-12-04T01:51:23.467Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Every game is a single standalone HTML file that runs in the browser. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -1691,8 +1691,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-11-25T05:56:55+00:00",
-      "last_commit": "8d5683b"
+      "last_changed": "2026-12-03T06:56:16+00:00",
+      "last_commit": "9184f15"
     },
     {
       "id": "bunker-blitz",
@@ -2388,8 +2388,8 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "rivals-fps.html",
-        "size_bytes": 244971,
-        "lines": 3666,
+        "size_bytes": 245182,
+        "lines": 3667,
         "line_endings": "LF",
         "rendering": [
           "three.js"

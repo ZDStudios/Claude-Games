@@ -3274,7 +3274,7 @@ const Shop = (function () {
    shooters report bullet hits to the victim, the victim applies damage and broadcasts its death, and every client
    tallies score from those kill events. Room state only carries the match descriptor (teams, map, server-time clock).
    ================================================================ */
-const MP_CFG = { url: 'https://mp.zdstudios.network', key: 'pk_qog0MpZoMkiu7T_uISq7M9j3' };
+const MP_CFG = { url: 'https://mp.zdstudios.network', key: 'pk_S5QSUylQmzVfjdaVVH9C591T' };
 let mp = null;
 const NET = (function () {
   let wired = false, curId = null, sendT = 0, lastSent = '', lastSentAt = 0, leaving = false;
@@ -3379,11 +3379,12 @@ const NET = (function () {
     mp.connect().then(() => { if (mp.name !== SAVE.name) mp.setName(SAVE.name).catch(() => {}); refresh(); })
       .catch(e => { status('Could not connect: ' + errText(e)); view(''); });
   }
-  const opts = () => ({ maxPlayers: 8, meta: { game: 'rivals' }, playerData: { av: SAVE.eqp.av, sk: SAVE.eqp.sk, tr: SAVE.eqp.tr } });
+  // room types match the server setup: 'match' = public quick play, 'private' = hidden room joined by code
+  const opts = type => ({ type: type, maxPlayers: 8, meta: { game: 'rivals' }, playerData: { av: SAVE.eqp.av, sk: SAVE.eqp.sk, tr: SAVE.eqp.tr } });
   const guard = p => { view(''); status('Working...'); return p.catch(e => { status(errText(e)); view('entry'); }).then(refresh); };
-  function quick() { if (mp && mp.connected) guard(mp.quickJoin('rivals', opts())); }
-  function create() { if (mp && mp.connected) guard(mp.create(opts())); }
-  function joinCode(c) { c = String(c || '').trim().toUpperCase(); if (!c || !mp || !mp.connected) return; guard(mp.join(c, Object.assign(opts(), { mustExist: true }))); }
+  function quick() { if (mp && mp.connected) guard(mp.quickJoin('rivals', opts('match'))); }
+  function create() { if (mp && mp.connected) guard(mp.create(Object.assign(opts('private'), { private: true }))); }
+  function joinCode(c) { c = String(c || '').trim().toUpperCase(); if (!c || !mp || !mp.connected) return; guard(mp.join(c, Object.assign(opts(), { mustExist: true, type: undefined }))); }
 
   function start() {
     if (!mp || !mp.isHost || mp.playerList.length < 2) return;
@@ -3491,7 +3492,7 @@ const NET = (function () {
       /* every sample carries the synchronised server time so receivers can play it back on the sender's clock;
          identical samples are still re-sent at 4 Hz so a stopped player reads as stopped, not as lag */
       const nowS = performance.now();
-      if (s !== lastSent || nowS - lastSentAt > 250) { lastSent = s; lastSentAt = nowS; o.t = Math.round(mp.serverTime()); mp.setPlayer(o); }
+      if (s !== lastSent || nowS - lastSentAt > 250) { lastSent = s; lastSentAt = nowS; o.t = Math.round(mp.serverTime()); mp.setPlayer(o, { unreliable: true }); }
     }
   }
 
