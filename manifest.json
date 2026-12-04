@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T01:51:23.467Z",
+  "generated_at": "2026-12-04T01:59:46.365Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Every game is a single standalone HTML file that runs in the browser. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -651,7 +651,7 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "hyperkick.html",
-        "size_bytes": 1005351,
+        "size_bytes": 1005694,
         "lines": 4298,
         "line_endings": "mixed",
         "rendering": [
@@ -2426,8 +2426,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-11-05T06:05:42+00:00",
-      "last_commit": "f7bab9f"
+      "last_changed": "2026-12-04T01:51:23+00:00",
+      "last_commit": "a663d43"
     },
     {
       "id": "skidline-gp",
