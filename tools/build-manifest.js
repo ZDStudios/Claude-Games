@@ -198,7 +198,7 @@ const games = ordered.map(file => {
 const external = EXTERNAL.map(url => {
   const info = GAME_INFO[url.toLowerCase()] || {};
   return {
-    id: 'mow-town',
+    id: new URL(url).pathname.split('/').filter(Boolean).pop()?.toLowerCase() || new URL(url).hostname,
     title: info.title || url,
     tagline: info.tagline || null,
     description: info.desc || null,
@@ -207,7 +207,7 @@ const external = EXTERNAL.map(url => {
     play: { url, ...modesOf(url.toLowerCase()) },
     origin: { section: 'main-library', author: info.author || null, credit: info.credit || null, hosted_externally: true },
     source: null,
-    code: { note: 'Hosted on its own site, so its source is not in this repository. Observed on the live page: three.js r128 loaded from cdnjs, and the ZD Studios multiplayer SDK.' },
+    code: { note: info.codeNote || 'Hosted separately from the repository.' },
   };
 });
 
@@ -228,7 +228,7 @@ const manifest = {
   schema_version: 1,
   generated_at: new Date().toISOString(),
   name: 'ZD Studios Game Library',
-  description: 'A growing collection of free browser games. No installs, no accounts. Every game is a single standalone HTML file that runs in the browser. Games were built with heavy use of AI plus a lot of human direction and effort.',
+  description: 'A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.',
   urls: {
     library: BASE,
     manifest: BASE + 'manifest.json',
@@ -241,7 +241,7 @@ const manifest = {
     summary: 'This manifest is the machine-readable catalogue of the whole library. Everything an agent needs about each game (what it is, how to play it, how it is built, where its source is) is in the games array.',
     how_to_use: [
       'To let a user play a game, give them the game.play.url link; it opens in a new browser tab.',
-      'To read or modify a game, fetch game.source.raw_url; each game is one self-contained HTML file with inline CSS and JavaScript.',
+      'For games in the repository, fetch game.source.raw_url. Separately hosted games have a null source.',
       'game.code lists the rendering engine, libraries, networking, save data and external resources found in that file.',
       'play.single_player / online_multiplayer / local_multiplayer match the badges on the library page.',
       'origin.section "suggested-by-the-public" means the game was built from an idea sent in through the feedback box; origin.credit says who to credit.',
@@ -254,7 +254,7 @@ const manifest = {
     ],
   },
   repository_conventions: {
-    one_game_per_file: 'Each game is a single .html file at the repo root. index.html is the library launcher and mini-arcade.html is a bundle of small arcade games.',
+    one_game_per_file: 'Each in-repo game is a single .html file at the repo root. index.html is the library launcher and mini-arcade.html is a bundle of small arcade games.',
     adding_a_game: 'Drop the .html file at the repo root and push to main. /api/games lists it automatically. Optionally add an entry to GAME_INFO (plus FEATURED / MULTIPLAYER) in index.html for a custom card.',
     deployment: 'Pushing to main auto-deploys to games.zdstudios.network (Express static server, server.js). GitHub Pages copy redirects to it.',
     offline_policy: 'Libraries and fonts are inlined so games run without internet; CDNs are kept only as fallbacks. Only the multiplayer SDK is loaded from the ZD Studios server.',

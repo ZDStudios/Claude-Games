@@ -840,11 +840,18 @@
 <script>
 (function(){
   const SELF_FILES = new Set(["index.html","mini-arcade.html"]); // never list itself
-  const EXTERNAL_GAMES = ["https://lucal2889l-coder.github.io/Mow-Town/"];   // hosted elsewhere; the card links straight to them
+  const EXTERNAL_GAMES = ["https://lucal2889l-coder.github.io/Mow-Town/", "https://games.zdstudios.network/breakwater/"];   // hosted elsewhere; the card links straight to them
 
   // Known metadata for games — extend this as you add more games to the repo.
   // Anything found in the repo that ISN'T listed here gets sane auto-generated info instead.
   const GAME_INFO = {
+    "https://games.zdstudios.network/breakwater/": {
+      title: "Breakwater", tagline: "Explore Solmara",
+      desc: "Explore a coastal city on foot, steal a ride or take to the skies. Lose the police in traffic or meet friends in a private lobby.",
+      emoji: "\ud83c\udf0a", genre: "3D / Open World",
+      tagBg: "#0E7490", artBg: "linear-gradient(135deg,#7FD1B9,#1C6F8C)",
+      codeNote: "Hosted on the ZD Studios VPS. Built with Three.js r180, TypeScript and Vite. Online play uses the ZD Studios multiplayer server."
+    },
     "reefkeeper.html": {
       title: "Reefkeeper", tagline: "A Cozy Aquarium",
       desc: "Raise fish, unlock rare colour variants, and grow a thriving reef tank. Click, feed, breed, repeat.",
@@ -970,7 +977,8 @@
       desc: "Run a lawn-care business in a 3D summer town: take jobs, mow every patch for tips and reviews, and upgrade from a push mower to a monster-truck tractor.",
       emoji: "\ud83d\ude9c", genre: "Arcade",
       tagBg: "#65A30D", artBg: "linear-gradient(135deg,#D9F99D,#4D7C0F)",
-      author: "Piggot"
+      author: "Piggot",
+      codeNote: "Hosted on its own site, so its source is not in this repository. Observed on the live page: three.js r128 loaded from cdnjs, and the ZD Studios multiplayer SDK."
     },
     "karate-showdown.html": {
       title: "Karate Showdown", tagline: "Five Senseis, One Dojo",
@@ -1133,7 +1141,7 @@
 
   // Order the grid deliberately instead of alphabetically: the headliners first.
   const FEATURED = ["everything.html","skyrim.html","cs2.html","bricks-of-the-dark-knight.html",
-                    "neon-rush.html","pulsebound.html","matchday.html","abyss-ocean-simulator.html",
+                    "https://games.zdstudios.network/breakwater/","neon-rush.html","pulsebound.html","matchday.html","abyss-ocean-simulator.html",
                     "haul-hard.html","reefkeeper.html","azure-rush.html",
                     "hyperkick.html","scrapyard-siege.html","monster-mosh.html","deepdelve.html","golf-blitz.html","puttler.html","grow-a-garden.html","worldforge.html","power-wash-sim.html","john-pork-escape.html","https://lucal2889l-coder.github.io/mow-town/","spike-arena.html","planezzz.html","chase-lane.html","ramp-yard.html","karate-showdown.html","chef-shift.html","invade.html","front-lines.html","bunker-blitz.html","shadow-master-heist.html","retro-afl.html","riftbound.html","saltwake.html","skyhook-run.html","galactic-wars.html","stickman-hook.html","terraria.html","minecraft.html"];
 
@@ -1176,6 +1184,7 @@
 
   // Multiplayer support per game file: online / local. Anything not listed is single-player.
   const MULTIPLAYER = {
+    "https://games.zdstudios.network/breakwater/": { single: true, online: true },
     "hyperkick.html":   { online: true, local: true },
     "rivals-fps.html":  { online: true },
     "haul-hard.html":   { online: true },
