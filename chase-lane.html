@@ -158,7 +158,7 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
 <div id="touch" class="hidden">
   <div class="tbtn" id="tLeft" data-k="left">&#9664;</div>
   <div class="tbtn" id="tRight" data-k="right">&#9654;</div>
-  <div class="tbtn" id="tItem" data-k="item">OIL</div>
+  <div class="tbtn" id="tItem" data-k="item">ITEM</div>
   <div class="tbtn" id="tBoost" data-k="boost">BOOST</div>
   <div class="tbtn" id="tBrake" data-k="brake">BRAKE</div>
 </div>
@@ -179,7 +179,7 @@ window.addEventListener("pageshow",apply);document.addEventListener("visibilityc
       </div>
     </div>
     <div class="status" id="netStatus">Connecting...</div>
-    <div class="help"><kbd>WASD</kbd>/<kbd>Arrows</kbd> drive &nbsp; <kbd>Space</kbd> boost &nbsp; <kbd>E</kbd> drop oil &nbsp; <kbd>M</kbd> mute</div>
+    <div class="help"><kbd>WASD</kbd>/<kbd>Arrows</kbd> drive &nbsp; <kbd>Shift</kbd>/<kbd>Space</kbd> boost &nbsp; <kbd>E</kbd> use item &nbsp; <kbd>M</kbd> mute</div>
     <div class="board hidden" id="boardBox"><h3>Most round wins</h3><div id="boardList" style="display:block"></div></div>
   </div>
 </div>
@@ -257,7 +257,7 @@ const TUNE = {
   ROAD_HALF: 100,
   CAR_R: 19,             // collision radius for cars
   TOP: 430,              // normal top speed (px/s)
-  BOOST_TOP: 610,
+  BOOST_TOP: 580,
   TURBO_TOP: 540,        // speed pickup: a nudge, weaker than the boost
   ACCEL: 340,
   BRAKE: 620,
@@ -266,7 +266,7 @@ const TUNE = {
   TURN: 2.9,             // rad/s
   GRIP: 6.5,
   BOOST_TIME: 1.15,
-  BOOST_RECHARGE: 5.5,
+  BOOST_RECHARGE: 7.5,
   TURBO_TIME: 1.3,
   SHIELD_TIME: 6,
   SPIN_TIME: 1.1,        // hit an oil slick
@@ -498,9 +498,11 @@ const Sound = {
    ===================================================================== */
 const held = new Set();                               // keyboard codes currently down
 const touchHeld = { left: false, right: false, brake: false, boost: false, item: false };
-const KEYMAP = { gas: ['ArrowUp', 'KeyW'], brake: ['ArrowDown', 'KeyS'], left: ['ArrowLeft', 'KeyA'], right: ['ArrowRight', 'KeyD'], boost: ['Space'], item: ['KeyE', 'ShiftLeft', 'ShiftRight'] };
+const KEYMAP = { gas: ['ArrowUp', 'KeyW'], brake: ['ArrowDown', 'KeyS'], left: ['ArrowLeft', 'KeyA'], right: ['ArrowRight', 'KeyD'], boost: ['Space', 'ShiftLeft', 'ShiftRight'], item: ['KeyE'] };
 const GAME_KEYS = new Set(Object.values(KEYMAP).flat());
-const isTouch = 'ontouchstart' in window || matchMedia('(pointer:coarse)').matches;
+const isTouch = matchMedia('(pointer:coarse)').matches;   // touchscreen laptops still count as keyboard
+let itemTapAt = -1e9;
+let boostTapAt = -1e9;                              // remembers a tap made just before the meter fills
 const down = (k) => KEYMAP[k].some((c) => held.has(c)) || !!touchHeld[k];
 
 function readInput() {
@@ -508,14 +510,16 @@ function readInput() {
     gas: down('gas') || (isTouch && !touchHeld.brake),   // touch players auto-accelerate: thumbs are busy
     brake: down('brake'),
     steer: (down('right') ? 1 : 0) - (down('left') ? 1 : 0),
-    boost: down('boost'),
-    item: down('item'),
+    boost: down('boost') || performance.now() - boostTapAt < 250,
+    item: down('item') || performance.now() - itemTapAt < 150,
   };
 }
 
 addEventListener('keydown', (e) => {
   if (e.target && e.target.tagName === 'INPUT') return;
   if (GAME_KEYS.has(e.code)) { held.add(e.code); e.preventDefault(); }
+  if (KEYMAP.item.includes(e.code) && !e.repeat) itemTapAt = performance.now();
+  if (KEYMAP.boost.includes(e.code) && !e.repeat) boostTapAt = performance.now();
   if (e.code === 'KeyM' && !e.repeat) Sound.setMuted(!Sound.muted);
 });
 addEventListener('keyup', (e) => held.delete(e.code));
@@ -555,7 +559,7 @@ let mp = null;
 
 const me = {
   x: 0, y: 0, px: 0, py: 0, vx: 0, vy: 0, angle: 0, pangle: 0, speed: 0, idx: 0, p: 0, lat: 0,
-  boost: 1, boostT: 0, turboT: 0, shieldT: 0, spinT: 0, item: null, wrongT: 0, bumpCd: 0, wallCd: 0,
+  boost: 1, boostT: 0, turboT: 0, shieldT: 0, spinT: 0, ghostT: 0, item: null, wrongT: 0, bumpCd: 0, wallCd: 0,
 };
 
 const G = {
@@ -605,7 +609,7 @@ function colourFor(id) {
 const write = (p) => { if (p && p.catch) p.catch(noop); };   // rejected writes roll back in the SDK; a race during migration is harmless
 
 const Host = {
-  randomPad() { const r = Math.random(); return { t: r < 0.3 ? 's' : r < 0.68 ? 'o' : 'h', a: 0 }; },
+  randomPad() { const r = Math.random(); return { t: r < 0.2 ? 's' : r < 0.36 ? 'h' : r < 0.54 ? 'o' : r < 0.68 ? 'e' : r < 0.84 ? 'm' : 'g', a: 0 }; },
 
   startMatch() {
     if (!mp.isHost || S().phase !== 'lobby') return;
@@ -623,7 +627,7 @@ const Host = {
     const startAt = Math.round(mp.serverTime() + CONFIG.COUNTDOWN_MS);
     write(mp.batchState([
       ['phase', 'countdown'], ['round', round], ['track', track], ['startAt', startAt], ['nextAt', 0], ['scores', scores],
-      ['roster', roster], ['grid', grid], ['winner', ''], ['over', ''], ['pk', pk], ['oil', {}],
+      ['roster', roster], ['grid', grid], ['winner', ''], ['over', ''], ['pk', pk], ['oil', {}], ['zap', 0], ['gab', { drop: startAt + 7000, until: 0, cd: 0 }],
       ['g', { s: SLOT_S + TUNE.G_LEAD, v: 0, l: 0, t: startAt }],
     ]));
   },
@@ -670,8 +674,17 @@ const Host = {
     let band = 1;
     if (gap > TUNE.G_FAR) band = lerp(1, TUNE.G_FAR_MIN, clamp((gap - TUNE.G_FAR) / TUNE.G_FAR_RANGE, 0, 1));
     else if (gap < TUNE.G_NEAR) band = 1 + TUNE.G_PANIC * (1 - tired) * clamp(1 - gap / TUNE.G_NEAR, 0, 1);
-    const target = base * band * TUNE.TOP;
-    const v = g.v + (target - g.v) * Math.min(1, dt * 1.4);
+    const gab = st.gab || { drop: 0, until: 0, cd: 0 };
+    // Nitro when someone is closing in. Never once it has overheated, so rounds still end.
+    let nitro = now < gab.until;
+    if (!nitro && racers.length && gap < 230 && tired < 0.5 && now >= gab.cd) { nitro = true; write(mp.setState('gab', { drop: gab.drop, until: Math.round(now + 1300), cd: Math.round(now + 9000) })); }
+    else if (racers.length && gap < 700 && tired < 0.8 && now >= gab.drop) {   // throws oil out the back
+      write(mp.setState('gab', { drop: Math.round(now + 4500 + Math.random() * 2500), until: gab.until, cd: gab.cd }));
+      const o = T.pos(s - 70, g.l * TUNE.G_LANE);
+      write(mp.setState('oil.' + Math.random().toString(36).slice(2, 8), { x: Math.round(o.x), y: Math.round(o.y), e: Math.round(now + 8000), by: 'getaway' }));
+    }
+    const target = base * band * TUNE.TOP * (nitro ? 1.22 : 1);
+    const v = g.v + (target - g.v) * Math.min(1, dt * (nitro ? 4 : 1.4));
 
     // Lane: weaves on its own, swerves away from a close chaser.
     let laneTarget = Math.sin(s / 420) * 0.4;
@@ -728,6 +741,11 @@ const Host = {
     write(mp.setState('oil.' + id, { x: Math.round(d.x), y: Math.round(d.y), e: Math.round(serverNow() + TUNE.OIL_LIFE_MS), by: from }));
   },
 
+  onZap(d, from) {
+    if (S().phase !== 'racing' || !d || (d.k !== 'e' && d.k !== 'm') || !Number.isFinite(d.x) || !Number.isFinite(d.y)) return;
+    write(mp.setState('zap', { id: Math.random().toString(36).slice(2, 8), k: d.k, to: String(d.to || ''), x: d.x, y: d.y, by: from, t: Math.round(serverNow()) }));
+  },
+
   backToLobby() {
     if (!mp.isHost) return;
     write(mp.batchState([['phase', 'lobby'], ['round', 0], ['scores', {}], ['winner', ''], ['over', ''], ['oil', {}], ['pk', {}]]));
@@ -774,19 +792,20 @@ function bindNetwork() {
     else console.warn('[chase] server error', e.code, e.message);
   });
   mp.onMessage('grab', (d, from) => { if (mp.isHost && d) Host.onGrab(d.i, from); });
+  mp.onMessage('zap', (d, from) => { if (mp.isHost) Host.onZap(d, from); });
   mp.onMessage('oil', (d, from) => { if (mp.isHost) Host.onOil(d, from); });
 }
 
 /** Send to the host, or call it directly when we are the host. */
 function toHost(type, data) {
-  if (mp.isHost) { if (type === 'grab') Host.onGrab(data.i, mp.playerId); else Host.onOil(data, mp.playerId); }
+  if (mp.isHost) { if (type === 'grab') Host.onGrab(data.i, mp.playerId); else if (type === 'zap') Host.onZap(data, mp.playerId); else Host.onOil(data, mp.playerId); }
   else mp.send(type, data, 'host');
 }
 
 function sendMyCar(now, force) {
   if (!inRoom() || !mp.connected || !inRace()) return;
   if (!force && now - G.lastSend < 1000 / CONFIG.PLAYER_HZ) return;
-  const fx = (me.boostT > 0 || me.turboT > 0 ? 1 : 0) | (me.shieldT > 0 ? 2 : 0) | (me.spinT > 0 ? 4 : 0);
+  const fx = (me.boostT > 0 || me.turboT > 0 ? 1 : 0) | (me.shieldT > 0 ? 2 : 0) | (me.spinT > 0 ? 4 : 0) | (me.ghostT > 0 ? 8 : 0);
   const d = { x: Math.round(me.x), y: Math.round(me.y), angle: Math.round(me.angle * 100) / 100, speed: Math.round(me.speed), p: Math.round(me.p), fx };
   const sig = d.x + ',' + d.y + ',' + d.angle + ',' + d.fx;
   if (sig === G.lastSent) return;                     // don't spend messages on a parked car
@@ -849,8 +868,9 @@ function beginRound() {
   const s = SLOT_S - Math.floor(slot / 2) * 80, lat = slot % 2 ? 52 : -52, c = G.track.pos(s, lat);
   Object.assign(me, {
     x: c.x, y: c.y, px: c.x, py: c.y, vx: 0, vy: 0, speed: 0, angle: Math.atan2(c.ty, c.tx), idx: Math.round(s / G.track.ds), p: s, lat,
-    boost: 1, boostT: 0, turboT: 0, shieldT: 0, spinT: 0, item: null, wrongT: 0, bumpCd: 0, wallCd: 0,
+    boost: 1, boostT: 0, turboT: 0, shieldT: 0, spinT: 0, ghostT: 0, item: null, wrongT: 0, bumpCd: 0, wallCd: 0,
   });
+  G.zapSeen = (st.zap || {}).id; G.nitroSeen = 0;
   me.pangle = me.angle;
   myTrail.length = 0;
   G.localTaken = {}; G.oilHit.clear(); G.pendingOil.length = 0; G.views.clear(); G.lastSent = ''; G.gv.init = false; G.lastCountNum = null;
@@ -863,11 +883,11 @@ function stepMe(dt, now, inp) {
   const T = G.track, live = raceLive();
   let stopping = false;                     // held on the grid, or the round is over
   me.px = me.x; me.py = me.y; me.pangle = me.angle;
-  for (const k of ['boostT', 'turboT', 'shieldT', 'spinT', 'bumpCd', 'wallCd']) me[k] = Math.max(0, me[k] - dt);
+  for (const k of ['boostT', 'turboT', 'shieldT', 'spinT', 'ghostT', 'bumpCd', 'wallCd']) me[k] = Math.max(0, me[k] - dt);
 
   if (live && S().phase !== 'results') {
-    if (inp.boost && me.boost >= 1 && me.spinT <= 0) { me.boost = 0; me.boostT = TUNE.BOOST_TIME; Sound.boost(); shake(3); }
-    if (inp.item && me.item === 'o') dropOil(now);
+    if (inp.boost && me.boost >= 1 && me.spinT <= 0) { boostTapAt = -1e9; me.boost = 0; me.boostT = TUNE.BOOST_TIME; Sound.boost(); shake(3); }
+    if (inp.item && me.item) useItem(now);
   } else { inp = { gas: false, brake: false, steer: 0 }; stopping = true; }
   if (me.boostT <= 0) me.boost = Math.min(1, me.boost + dt / TUNE.BOOST_RECHARGE);
 
@@ -922,7 +942,7 @@ function stepMe(dt, now, inp) {
   const tan = T.pos(me.idx * T.ds);
   me.wrongT = (me.vx * tan.tx + me.vy * tan.ty) < -60 ? me.wrongT + dt : 0;
 
-  if (live && S().phase === 'racing') { checkPads(now); checkOil(now); }
+  if (live && S().phase === 'racing') { checkPads(now); checkOil(now); checkZap(now); }
   checkCarBumps();
 }
 
@@ -936,7 +956,7 @@ function checkPads(now) {
     for (let k = 0; k < 16; k++) puff(pad.x, pad.y, { vx: (Math.random() - .5) * 320, vy: (Math.random() - .5) * 320, life: 0.5, size: 3, col: PAD_COL[st.t], drag: 3 });
     if (st.t === 's') { me.turboT = TUNE.TURBO_TIME; Sound.boost(); flash('SPEED BOOST'); }
     else if (st.t === 'h') { me.shieldT = TUNE.SHIELD_TIME; Sound.shield(); flash('SHIELD UP'); }
-    else { me.item = 'o'; Sound.pickup(); flash('OIL SLICK READY'); }
+    else { me.item = st.t; Sound.pickup(); flash(ITEM_NAME[st.t] + ' READY'); }
     toHost('grab', { i });
   }
 }
@@ -949,9 +969,46 @@ function dropOil(now) {
   toHost('oil', { x, y });
 }
 
+function useItem(now) {
+  const item = me.item;
+  itemTapAt = -1e9;
+  if (item === 'o') return dropOil(now);
+  me.item = null;
+  if (item === 'g') { me.ghostT = 4; Sound.shield(); flash('GHOST MODE'); return; }
+  let to = '';
+  if (item === 'm') {                       // rocket: the racer just ahead, else the closest one
+    let best = Infinity;
+    for (const p of mp.playerList) {
+      if (p.id === mp.playerId || p.connected === false || typeof p.data.p !== 'number') continue;
+      const d = p.data.p - me.p, score = d > 0 ? d : 1e7 - d;
+      if (score < best) { best = score; to = p.id; }
+    }
+    if (!to) { flash('NO TARGET'); return; }
+  }
+  Sound.boost(); flash(item === 'm' ? 'ROCKET AWAY' : 'EMP BLAST');
+  toHost('zap', { k: item, to, x: Math.round(me.x), y: Math.round(me.y) });
+}
+
+/** EMP and rockets: the host publishes them, each client decides what happens to its own car. */
+function checkZap(now) {
+  const z = S().zap;
+  if (!z || z.id === G.zapSeen) return;
+  G.zapSeen = z.id;
+  if (now - z.t > 2000) return;
+  const mine = z.by === mp.playerId;
+  const hit = !mine && (z.k === 'm' ? z.to === mp.playerId : dist(me.x, me.y, z.x, z.y) < 600);
+  const v = z.to === mp.playerId ? me : G.views.get(z.to);
+  if (z.k === 'm' && v) for (let i = 0; i <= 24; i++) puff(lerp(z.x, v.x, i / 24), lerp(z.y, v.y, i / 24), { life: 0.25 + i / 60, size: 6, col: '#ff3b3b' });
+  if (z.k === 'e') for (let i = 0; i < 90; i++) { const a = i / 90 * Math.PI * 2; puff(z.x, z.y, { vx: Math.cos(a) * 1000, vy: Math.sin(a) * 1000, life: 0.6, size: 6, col: '#2f8bff' }); }
+  if (!hit) return;
+  if (me.ghostT > 0) flash('DODGED IT');
+  else if (me.shieldT > 0) { me.shieldT = 0; Sound.shield(); flash('SHIELD BLOCKED IT'); }
+  else { me.spinT = z.k === 'm' ? TUNE.SPIN_TIME : 0.7; me.boostT = 0; me.turboT = 0; me.boost = 0; Sound.spin(); flash(z.k === 'm' ? 'ROCKET HIT!' : 'EMP!'); shake(14); }
+}
+
 function checkOil(now) {
   for (const [id, o] of Object.entries(S().oil || {})) {
-    if (now >= o.e || G.oilHit.has(id)) continue;
+    if (now >= o.e || G.oilHit.has(id) || me.ghostT > 0) continue;
     if (o.by === mp.playerId && now < o.e - TUNE.OIL_LIFE_MS + 1500) continue;     // can't trip on your own slick straight away
     if (dist(me.x, me.y, o.x, o.y) > TUNE.OIL_R + TUNE.CAR_R * 0.6) continue;
     G.oilHit.add(id);
@@ -964,7 +1021,7 @@ function checkOil(now) {
 function checkCarBumps() {
   const R = TUNE.CAR_R * 2;
   for (const [id, v] of G.views) {
-    if (!v.ready) continue;
+    if (!v.ready || me.ghostT > 0 || ((mp.players.get(id) || { data: {} }).data.fx & 8)) continue;
     const d = dist(me.x, me.y, v.x, v.y);
     if (d >= R || d < 0.01) continue;
     const nx = (me.x - v.x) / d, ny = (me.y - v.y) / d, push = (R - d) * 0.5;
@@ -983,8 +1040,8 @@ function checkCarBumps() {
 
 /** Fixed-timestep driver. Called from rAF when visible and from a Worker heartbeat when the tab is hidden. */
 function step(now) {
-  const dtReal = Math.min(0.25, (now - (G.lastStep || now)) / 1000);
-  G.lastStep = now;
+  const dtReal = clamp((now - (G.lastStep || now)) / 1000, 0, 0.25);
+  G.lastStep = Math.max(G.lastStep, now);
   if (!inRoom() || !inRace()) { G.acc = 0; if (inRoom()) Host.tick(serverNow()); return; }
   G.acc += dtReal;
   const snow = serverNow();
@@ -1021,7 +1078,7 @@ function resize() {
 }
 addEventListener('resize', resize);
 
-const cam = { x: 0, y: 0, zoom: 0.8, shake: 0, snap: true };
+const cam = { x: 0, y: 0, lx: 0, ly: 0, zoom: 0.8, shake: 0, snap: true };
 function shake(n) { if (!reducedMotion) cam.shake = Math.min(30, Math.max(cam.shake, n)); }
 
 /* --- particles --- */
@@ -1113,8 +1170,9 @@ function pushTrail(tr, x, y) {
 }
 const myTrail = [];
 
-const PAD_COL = { s: '#00e5ff', o: '#b266ff', h: '#7cff4f' };
-const PAD_ICON = { s: '»', o: 'OIL', h: 'S' };
+const PAD_COL = { s: '#00e5ff', o: '#b266ff', h: '#7cff4f', e: '#2f8bff', m: '#ff3b3b', g: '#f4f4ff' };
+const PAD_ICON = { s: '»', o: 'OIL', h: 'S', e: 'EMP', m: 'RKT', g: 'GHO' };
+const ITEM_NAME = { o: 'OIL', e: 'EMP', m: 'ROCKET', g: 'GHOST' };
 
 /* --- world --- */
 function drawWorld(t, now) {
@@ -1170,7 +1228,7 @@ function drawWorld(t, now) {
     ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(glow(col), pad.x - 40, pad.y - 40, 80, 80); ctx.globalCompositeOperation = 'source-over';
     ctx.save(); ctx.translate(pad.x, pad.y); ctx.rotate(t / 500 + i);
     ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.fillStyle = 'rgba(8,8,30,.75)'; rr(-17, -17, 34, 34, 7); ctx.fill(); ctx.stroke(); ctx.restore();
-    ctx.fillStyle = col; ctx.font = st.t === 'o' ? '900 11px "Segoe UI",sans-serif' : '900 19px "Segoe UI",sans-serif'; ctx.fillText(PAD_ICON[st.t], pad.x, pad.y + 1);
+    ctx.fillStyle = col; ctx.font = st.t in ITEM_NAME ? '900 11px "Segoe UI",sans-serif' : '900 19px "Segoe UI",sans-serif'; ctx.fillText(PAD_ICON[st.t], pad.x, pad.y + 1);
   });
 }
 
@@ -1222,7 +1280,7 @@ function drawCars(t, now, dt) {
     const col = colourFor(p.id), fx = p.data.fx | 0;
     drawRibbon(v.trail, col);
     if ((p.data.speed | 0) > 30) exhaust(v.x, v.y, v.a, fx & 1, col, dt);
-    drawCar(v.x, v.y, v.a + ((fx & 4) ? t / 55 : 0), col, { boost: fx & 1, shield: fx & 2, dim: p.connected === false });
+    drawCar(v.x, v.y, v.a + ((fx & 4) ? t / 55 : 0), col, { boost: fx & 1, shield: fx & 2, dim: p.connected === false || (fx & 8) });
     ctx.font = '700 13px "Segoe UI",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillText(p.name, v.x + 1, v.y - 33);
     ctx.fillStyle = col; ctx.fillText(p.name, v.x, v.y - 34);
@@ -1236,7 +1294,7 @@ function drawCars(t, now, dt) {
     if (me.speed > 30) exhaust(x, y, ang, boosting, col, dt);
     if (boosting && Math.random() < dt * 60) puff(x, y, { vx: (Math.random() - .5) * 60, vy: (Math.random() - .5) * 60, life: 0.4, size: 3, col: '#fff', drag: 2 });
     if (me.spinT > 0 && Math.random() < dt * 40) puff(x, y, { life: 0.6, size: 8, grow: 22, col: '#8560c0', drag: 1 });
-    drawCar(x, y, ang + (me.spinT > 0 ? t / 55 : 0), col, { boost: boosting, shield: me.shieldT > 0 });
+    drawCar(x, y, ang + (me.spinT > 0 ? t / 55 : 0), col, { boost: boosting, shield: me.shieldT > 0, dim: me.ghostT > 0 });
   }
   // Getaway car, trailing stolen cash
   const gv = G.gv, st = S(), moving = !inRoom() || !inRace() || (st.phase !== 'results' && now >= (st.startAt || 0));
@@ -1246,6 +1304,11 @@ function drawCars(t, now, dt) {
   }
   if (moving && Math.random() < dt * 40) {
     puff(gv.x - Math.cos(gv.a) * 30, gv.y - Math.sin(gv.a) * 30, { vx: -Math.cos(gv.a) * 80, vy: -Math.sin(gv.a) * 80, life: 0.4, size: 5, col: GOLD, drag: 2 });
+  }
+  const gab = st.gab;
+  if (inRoom() && st.phase === 'racing' && gab && now < gab.until) {
+    if (G.nitroSeen !== gab.until) { G.nitroSeen = gab.until; flash('GETAWAY NITRO!'); }
+    puff(gv.x - Math.cos(gv.a) * 34, gv.y - Math.sin(gv.a) * 34, { life: 0.35, size: 11, col: '#ff5a2d' });
   }
   drawGetaway(gv.x, gv.y, gv.a, t);
 }
@@ -1289,7 +1352,7 @@ function frame(t) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (t - (lastFrame || t)) / 1000);
   lastFrame = t;
-  step(performance.now());
+  step(t);                               // frame timestamp: evenly spaced, unlike performance.now()
 
   const now = serverNow(), racing = inRoom() && inRace();
   updateGetawayView(dt, now);
@@ -1299,11 +1362,16 @@ function frame(t) {
   const speedN = racing ? clamp(me.speed / TUNE.BOOST_TOP, 0, 1) : 0.35;
   const base = clamp(Math.min(W / 1150, H / 800), 0.42, 1.2);
   const tz = base * (1 - 0.22 * speedN);
-  const tx = racing ? lerp(me.px, me.x, clamp(G.acc / TUNE.STEP, 0, 1)) + me.vx * 0.3 : G.gv.x;
-  const ty = racing ? lerp(me.py, me.y, clamp(G.acc / TUNE.STEP, 0, 1)) + me.vy * 0.3 : G.gv.y;
-  if (cam.snap) { cam.x = tx; cam.y = ty; cam.zoom = tz; cam.snap = false; }
+  const alpha = clamp(G.acc / TUNE.STEP, 0, 1);
+  const tx = racing ? lerp(me.px, me.x, alpha) : G.gv.x;
+  const ty = racing ? lerp(me.py, me.y, alpha) : G.gv.y;
+  const lx = racing ? me.vx * 0.15 : 0, ly = racing ? me.vy * 0.15 : 0;
+  if (cam.snap) { cam.x = tx; cam.y = ty; cam.lx = cam.ly = 0; cam.zoom = tz; cam.snap = false; }
   const ck = 1 - Math.exp(-dt * 7);
-  cam.x += (tx - cam.x) * ck; cam.y += (ty - cam.y) * ck;
+  if (racing) {   // stick to the car and ease only the look-ahead, so the car can't wobble at boost speed
+    cam.lx += (lx - cam.lx) * ck; cam.ly += (ly - cam.ly) * ck;
+    cam.x = tx + cam.lx; cam.y = ty + cam.ly;
+  } else { cam.x += (tx - cam.x) * ck; cam.y += (ty - cam.y) * ck; }
   cam.zoom += (tz - cam.zoom) * (1 - Math.exp(-dt * 2.5));
   cam.shake *= Math.exp(-dt * 8);
   const shx = (Math.random() - .5) * cam.shake * 2, shy = (Math.random() - .5) * cam.shake * 2;
@@ -1479,7 +1547,8 @@ function updateHud(now) {
   $('hudPos').innerHTML = esc(ordinal(rank)) + ' <small>/ ' + racers.length + '</small>';
   $('hudRound').textContent = roundLabel(st);
   $('hudDist').textContent = Math.max(0, Math.round((getawayS(now) - me.p - TUNE.CATCH_LONG) / 10)) + ' m';
-  $('hudItem').textContent = me.item === 'o' ? (isTouch ? 'OIL READY' : 'OIL READY [E]') : (me.shieldT > 0 ? 'SHIELD ' + Math.ceil(me.shieldT) + 's' : '');
+  $('hudItem').textContent = me.item ? ITEM_NAME[me.item] + (isTouch ? ' READY' : ' [E]') : me.ghostT > 0 ? 'GHOST ' + Math.ceil(me.ghostT) + 's' : me.shieldT > 0 ? 'SHIELD ' + Math.ceil(me.shieldT) + 's' : '';
+  $('tItem').textContent = ITEM_NAME[me.item] || 'ITEM';
   if (me.wrongT > 0.8 && S().phase === 'racing') flash('WRONG WAY');
 
   const rows = Object.keys(st.roster || {}).map((id) => ({ id, w: (st.scores || {})[id] || 0 })).sort((a, b) => b.w - a.w);
