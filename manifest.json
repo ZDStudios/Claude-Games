@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T11:03:24.884Z",
+  "generated_at": "2026-12-24T11:37:23.618Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -2732,7 +2732,7 @@
       "origin": {
         "section": "suggested-by-the-public",
         "author": null,
-        "credit": "JOSHOIAODUWGAWD"
+        "credit": "Credits to JOSHOIAODUWGAWD for the game idea."
       },
       "source": {
         "file": "warlord-tycoon.html",
@@ -2763,8 +2763,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-24T11:03:22+00:00",
-      "last_commit": "ccf1ccf"
+      "last_changed": "2026-12-24T11:03:24+00:00",
+      "last_commit": "49f2db8"
     },
     {
       "id": "weatherworks",
