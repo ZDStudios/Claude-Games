@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T09:43:33.972Z",
+  "generated_at": "2026-12-24T09:47:07.154Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -2098,8 +2098,8 @@
     {
       "id": "stickman-hook",
       "title": "Stickman Hook",
-      "tagline": "Swing, Don’t Stop",
-      "description": "Twelve levels of momentum: chasm crossings, moving hooks, one-swing hooks and launchers. Beat par for gold.",
+      "tagline": "Swing, Chain, Don't Stop",
+      "description": "Eighteen levels across six colour-shifting worlds: chasms, moving hooks, one-swing hooks, launchers and saws. Chain swings, grab checkpoints, collect stars and beat par for gold.",
       "genre": "Swing / Platformer",
       "emoji": "🕷️",
       "play": {
@@ -2122,8 +2122,8 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "stickman-hook.html",
-        "size_bytes": 34304,
-        "lines": 804,
+        "size_bytes": 40665,
+        "lines": 886,
         "line_endings": "LF",
         "rendering": [
           "Canvas 2D"
@@ -2135,6 +2135,7 @@
           "storage": "browser localStorage",
           "keys": [
             "sh_best_",
+            "sh_mute",
             "sh_stars_"
           ]
         },
@@ -2147,8 +2148,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-11-05T06:05:42+00:00",
-      "last_commit": "f7bab9f"
+      "last_changed": "2026-12-24T09:47:05+00:00",
+      "last_commit": "c427093"
     },
     {
       "id": "terraria",
@@ -2422,8 +2423,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-24T09:43:30+00:00",
-      "last_commit": "679272a"
+      "last_changed": "2026-12-24T09:43:34+00:00",
+      "last_commit": "eccecc7"
     },
     {
       "id": "rivals-fps",
@@ -2712,8 +2713,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-24T09:43:30+00:00",
-      "last_commit": "679272a"
+      "last_changed": "2026-12-24T09:43:34+00:00",
+      "last_commit": "eccecc7"
     },
     {
       "id": "weatherworks",
@@ -2764,8 +2765,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-24T09:43:30+00:00",
-      "last_commit": "679272a"
+      "last_changed": "2026-12-24T09:43:34+00:00",
+      "last_commit": "eccecc7"
     },
     {
       "id": "mow-town",
