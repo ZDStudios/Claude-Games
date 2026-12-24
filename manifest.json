@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T05:58:13.815Z",
+  "generated_at": "2026-12-24T09:43:33.972Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -40,8 +40,8 @@
     ]
   },
   "stats": {
-    "games_in_repo": 44,
-    "games_total_including_external": 46,
+    "games_in_repo": 47,
+    "games_total_including_external": 49,
     "suggested_by_the_public": 13,
     "with_online_multiplayer": 20,
     "with_local_multiplayer": 4
@@ -2371,6 +2371,61 @@
       "last_commit": "f7bab9f"
     },
     {
+      "id": "railworks",
+      "title": "RAILWORKS - Passenger Train Simulator",
+      "tagline": "Drive the passenger line",
+      "description": "Take the controls of a passenger train, hit your timetable and stop precisely at every platform. Work through career duties, free drives on any line, or a set of scenario challenges.",
+      "genre": "3D / Train Simulator",
+      "emoji": "🚆",
+      "play": {
+        "url": "https://games.zdstudios.network/railworks.html",
+        "single_player": true,
+        "online_multiplayer": false,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "railworks.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/railworks.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/railworks.html"
+      },
+      "page_title": "RAILWORKS - Passenger Train Simulator",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "railworks.html",
+        "size_bytes": 11164209,
+        "lines": 4461,
+        "line_endings": "LF",
+        "rendering": [
+          "three.js"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [],
+        "save_data": {
+          "storage": "browser localStorage",
+          "keys": [
+            "rwBoot",
+            "rwEdit"
+          ]
+        },
+        "input": [
+          "gamepad",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": false,
+        "works_offline": true,
+        "external_resources": [],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-24T09:43:30+00:00",
+      "last_commit": "679272a"
+    },
+    {
       "id": "rivals-fps",
       "title": "Rivals",
       "tagline": "Web Offensive 2",
@@ -2601,6 +2656,116 @@
       },
       "last_changed": "2026-12-02T06:23:32+00:00",
       "last_commit": "2a68439"
+    },
+    {
+      "id": "velocity",
+      "title": "VELOCITY: Momentum Unleashed",
+      "tagline": "First-person parkour rush",
+      "description": "Sprint and leap through first-person parkour courses, chasing clean lines and faster times. Campaign levels, Time Trials against your ghost and a no-clock Freerun mode keep the momentum going.",
+      "genre": "3D / First-Person Parkour",
+      "emoji": "🏃",
+      "play": {
+        "url": "https://games.zdstudios.network/velocity.html",
+        "single_player": true,
+        "online_multiplayer": false,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "velocity.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/velocity.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/velocity.html"
+      },
+      "page_title": "VELOCITY: Momentum Unleashed",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "velocity.html",
+        "size_bytes": 10541605,
+        "lines": 4501,
+        "line_endings": "LF",
+        "rendering": [
+          "three.js"
+        ],
+        "libraries": [
+          "Rapier physics (WASM, bundled)"
+        ],
+        "audio": "Web Audio API",
+        "networking": [],
+        "save_data": {
+          "storage": "browser localStorage",
+          "keys": [
+            "velocity.save",
+            "velocity.settings"
+          ]
+        },
+        "input": [
+          "pointer-lock mouse",
+          "gamepad",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": false,
+        "works_offline": true,
+        "external_resources": [],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-24T09:43:30+00:00",
+      "last_commit": "679272a"
+    },
+    {
+      "id": "weatherworks",
+      "title": "WeatherWorks",
+      "tagline": "Build, break and rebuild",
+      "description": "Unleash tsunamis and other disasters on a living map, then watch the city hold or crumble. Protect a budgeted city, study a natural world, or build your own map in the editor.",
+      "genre": "Sandbox / Disaster Sim",
+      "emoji": "🌪️",
+      "play": {
+        "url": "https://games.zdstudios.network/weatherworks.html",
+        "single_player": true,
+        "online_multiplayer": false,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "weatherworks.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/weatherworks.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/weatherworks.html"
+      },
+      "page_title": "WeatherWorks",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "weatherworks.html",
+        "size_bytes": 15452408,
+        "lines": 4715,
+        "line_endings": "LF",
+        "rendering": [
+          "three.js"
+        ],
+        "libraries": [
+          "Rapier physics (WASM, bundled)"
+        ],
+        "audio": "Web Audio API",
+        "networking": [],
+        "save_data": null,
+        "input": [
+          "pointer-lock mouse",
+          "gamepad",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": false,
+        "works_offline": true,
+        "external_resources": [],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-24T09:43:30+00:00",
+      "last_commit": "679272a"
     },
     {
       "id": "mow-town",
