@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T02:17:16.419Z",
+  "generated_at": "2026-12-24T05:00:52.396Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -683,8 +683,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-11-05T06:05:42+00:00",
-      "last_commit": "f7bab9f"
+      "last_changed": "2026-12-04T01:59:46+00:00",
+      "last_commit": "d4530ae"
     },
     {
       "id": "scrapyard-siege",
@@ -1377,8 +1377,8 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "chase-lane.html",
-        "size_bytes": 86137,
-        "lines": 1584,
+        "size_bytes": 91155,
+        "lines": 1653,
         "line_endings": "CRLF",
         "rendering": [
           "Canvas 2D"
@@ -1398,8 +1398,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-11-05T06:05:42+00:00",
-      "last_commit": "f7bab9f"
+      "last_changed": "2026-12-22T14:33:31+08:00",
+      "last_commit": "e3dcb1b"
     },
     {
       "id": "ramp-yard",
@@ -2285,8 +2285,8 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "getting-over-it.html",
-        "size_bytes": 152274,
-        "lines": 1126,
+        "size_bytes": 66130,
+        "lines": 1133,
         "line_endings": "LF",
         "rendering": [
           "Canvas 2D"
@@ -2304,13 +2304,22 @@
           "pointer-lock mouse",
           "keyboard + mouse"
         ],
-        "fonts_embedded": true,
+        "fonts_embedded": false,
         "works_offline": true,
-        "external_resources": [],
-        "discrete_mode_integrated": true
+        "external_resources": [
+          {
+            "kind": "stylesheet-or-font",
+            "host": "fonts.googleapis.com"
+          },
+          {
+            "kind": "stylesheet-or-font",
+            "host": "fonts.gstatic.com"
+          }
+        ],
+        "discrete_mode_integrated": false
       },
-      "last_changed": "2026-11-05T06:56:37+00:00",
-      "last_commit": "3bde961"
+      "last_changed": "2026-12-09T09:42:13+08:00",
+      "last_commit": "d2a4bcb"
     },
     {
       "id": "monument",
