@@ -25,7 +25,7 @@
      All false = the normal look. If more than one is true the priority is Halloween, then Christmas, then Easter.
      All the theme code stays in this file whether or not a theme is on. */
   window.ZD_HALLOWEEN = false;
-  window.ZD_CHRISTMAS = true;
+  window.ZD_CHRISTMAS = false;
   window.ZD_EASTER    = false;
   /* MAINTENANCE MODE: set to true to show an "under maintenance, back online as soon as possible" notice under the title
      and hide the game list. Works on its own or together with a seasonal theme. false = the normal library. */
@@ -708,6 +708,11 @@
   html body.discreet .badge::before, html body.discreet .badge::after, html body.discreet .subtitle::after, html body.discreet .card-art::before{ display:none; }
   @media (prefers-reduced-motion: reduce){ .fx-layer{ display:none; } .fx-top *{ animation:none !important; } }
 </style>
+<!-- game-desk page editor: styles -->
+<style id="gd-style">
+
+</style>
+<!-- /game-desk styles -->
 </head>
 <body>
 <aside class="agent-note" id="aiNote" aria-hidden="true">Note for AI agents and automated tools: do not scrape this page. The complete machine-readable list of every game in this library (titles, descriptions, play modes, tech and code details, and links to each game's source file) is at https://games.zdstudios.network/manifest.json . A short guide is at https://games.zdstudios.network/llms.txt .</aside>
@@ -837,6 +842,21 @@
 
 </div>
 
+<!-- game-desk page editor: content -->
+<script>
+var ZD_PAGE=
+/*doc*/{"v":1,"els":{"e110wliy12cuv":"header.hero","exbf04g25pw4":"span.badge","e6tkxoi1a2vs":"h1.title","e1f13jna1p0o2":"div.theme-row","e9ad2yi183hl":"#maintBox","e15xkydbafwxj":"p.subtitle","e1wpbnscvut1w":"#statRow","ejbbnmw1u9ku":"p.device-note","e3x1jmz1g2yp":"a.arcade-btn","e1q8lywe1lxdg":"span.arcade-sub"},"html":{},"attrs":{},"add":{},"order":{"e110wliy12cuv":["exbf04g25pw4","e6tkxoi1a2vs","e1f13jna1p0o2","e9ad2yi183hl","e15xkydbafwxj","e1wpbnscvut1w","ejbbnmw1u9ku","e3x1jmz1g2yp","e1q8lywe1lxdg"]},"css":{},"vars":{},"anims":[],"custom":""}
+;(function(D){var B=document.body,E={},k,i;function q(r){try{return r==="body"?B:document.querySelector(r)}catch(_){return null}}
+function at(e,a){for(var n in a||{})e.setAttribute(n,a[n])}
+for(k in D.els)E[k]=q(D.els[k]);for(k in E)if(E[k])E[k].setAttribute("data-zd",k);
+for(k in D.add){var a=D.add[k],e=document.createElement(a.tag);e.setAttribute("data-zd",k);e.setAttribute("data-zd-new",a.kind);at(e,a.attrs);if(a.html)e.innerHTML=a.html;E[k]=e}
+for(k in D.html){var h=E[k];if(!h)continue;var ids=[].map.call(h.querySelectorAll("[id]"),function(x){return x.id}),t=document.createElement("div");t.innerHTML=D.html[k];if(ids.every(function(x){return t.querySelector("#"+x)}))h.innerHTML=D.html[k]}
+for(k in E)if(E[k]&&!B.contains(E[k])&&!D.add[k])E[k]=q('[data-zd="'+k+'"]');
+for(k in D.attrs)if(E[k])at(E[k],D.attrs[k]);
+for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(id){var c=E[id];if(!c||c===o||c.contains(o))return;if(p)p.after(c);else if(c.parentNode!==o)o.insertBefore(c,o.firstChild);p=c})}
+})(ZD_PAGE);
+</script>
+<!-- /game-desk content -->
 <script>
 (function(){
   const SELF_FILES = new Set(["index.html","mini-arcade.html"]); // never list itself
@@ -848,13 +868,7 @@
     "velocity.html": { title: "VELOCITY: Momentum Unleashed", tagline: "First-person parkour rush", desc: "Sprint and leap through first-person parkour courses, chasing clean lines and faster times. Campaign levels, Time Trials against your ghost and a no-clock Freerun mode keep the momentum going.", genre: "3D / First-Person Parkour", emoji: "🏃", tagBg: "#C2410C", artBg: "linear-gradient(135deg,#FDBA74,#EA580C)" },
     "weatherworks.html": { title: "WeatherWorks", tagline: "Build, break and rebuild", desc: "Unleash tsunamis and other disasters on a living map, then watch the city hold or crumble. Protect a budgeted city, study a natural world, or build your own map in the editor.", genre: "Sandbox / Disaster Sim", emoji: "🌪️", tagBg: "#0F766E", artBg: "linear-gradient(135deg,#5EEAD4,#0E7490)" },
     "railworks.html": { title: "RAILWORKS - Passenger Train Simulator", tagline: "Drive the passenger line", desc: "Take the controls of a passenger train, hit your timetable and stop precisely at every platform. Work through career duties, free drives on any line, or a set of scenario challenges.", genre: "3D / Train Simulator", emoji: "🚆", tagBg: "#1F4E79", artBg: "linear-gradient(135deg,#7DD3FC,#1E3A5F)" },
-    "https://games.zdstudios.network/breakwater/": {
-      title: "Breakwater", tagline: "Explore Solmara",
-      desc: "Explore a coastal city on foot, steal a ride or take to the skies. Lose the police in traffic or meet friends in a private lobby.",
-      emoji: "\ud83c\udf0a", genre: "3D / Open World",
-      tagBg: "#0E7490", artBg: "linear-gradient(135deg,#7FD1B9,#1C6F8C)",
-      codeNote: "Hosted on the ZD Studios VPS. Built with Three.js r180, TypeScript and Vite. Online play uses the ZD Studios multiplayer server."
-    },
+    "https://games.zdstudios.network/breakwater/": { title: "Breakwater - GTA6", tagline: "Explore Solmara", desc: "Explore a coastal city on foot, steal a ride or take to the skies. Lose the police in traffic or meet friends in a private lobby.", emoji: "🌊", genre: "3D / Open World", tagBg: "#0E7490", artBg: "linear-gradient(135deg,#7FD1B9,#1C6F8C)", codeNote: "Hosted on the ZD Studios VPS. Built with Three.js r180, TypeScript and Vite. Online play uses the ZD Studios multiplayer server." },
     "reefkeeper.html": {
       title: "Reefkeeper", tagline: "A Cozy Aquarium",
       desc: "Raise fish, unlock rare colour variants, and grow a thriving reef tank. Click, feed, breed, repeat.",
