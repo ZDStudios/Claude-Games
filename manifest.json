@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T09:52:56.130Z",
+  "generated_at": "2026-12-24T11:03:24.884Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -40,9 +40,9 @@
     ]
   },
   "stats": {
-    "games_in_repo": 47,
-    "games_total_including_external": 49,
-    "suggested_by_the_public": 13,
+    "games_in_repo": 48,
+    "games_total_including_external": 50,
+    "suggested_by_the_public": 14,
     "with_online_multiplayer": 20,
     "with_local_multiplayer": 4
   },
@@ -2715,6 +2715,56 @@
       },
       "last_changed": "2026-12-24T09:43:34+00:00",
       "last_commit": "eccecc7"
+    },
+    {
+      "id": "warlord-tycoon",
+      "title": "WARLORD TYCOON",
+      "tagline": "Build, lead, conquer",
+      "description": "Build up your base, arm a squad and lead it into battle, working through the ranks wave by wave to break three rival armies.",
+      "genre": "3D / Tycoon Shooter",
+      "emoji": "🪖",
+      "play": {
+        "url": "https://games.zdstudios.network/warlord-tycoon.html",
+        "single_player": true,
+        "online_multiplayer": false,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "suggested-by-the-public",
+        "author": null,
+        "credit": "JOSHOIAODUWGAWD"
+      },
+      "source": {
+        "file": "warlord-tycoon.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/warlord-tycoon.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/warlord-tycoon.html"
+      },
+      "page_title": "WARLORD TYCOON",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "warlord-tycoon.html",
+        "size_bytes": 860883,
+        "lines": 4355,
+        "line_endings": "LF",
+        "rendering": [
+          "three.js"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [],
+        "save_data": null,
+        "input": [
+          "touch",
+          "pointer-lock mouse",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": true,
+        "works_offline": true,
+        "external_resources": [],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-24T11:03:22+00:00",
+      "last_commit": "ccf1ccf"
     },
     {
       "id": "weatherworks",
