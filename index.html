@@ -1789,5 +1789,12 @@
   }
 })();
 </script>
+<!-- game-desk visitor counter -->
+<script>(function(){if(location.origin!=="https://games.zdstudios.network"||!navigator.sendBeacon)return;var k="zd.visitor",v;try{v=localStorage.getItem(k)}catch(e){}
+if(!v){v="";for(var i=0;i<20;i++)v+=(Math.random()*36|0).toString(36);try{localStorage.setItem(k,v)}catch(e){}}
+function send(g){try{navigator.sendBeacon("https://gamedesk.zdstudios.network/t",JSON.stringify({v:v,g:g||""}))}catch(e){}}
+send();function tap(e){if(e.type==="auxclick"&&e.button!==1)return;var a=e.target.closest&&e.target.closest("a.play-btn,a.arcade-btn");if(a)send(a.getAttribute("href"))}
+addEventListener("click",tap,true);addEventListener("auxclick",tap,true)})();</script>
+<!-- /game-desk counter -->
 </body>
 </html>
