@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T06:42:33.668Z",
+  "generated_at": "2026-12-25T06:43:31.471Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -2305,8 +2305,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-25T06:42:31+00:00",
-      "last_commit": "14e10a9"
+      "last_changed": "2026-12-25T06:42:33+00:00",
+      "last_commit": "356ab9f"
     },
     {
       "id": "frostboard",
@@ -2354,8 +2354,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-25T06:42:31+00:00",
-      "last_commit": "14e10a9"
+      "last_changed": "2026-12-25T06:42:33+00:00",
+      "last_commit": "356ab9f"
     },
     {
       "id": "getting-over-it",
@@ -2650,8 +2650,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-25T06:42:31+00:00",
-      "last_commit": "14e10a9"
+      "last_changed": "2026-12-25T06:42:33+00:00",
+      "last_commit": "356ab9f"
     },
     {
       "id": "skidline-gp",
@@ -3003,7 +3003,7 @@
     },
     {
       "id": "breakwater",
-      "title": "Breakwater - GTA5",
+      "title": "Breakwater - GTA6",
       "tagline": "Explore Solmara",
       "description": "Explore a coastal city on foot, steal a ride or take to the skies. Lose the police in traffic or meet friends in a private lobby.",
       "genre": "3D / Open World",
