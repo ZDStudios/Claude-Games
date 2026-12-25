@@ -887,12 +887,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
       emoji: "\ud83d\ude9a", genre: "Physics / Driving",
       tagBg: "#EA580C", artBg: "linear-gradient(135deg,#FDBA74,#EA580C)"
     },
-    "rivals-fps.html": {
-      title: "Rivals", tagline: "Web Offensive 2",
-      desc: "A full 3D bomb-defusal shooter: buy menu, round economy, spray patterns, grenades and bots that path, peek and plant.",
-      emoji: "\ud83d\udd2b", genre: "FPS / Tactical",
-      tagBg: "#3B82F6", artBg: "linear-gradient(135deg,#93C5FD,#3B82F6)"
-    },
+    "rivals-fps.html": { title: "Rivals", tagline: "Web Offensive 2", desc: "A full 3D bomb-defusal shooter: buy menu, round economy, spray patterns, grenades and bots that path, peek and plant.", emoji: "🔫", genre: "FPS / Tactical", tagBg: "#3B82F6", artBg: "linear-gradient(135deg,#93C5FD,#3B82F6)" },
     "neon-rush.html": {
       title: "Neon Rush", tagline: "One Tap, Zero Mercy",
       desc: "Six levels of rhythm platforming across five gamemodes \u2014 cube, ship, ball, UFO and wave \u2014 all synced to a generated soundtrack.",
@@ -1193,10 +1188,12 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
 
   // Multiplayer support per game file: online / local. Anything not listed is single-player.
   const MULTIPLAYER = {
+    "warlord-tycoon.html": { single: true, online: true },
+    "frostboard.html": { single: true, online: true },
     "valewind.html": { single: true, online: true },
     "https://games.zdstudios.network/breakwater/": { single: true, online: true },
     "hyperkick.html":   { online: true, local: true },
-    "rivals-fps.html":  { online: true },
+    "rivals-fps.html":  { single: true, online: true },
     "haul-hard.html":   { online: true },
     "azure-rush.html":  { online: true },
     "chase-lane.html":  { online: true },

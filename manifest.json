@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T12:28:56.942Z",
+  "generated_at": "2026-12-25T12:30:33.359Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -43,7 +43,7 @@
     "games_in_repo": 52,
     "games_total_including_external": 54,
     "suggested_by_the_public": 15,
-    "with_online_multiplayer": 21,
+    "with_online_multiplayer": 23,
     "with_local_multiplayer": 4
   },
   "games": [
@@ -2264,7 +2264,7 @@
       "play": {
         "url": "https://games.zdstudios.network/frostboard.html",
         "single_player": true,
-        "online_multiplayer": false,
+        "online_multiplayer": true,
         "local_multiplayer": false
       },
       "origin": {
@@ -2281,15 +2281,17 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "frostboard.html",
-        "size_bytes": 10077612,
-        "lines": 4630,
-        "line_endings": "mixed",
+        "size_bytes": 10142238,
+        "lines": 4642,
+        "line_endings": "LF",
         "rendering": [
           "three.js"
         ],
         "libraries": [],
         "audio": "Web Audio API",
-        "networking": [],
+        "networking": [
+          "ZD Studios multiplayer server (mp.zdstudios.network)"
+        ],
         "save_data": null,
         "input": [
           "gamepad",
@@ -2297,11 +2299,16 @@
         ],
         "fonts_embedded": true,
         "works_offline": true,
-        "external_resources": [],
+        "external_resources": [
+          {
+            "kind": "multiplayer-server",
+            "host": "mp.zdstudios.network"
+          }
+        ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-25T06:42:33+00:00",
-      "last_commit": "356ab9f"
+      "last_changed": "2026-12-25T12:30:30+00:00",
+      "last_commit": "999832c"
     },
     {
       "id": "getting-over-it",
@@ -2479,7 +2486,7 @@
       "emoji": "🔫",
       "play": {
         "url": "https://games.zdstudios.network/rivals-fps.html",
-        "single_player": false,
+        "single_player": true,
         "online_multiplayer": true,
         "local_multiplayer": false
       },
@@ -2831,7 +2838,7 @@
       "play": {
         "url": "https://games.zdstudios.network/warlord-tycoon.html",
         "single_player": true,
-        "online_multiplayer": false,
+        "online_multiplayer": true,
         "local_multiplayer": false
       },
       "origin": {
@@ -2848,15 +2855,17 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "warlord-tycoon.html",
-        "size_bytes": 860883,
-        "lines": 4355,
+        "size_bytes": 893054,
+        "lines": 4365,
         "line_endings": "LF",
         "rendering": [
           "three.js"
         ],
         "libraries": [],
         "audio": "Web Audio API",
-        "networking": [],
+        "networking": [
+          "ZD Studios multiplayer server (mp.zdstudios.network)"
+        ],
         "save_data": null,
         "input": [
           "touch",
@@ -2865,11 +2874,16 @@
         ],
         "fonts_embedded": true,
         "works_offline": true,
-        "external_resources": [],
+        "external_resources": [
+          {
+            "kind": "multiplayer-server",
+            "host": "mp.zdstudios.network"
+          }
+        ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-24T11:03:24+00:00",
-      "last_commit": "49f2db8"
+      "last_changed": "2026-12-25T12:30:30+00:00",
+      "last_commit": "999832c"
     },
     {
       "id": "weatherworks",
