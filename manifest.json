@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T10:40:29.210Z",
+  "generated_at": "2026-12-25T10:43:05.565Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -40,10 +40,10 @@
     ]
   },
   "stats": {
-    "games_in_repo": 51,
-    "games_total_including_external": 53,
+    "games_in_repo": 52,
+    "games_total_including_external": 54,
     "suggested_by_the_public": 15,
-    "with_online_multiplayer": 20,
+    "with_online_multiplayer": 21,
     "with_local_multiplayer": 4
   },
   "games": [
@@ -2969,8 +2969,72 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-25T10:40:24+00:00",
-      "last_commit": "592daaa"
+      "last_changed": "2026-12-25T10:40:29+00:00",
+      "last_commit": "9d9383a"
+    },
+    {
+      "id": "valewind",
+      "title": "Valewind: A Voxel Odyssey",
+      "tagline": "Voxel world adventure",
+      "description": "Set out across a blocky voxel world with a seed of your own, play solo or team up online in quick play and private rooms, and fill your field guide with the wildlife you find.",
+      "genre": "3D / Voxel Adventure",
+      "emoji": "🌄",
+      "play": {
+        "url": "https://games.zdstudios.network/valewind.html",
+        "single_player": true,
+        "online_multiplayer": true,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "valewind.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/valewind.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/valewind.html"
+      },
+      "page_title": "Valewind • A Voxel Odyssey",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "valewind.html",
+        "size_bytes": 3470386,
+        "lines": 2917,
+        "line_endings": "mixed",
+        "rendering": [
+          "three.js r160"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [
+          "ZD Studios multiplayer server (mp.zdstudios.network)"
+        ],
+        "save_data": {
+          "storage": "browser localStorage",
+          "keys": [
+            "vw-alias",
+            "vw-files",
+            "vw-outfit",
+            "vw-prefs"
+          ]
+        },
+        "input": [
+          "pointer-lock mouse",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": true,
+        "works_offline": true,
+        "external_resources": [
+          {
+            "kind": "multiplayer-server",
+            "host": "mp.zdstudios.network"
+          }
+        ],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-25T10:42:58+00:00",
+      "last_commit": "3a45cb5"
     },
     {
       "id": "mow-town",

@@ -865,6 +865,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   // Known metadata for games — extend this as you add more games to the repo.
   // Anything found in the repo that ISN'T listed here gets sane auto-generated info instead.
   const GAME_INFO = {
+    "valewind.html": { title: "Valewind: A Voxel Odyssey", tagline: "Voxel world adventure", desc: "Set out across a blocky voxel world with a seed of your own, play solo or team up online in quick play and private rooms, and fill your field guide with the wildlife you find.", genre: "3D / Voxel Adventure", emoji: "🌄", tagBg: "#0F766E", artBg: "linear-gradient(135deg,#99F6E4,#0D9488)" },
     "leaf-blower-simulator.html": { title: "Leaf Blower Simulator", tagline: "Blow the leaves away", desc: "Fire up your leaf blower and clear piles of autumn leaves from the yard. Sweep them into neat spots and enjoy the satisfying whoosh.", genre: "Relaxing / Simulator", emoji: "🍂", tagBg: "#C2410C", artBg: "linear-gradient(135deg,#FDBA74,#EA580C)" },
     "frostboard.html": { title: "Frostboard", tagline: "Carve the mountain", desc: "Strap in and carve down an open snowy mountain in a snowboarding simulator. Link turns, catch air and find your own line to the bottom.", genre: "3D / Snowboarding", emoji: "🏂", tagBg: "#0369A1", artBg: "linear-gradient(135deg,#E0F2FE,#38BDF8)" },
     "rockcrawler-xtreme.html": { title: "Rockcrawler Xtreme", tagline: "Conquer rough terrain", desc: "Take a rugged rig over boulders, ruts and steep climbs in an off-road driving simulator. Pick your lines carefully and crawl through the toughest trails.", genre: "3D / Off-Road Driving", emoji: "🚙", tagBg: "#B45309", artBg: "linear-gradient(135deg,#FCD34D,#B45309)" },
@@ -1192,6 +1193,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
 
   // Multiplayer support per game file: online / local. Anything not listed is single-player.
   const MULTIPLAYER = {
+    "valewind.html": { single: true, online: true },
     "https://games.zdstudios.network/breakwater/": { single: true, online: true },
     "hyperkick.html":   { online: true, local: true },
     "rivals-fps.html":  { online: true },
@@ -1243,6 +1245,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   };
   // file -> [school-style title, subject]
   const DISCRETE = {
+    "valewind.html": ["Voxel World Explorer", "Geography", "Explore a generated block-based landscape and record the wildlife you discover in a field guide."],
     "leaf-blower-simulator.html": ["Yard Clearing Simulator", "Life Skills", "A relaxing simulation about tidying up outdoor spaces with a simple tool."],
     "frostboard.html": ["Mountain Snowboarding Simulator", "Physical Education", "Practise balance and momentum while riding down an open mountain slope."],
     "rockcrawler-xtreme.html": ["Off-Road Vehicle Simulator", "Engineering", "Explore traction, suspension and balance while driving a vehicle over rough terrain."],
