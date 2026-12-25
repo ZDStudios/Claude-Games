@@ -865,6 +865,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   // Known metadata for games — extend this as you add more games to the repo.
   // Anything found in the repo that ISN'T listed here gets sane auto-generated info instead.
   const GAME_INFO = {
+    "leaf-blower-simulator.html": { title: "Leaf Blower Simulator", tagline: "Blow the leaves away", desc: "Fire up your leaf blower and clear piles of autumn leaves from the yard. Sweep them into neat spots and enjoy the satisfying whoosh.", genre: "Relaxing / Simulator", emoji: "🍂", tagBg: "#C2410C", artBg: "linear-gradient(135deg,#FDBA74,#EA580C)" },
     "frostboard.html": { title: "Frostboard", tagline: "Carve the mountain", desc: "Strap in and carve down an open snowy mountain in a snowboarding simulator. Link turns, catch air and find your own line to the bottom.", genre: "3D / Snowboarding", emoji: "🏂", tagBg: "#0369A1", artBg: "linear-gradient(135deg,#E0F2FE,#38BDF8)" },
     "rockcrawler-xtreme.html": { title: "Rockcrawler Xtreme", tagline: "Conquer rough terrain", desc: "Take a rugged rig over boulders, ruts and steep climbs in an off-road driving simulator. Pick your lines carefully and crawl through the toughest trails.", genre: "3D / Off-Road Driving", emoji: "🚙", tagBg: "#B45309", artBg: "linear-gradient(135deg,#FCD34D,#B45309)" },
     "cricket-rivals.html": { title: "Cricket Rivals", tagline: "Bat, bowl, win", desc: "Step up to the crease and take on a rival side in fast cricket action. Time your shots, bowl tricky deliveries and chase down the winning runs.", genre: "Sports / Cricket", emoji: "🏏", tagBg: "#15803D", artBg: "linear-gradient(135deg,#86EFAC,#16A34A)", community: true, credit: "Credits to person for the game idea." },
@@ -902,12 +903,6 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
       desc: "Live as a creature of a vast 3D ocean \u2014 hunt, dodge predators, court a mate and evolve through 70+ species of sea life.",
       emoji: "\ud83e\udd88", genre: "3D / Survival",
       tagBg: "#0891B2", artBg: "linear-gradient(135deg,#67E8F9,#0E7490)"
-    },
-    "everything.html": {
-      title: "Everything", tagline: "Be Anything You Touch",
-      desc: "A 3D island built from 256 real CC0 models. You are a spark that can inhabit any of them \u2014 an apple, a fire truck, a house. Ten districts, ten chapters, one index to fill.",
-      emoji: "\u2728", genre: "3D / Sandbox Adventure",
-      tagBg: "#D97706", artBg: "linear-gradient(135deg,#FDE68A,#B45309)"
     },
     "bricks-of-the-dark-knight.html": {
       title: "Bricks of the Dark Knight", tagline: "Gotham, One Stud at a Time",
@@ -1156,10 +1151,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   };
 
   // Order the grid deliberately instead of alphabetically: the headliners first.
-  const FEATURED = ["everything.html","skyrim.html","cs2.html","bricks-of-the-dark-knight.html",
-                    "https://games.zdstudios.network/breakwater/","neon-rush.html","pulsebound.html","matchday.html","abyss-ocean-simulator.html",
-                    "haul-hard.html","reefkeeper.html","azure-rush.html",
-                    "hyperkick.html","scrapyard-siege.html","monster-mosh.html","deepdelve.html","golf-blitz.html","puttler.html","grow-a-garden.html","worldforge.html","power-wash-sim.html","john-pork-escape.html","https://lucal2889l-coder.github.io/mow-town/","spike-arena.html","planezzz.html","chase-lane.html","ramp-yard.html","karate-showdown.html","chef-shift.html","invade.html","front-lines.html","bunker-blitz.html","shadow-master-heist.html","retro-afl.html","riftbound.html","saltwake.html","skyhook-run.html","galactic-wars.html","stickman-hook.html","terraria.html","minecraft.html"];
+  const FEATURED = ["skyrim.html", "bricks-of-the-dark-knight.html", "https://games.zdstudios.network/breakwater/", "neon-rush.html", "pulsebound.html", "matchday.html", "abyss-ocean-simulator.html", "haul-hard.html", "reefkeeper.html", "azure-rush.html", "hyperkick.html", "scrapyard-siege.html", "monster-mosh.html", "deepdelve.html", "golf-blitz.html", "puttler.html", "grow-a-garden.html", "worldforge.html", "power-wash-sim.html", "john-pork-escape.html", "https://lucal2889l-coder.github.io/mow-town/", "spike-arena.html", "planezzz.html", "chase-lane.html", "ramp-yard.html", "karate-showdown.html", "chef-shift.html", "invade.html", "front-lines.html", "bunker-blitz.html", "shadow-master-heist.html", "retro-afl.html", "riftbound.html", "saltwake.html", "skyhook-run.html", "galactic-wars.html", "stickman-hook.html", "terraria.html", "minecraft.html", "cricket-rivals.html", "frostboard.html", "getting-over-it.html", "monument.html", "railworks.html", "rivals-fps.html", "rockcrawler-xtreme.html", "skidline-gp.html", "subway-surfers.html", "tiny-fishing.html", "velocity.html", "warlord-tycoon.html", "weatherworks.html"];
 
   const FALLBACK_PALETTE = [
     { tagBg:"#3B82F6", artBg:"linear-gradient(135deg,#93C5FD,#3B82F6)" },
@@ -1251,6 +1243,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   };
   // file -> [school-style title, subject]
   const DISCRETE = {
+    "leaf-blower-simulator.html": ["Yard Clearing Simulator", "Life Skills", "A relaxing simulation about tidying up outdoor spaces with a simple tool."],
     "frostboard.html": ["Mountain Snowboarding Simulator", "Physical Education", "Practise balance and momentum while riding down an open mountain slope."],
     "rockcrawler-xtreme.html": ["Off-Road Vehicle Simulator", "Engineering", "Explore traction, suspension and balance while driving a vehicle over rough terrain."],
     "cricket-rivals.html": ["Cricket Rivals", "Physical Education", "A sports simulation about timing and strategy in the game of cricket."],
@@ -1263,7 +1256,6 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
     "rivals-fps.html": ["Team Strategy & Coordination", "Social Studies", "A team-based exercise in planning, communication and quick decisions. Work with a partner to reach a shared goal under time pressure."],
     "neon-rush.html": ["Rhythm & Timing Patterns", "Music", "Practise recognising rhythm and timing patterns. Learners match beats to actions and build a feel for tempo."],
     "abyss-ocean-simulator.html": ["Deep-Sea Habitats Explorer", "Biology", "Explore life in the deep ocean and learn how different animals feed, hide and survive at depth. Includes a built-in species guide."],
-    "everything.html": ["Open-Ended Exploration Studio", "Creative Studies", "A guided exploration studio where learners wander through ten themed districts, collect items and fill in a visual index as they go."],
     "bricks-of-the-dark-knight.html": ["Structures & Problem Solving", "Engineering", "Solve structure problems by thinking about balance, force and materials. Each stage adds a new design challenge."],
     "matchday.html": ["Sports Management & Statistics", "Mathematics", "Manage a team through a season and use match statistics to make better decisions. Great for practising averages and percentages."],
     "azure-rush.html": ["Waves & Speed: Fluid Dynamics", "Science", "See how waves, speed and surface tension interact. Learners test different approaches and record which ones work best."],

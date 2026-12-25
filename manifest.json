@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T09:13:33.365Z",
+  "generated_at": "2026-12-25T10:40:29.210Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -47,60 +47,6 @@
     "with_local_multiplayer": 4
   },
   "games": [
-    {
-      "id": "everything",
-      "title": "Everything",
-      "tagline": "Be Anything You Touch",
-      "description": "A 3D island built from 256 real CC0 models. You are a spark that can inhabit any of them — an apple, a fire truck, a house. Ten districts, ten chapters, one index to fill.",
-      "genre": "3D / Sandbox Adventure",
-      "emoji": "✨",
-      "play": {
-        "url": "https://games.zdstudios.network/everything.html",
-        "single_player": true,
-        "online_multiplayer": false,
-        "local_multiplayer": false
-      },
-      "origin": {
-        "section": "main-library",
-        "author": null,
-        "credit": null
-      },
-      "source": {
-        "file": "everything.html",
-        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/everything.html",
-        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/everything.html"
-      },
-      "page_title": "EVERYTHING",
-      "code": {
-        "language": "HTML + CSS + JavaScript, one standalone file",
-        "entry": "everything.html",
-        "size_bytes": 3573400,
-        "lines": 2450,
-        "line_endings": "LF",
-        "rendering": [
-          "three.js r159"
-        ],
-        "libraries": [],
-        "audio": "Web Audio API",
-        "networking": [],
-        "save_data": {
-          "storage": "browser localStorage",
-          "keys": [
-            "everything.v1"
-          ]
-        },
-        "input": [
-          "pointer-lock mouse",
-          "keyboard + mouse"
-        ],
-        "fonts_embedded": false,
-        "works_offline": true,
-        "external_resources": [],
-        "discrete_mode_integrated": true
-      },
-      "last_changed": "2026-11-05T06:05:42+00:00",
-      "last_commit": "f7bab9f"
-    },
     {
       "id": "skyrim",
       "title": "Skyrim: Ravenrock",
@@ -2976,6 +2922,55 @@
       },
       "last_changed": "2026-12-24T09:43:34+00:00",
       "last_commit": "eccecc7"
+    },
+    {
+      "id": "leaf-blower-simulator",
+      "title": "Leaf Blower Simulator",
+      "tagline": "Blow the leaves away",
+      "description": "Fire up your leaf blower and clear piles of autumn leaves from the yard. Sweep them into neat spots and enjoy the satisfying whoosh.",
+      "genre": "Relaxing / Simulator",
+      "emoji": "🍂",
+      "play": {
+        "url": "https://games.zdstudios.network/leaf-blower-simulator.html",
+        "single_player": true,
+        "online_multiplayer": false,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "leaf-blower-simulator.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/leaf-blower-simulator.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/leaf-blower-simulator.html"
+      },
+      "page_title": "Leaf Blower Simulator",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "leaf-blower-simulator.html",
+        "size_bytes": 773312,
+        "lines": 1038,
+        "line_endings": "mixed",
+        "rendering": [
+          "three.js r160"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [],
+        "save_data": null,
+        "input": [
+          "pointer-lock mouse",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": false,
+        "works_offline": true,
+        "external_resources": [],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-25T10:40:24+00:00",
+      "last_commit": "592daaa"
     },
     {
       "id": "mow-town",
