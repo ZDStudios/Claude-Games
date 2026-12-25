@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T06:19:06.129Z",
+  "generated_at": "2026-12-25T06:42:33.668Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -40,9 +40,9 @@
     ]
   },
   "stats": {
-    "games_in_repo": 48,
-    "games_total_including_external": 50,
-    "suggested_by_the_public": 14,
+    "games_in_repo": 51,
+    "games_total_including_external": 53,
+    "suggested_by_the_public": 15,
     "with_online_multiplayer": 20,
     "with_local_multiplayer": 4
   },
@@ -2260,6 +2260,104 @@
       "last_commit": "f7bab9f"
     },
     {
+      "id": "cricket-rivals",
+      "title": "Cricket Rivals",
+      "tagline": "Bat, bowl, win",
+      "description": "Step up to the crease and take on a rival side in fast cricket action. Time your shots, bowl tricky deliveries and chase down the winning runs.",
+      "genre": "Sports / Cricket",
+      "emoji": "🏏",
+      "play": {
+        "url": "https://games.zdstudios.network/cricket-rivals.html",
+        "single_player": true,
+        "online_multiplayer": false,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "suggested-by-the-public",
+        "author": null,
+        "credit": "Credits to person for the game idea."
+      },
+      "source": {
+        "file": "cricket-rivals.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/cricket-rivals.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/cricket-rivals.html"
+      },
+      "page_title": "Cricket Rivals",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "cricket-rivals.html",
+        "size_bytes": 2507748,
+        "lines": 4407,
+        "line_endings": "mixed",
+        "rendering": [
+          "three.js"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [],
+        "save_data": null,
+        "input": [
+          "gamepad",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": true,
+        "works_offline": true,
+        "external_resources": [],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-25T06:42:31+00:00",
+      "last_commit": "14e10a9"
+    },
+    {
+      "id": "frostboard",
+      "title": "Frostboard",
+      "tagline": "Carve the mountain",
+      "description": "Strap in and carve down an open snowy mountain in a snowboarding simulator. Link turns, catch air and find your own line to the bottom.",
+      "genre": "3D / Snowboarding",
+      "emoji": "🏂",
+      "play": {
+        "url": "https://games.zdstudios.network/frostboard.html",
+        "single_player": true,
+        "online_multiplayer": false,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "frostboard.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/frostboard.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/frostboard.html"
+      },
+      "page_title": "FROSTBOARD",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "frostboard.html",
+        "size_bytes": 10077612,
+        "lines": 4630,
+        "line_endings": "mixed",
+        "rendering": [
+          "three.js"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [],
+        "save_data": null,
+        "input": [
+          "gamepad",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": true,
+        "works_offline": true,
+        "external_resources": [],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-25T06:42:31+00:00",
+      "last_commit": "14e10a9"
+    },
+    {
       "id": "getting-over-it",
       "title": "Getting Over It",
       "tagline": "A Pot, a Pickaxe, a Really Bad Idea",
@@ -2493,6 +2591,67 @@
       },
       "last_changed": "2026-12-04T01:51:23+00:00",
       "last_commit": "a663d43"
+    },
+    {
+      "id": "rockcrawler-xtreme",
+      "title": "Rockcrawler Xtreme",
+      "tagline": "Conquer rough terrain",
+      "description": "Take a rugged rig over boulders, ruts and steep climbs in an off-road driving simulator. Pick your lines carefully and crawl through the toughest trails.",
+      "genre": "3D / Off-Road Driving",
+      "emoji": "🚙",
+      "play": {
+        "url": "https://games.zdstudios.network/rockcrawler-xtreme.html",
+        "single_player": true,
+        "online_multiplayer": false,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "rockcrawler-xtreme.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/rockcrawler-xtreme.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/rockcrawler-xtreme.html"
+      },
+      "page_title": "Rockcrawler Xtreme",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "rockcrawler-xtreme.html",
+        "size_bytes": 15041173,
+        "lines": 4512,
+        "line_endings": "mixed",
+        "rendering": [
+          "three.js"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [
+          "ZD Studios multiplayer server (mp.zdstudios.network)"
+        ],
+        "save_data": {
+          "storage": "browser localStorage",
+          "keys": [
+            "rcx.settings"
+          ]
+        },
+        "input": [
+          "gamepad",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": true,
+        "works_offline": true,
+        "external_resources": [
+          {
+            "kind": "multiplayer-server",
+            "host": "mp.zdstudios.network"
+          }
+        ],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-25T06:42:31+00:00",
+      "last_commit": "14e10a9"
     },
     {
       "id": "skidline-gp",
