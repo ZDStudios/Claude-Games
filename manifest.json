@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T10:43:05.565Z",
+  "generated_at": "2026-12-25T12:28:56.942Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -3033,8 +3033,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-25T10:42:58+00:00",
-      "last_commit": "3a45cb5"
+      "last_changed": "2026-12-25T10:43:05+00:00",
+      "last_commit": "f90756b"
     },
     {
       "id": "mow-town",
