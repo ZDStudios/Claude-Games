@@ -865,6 +865,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   // Known metadata for games — extend this as you add more games to the repo.
   // Anything found in the repo that ISN'T listed here gets sane auto-generated info instead.
   const GAME_INFO = {
+    "hyper-race.html": { title: "Hyper Race", tagline: "Race, tune, win", desc: "Pick your car and paint, then take on quick races, time trials and a championship across four tracks. Race other drivers online or chase the fastest laps.", genre: "3D / Racing", emoji: "🏎️", tagBg: "#B91C1C", artBg: "linear-gradient(135deg,#FB7185,#7F1D1D)" },
     "valewind.html": { title: "Valewind: A Voxel Odyssey", tagline: "Voxel world adventure", desc: "Set out across a blocky voxel world with a seed of your own, play solo or team up online in quick play and private rooms, and fill your field guide with the wildlife you find.", genre: "3D / Voxel Adventure", emoji: "🌄", tagBg: "#0F766E", artBg: "linear-gradient(135deg,#99F6E4,#0D9488)" },
     "leaf-blower-simulator.html": { title: "Leaf Blower Simulator", tagline: "Blow the leaves away", desc: "Fire up your leaf blower and clear piles of autumn leaves from the yard. Sweep them into neat spots and enjoy the satisfying whoosh.", genre: "Relaxing / Simulator", emoji: "🍂", tagBg: "#C2410C", artBg: "linear-gradient(135deg,#FDBA74,#EA580C)" },
     "frostboard.html": { title: "Frostboard", tagline: "Carve the mountain", desc: "Strap in and carve down an open snowy mountain in a snowboarding simulator. Link turns, catch air and find your own line to the bottom.", genre: "3D / Snowboarding", emoji: "🏂", tagBg: "#0369A1", artBg: "linear-gradient(135deg,#E0F2FE,#38BDF8)" },
@@ -935,12 +936,6 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
       desc: "Haul a man in a pot up an unforgiving mountain with nothing but a pickaxe and your mouse. Every slip can undo everything \u2014 how far can you climb?",
       emoji: "\ud83c\udfd4\ufe0f", genre: "Precision Platformer",
       tagBg: "#B45309", artBg: "linear-gradient(135deg,#FCD34D,#B45309)"
-    },
-    "skidline-gp.html": {
-      title: "Skidline GP", tagline: "Drift \u00b7 Boost \u00b7 Win",
-      desc: "An arcade kart racer \u2014 drift for mini-turbos, grab items and take on the Grand Prix, single races or time trials.",
-      emoji: "\ud83c\udfce\ufe0f", genre: "Racing",
-      tagBg: "#EC4899", artBg: "linear-gradient(135deg,#FDBA74,#EC4899)"
     },
     "subway-surfers.html": {
       title: "Subway Dash 3D", tagline: "Endless 3D Lane Runner",
@@ -1147,7 +1142,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   };
 
   // Order the grid deliberately instead of alphabetically: the headliners first.
-  const FEATURED = ["skyrim.html", "bricks-of-the-dark-knight.html", "https://games.zdstudios.network/breakwater/", "neon-rush.html", "pulsebound.html", "matchday.html", "abyss-ocean-simulator.html", "haul-hard.html", "reefkeeper.html", "azure-rush.html", "hyperkick.html", "scrapyard-siege.html", "monster-mosh.html", "deepdelve.html", "golf-blitz.html", "puttler.html", "grow-a-garden.html", "worldforge.html", "power-wash-sim.html", "john-pork-escape.html", "https://lucal2889l-coder.github.io/mow-town/", "spike-arena.html", "planezzz.html", "chase-lane.html", "ramp-yard.html", "karate-showdown.html", "chef-shift.html", "invade.html", "front-lines.html", "bunker-blitz.html", "shadow-master-heist.html", "retro-afl.html", "riftbound.html", "saltwake.html", "skyhook-run.html", "galactic-wars.html", "stickman-hook.html", "terraria.html", "minecraft.html", "cricket-rivals.html", "frostboard.html", "getting-over-it.html", "monument.html", "railworks.html", "rivals-fps.html", "rockcrawler-xtreme.html", "skidline-gp.html", "subway-surfers.html", "tiny-fishing.html", "velocity.html", "warlord-tycoon.html", "weatherworks.html"];
+  const FEATURED = ["skyrim.html", "bricks-of-the-dark-knight.html", "https://games.zdstudios.network/breakwater/", "neon-rush.html", "pulsebound.html", "matchday.html", "abyss-ocean-simulator.html", "haul-hard.html", "reefkeeper.html", "azure-rush.html", "hyperkick.html", "scrapyard-siege.html", "monster-mosh.html", "deepdelve.html", "golf-blitz.html", "puttler.html", "grow-a-garden.html", "worldforge.html", "power-wash-sim.html", "john-pork-escape.html", "https://lucal2889l-coder.github.io/mow-town/", "spike-arena.html", "planezzz.html", "chase-lane.html", "ramp-yard.html", "karate-showdown.html", "chef-shift.html", "invade.html", "front-lines.html", "bunker-blitz.html", "shadow-master-heist.html", "retro-afl.html", "riftbound.html", "saltwake.html", "skyhook-run.html", "galactic-wars.html", "stickman-hook.html", "terraria.html", "minecraft.html", "cricket-rivals.html", "frostboard.html", "getting-over-it.html", "monument.html", "railworks.html", "rivals-fps.html", "rockcrawler-xtreme.html", "subway-surfers.html", "tiny-fishing.html", "velocity.html", "warlord-tycoon.html", "weatherworks.html"];
 
   const FALLBACK_PALETTE = [
     { tagBg:"#3B82F6", artBg:"linear-gradient(135deg,#93C5FD,#3B82F6)" },
@@ -1188,6 +1183,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
 
   // Multiplayer support per game file: online / local. Anything not listed is single-player.
   const MULTIPLAYER = {
+    "hyper-race.html": { single: true, online: true },
     "warlord-tycoon.html": { single: true, online: true },
     "frostboard.html": { single: true, online: true },
     "valewind.html": { single: true, online: true },
@@ -1242,6 +1238,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   };
   // file -> [school-style title, subject]
   const DISCRETE = {
+    "hyper-race.html": ["Speed and Motion Lab", "Science", "Explore how speed, grip and cornering affect lap times by comparing runs across different tracks."],
     "valewind.html": ["Voxel World Explorer", "Geography", "Explore a generated block-based landscape and record the wildlife you discover in a field guide."],
     "leaf-blower-simulator.html": ["Yard Clearing Simulator", "Life Skills", "A relaxing simulation about tidying up outdoor spaces with a simple tool."],
     "frostboard.html": ["Mountain Snowboarding Simulator", "Physical Education", "Practise balance and momentum while riding down an open mountain slope."],
@@ -1262,7 +1259,6 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
     "minecraft.html": ["Spatial Design Workshop", "Engineering", "A spatial design workshop: plan, build and revise structures block by block while practising 3D thinking."],
     "terraria.html": ["Resource Management & Crafting", "Economics", "Practise gathering, trading and managing resources to reach longer-term goals. Learners plan what to collect and what to craft."],
     "getting-over-it.html": ["Persistence & Precision Practice", "Life Skills", "A resilience and precision exercise. Learners practise steady, careful movement and learn from every attempt."],
-    "skidline-gp.html": ["Friction & Traction Experiments", "Science", "Experiment with friction, grip and turning forces on different surfaces and compare how each one behaves."],
     "subway-surfers.html": ["Reaction Time & Pattern Recognition", "Life Skills", "Train reaction time and pattern recognition with a fast-moving sequence of choices. Scores show how focus improves with practice."],
     "stickman-hook.html": ["Pendulum Motion Lab", "Science", "A pendulum motion lab. Release at the right moment to see how swing, height and timing affect distance."],
     "monument.html": ["Spatial Reasoning Puzzles", "Mathematics", "Spatial reasoning puzzles that ask learners to look at structures from different angles and find the path through."],

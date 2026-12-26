@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T12:30:33.359Z",
+  "generated_at": "2026-12-26T05:43:26.650Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -43,7 +43,7 @@
     "games_in_repo": 52,
     "games_total_including_external": 54,
     "suggested_by_the_public": 15,
-    "with_online_multiplayer": 23,
+    "with_online_multiplayer": 24,
     "with_local_multiplayer": 4
   },
   "games": [
@@ -2307,8 +2307,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-25T12:30:30+00:00",
-      "last_commit": "999832c"
+      "last_changed": "2026-12-25T12:30:33+00:00",
+      "last_commit": "f3a88ed"
     },
     {
       "id": "getting-over-it",
@@ -2607,62 +2607,6 @@
       "last_commit": "356ab9f"
     },
     {
-      "id": "skidline-gp",
-      "title": "Skidline GP",
-      "tagline": "Drift · Boost · Win",
-      "description": "An arcade kart racer — drift for mini-turbos, grab items and take on the Grand Prix, single races or time trials.",
-      "genre": "Racing",
-      "emoji": "🏎️",
-      "play": {
-        "url": "https://games.zdstudios.network/skidline-gp.html",
-        "single_player": true,
-        "online_multiplayer": false,
-        "local_multiplayer": false
-      },
-      "origin": {
-        "section": "main-library",
-        "author": null,
-        "credit": null
-      },
-      "source": {
-        "file": "skidline-gp.html",
-        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/skidline-gp.html",
-        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/skidline-gp.html"
-      },
-      "page_title": "SKIDLINE GP",
-      "code": {
-        "language": "HTML + CSS + JavaScript, one standalone file",
-        "entry": "skidline-gp.html",
-        "size_bytes": 190196,
-        "lines": 3191,
-        "line_endings": "mixed",
-        "rendering": [
-          "WebGL (hand-written)",
-          "Canvas 2D"
-        ],
-        "libraries": [],
-        "audio": "Web Audio API",
-        "networking": [],
-        "save_data": {
-          "storage": "browser localStorage",
-          "keys": [
-            "skidline-gp-v1"
-          ]
-        },
-        "input": [
-          "touch",
-          "gamepad",
-          "keyboard + mouse"
-        ],
-        "fonts_embedded": false,
-        "works_offline": true,
-        "external_resources": [],
-        "discrete_mode_integrated": true
-      },
-      "last_changed": "2026-11-05T06:05:42+00:00",
-      "last_commit": "f7bab9f"
-    },
-    {
       "id": "subway-surfers",
       "title": "Subway Dash 3D",
       "tagline": "Endless 3D Lane Runner",
@@ -2882,8 +2826,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-25T12:30:30+00:00",
-      "last_commit": "999832c"
+      "last_changed": "2026-12-25T12:30:33+00:00",
+      "last_commit": "f3a88ed"
     },
     {
       "id": "weatherworks",
@@ -2936,6 +2880,62 @@
       },
       "last_changed": "2026-12-24T09:43:34+00:00",
       "last_commit": "eccecc7"
+    },
+    {
+      "id": "hyper-race",
+      "title": "Hyper Race",
+      "tagline": "Race, tune, win",
+      "description": "Pick your car and paint, then take on quick races, time trials and a championship across four tracks. Race other drivers online or chase the fastest laps.",
+      "genre": "3D / Racing",
+      "emoji": "🏎️",
+      "play": {
+        "url": "https://games.zdstudios.network/hyper-race.html",
+        "single_player": true,
+        "online_multiplayer": true,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "hyper-race.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/hyper-race.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/hyper-race.html"
+      },
+      "page_title": "Hyper Race",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "hyper-race.html",
+        "size_bytes": 20655363,
+        "lines": 4770,
+        "line_endings": "LF",
+        "rendering": [
+          "three.js"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [
+          "ZD Studios multiplayer server (mp.zdstudios.network)"
+        ],
+        "save_data": null,
+        "input": [
+          "gamepad",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": true,
+        "works_offline": true,
+        "external_resources": [
+          {
+            "kind": "multiplayer-server",
+            "host": "mp.zdstudios.network"
+          }
+        ],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-26T05:43:23+00:00",
+      "last_commit": "e0af968"
     },
     {
       "id": "leaf-blower-simulator",
