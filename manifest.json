@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T05:43:26.650Z",
+  "generated_at": "2026-12-27T00:53:36.503Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -40,10 +40,10 @@
     ]
   },
   "stats": {
-    "games_in_repo": 52,
-    "games_total_including_external": 54,
-    "suggested_by_the_public": 15,
-    "with_online_multiplayer": 24,
+    "games_in_repo": 53,
+    "games_total_including_external": 55,
+    "suggested_by_the_public": 16,
+    "with_online_multiplayer": 25,
     "with_local_multiplayer": 4
   },
   "games": [
@@ -2934,8 +2934,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-26T05:43:23+00:00",
-      "last_commit": "e0af968"
+      "last_changed": "2026-12-26T05:43:26+00:00",
+      "last_commit": "1dfb32c"
     },
     {
       "id": "leaf-blower-simulator",
@@ -2985,6 +2985,65 @@
       },
       "last_changed": "2026-12-25T10:40:29+00:00",
       "last_commit": "9d9383a"
+    },
+    {
+      "id": "neodrive",
+      "title": "NeoDrive: Solara Circuit",
+      "tagline": "Neon Circuit Racing",
+      "description": "Rocket around the futuristic Solara Circuit in a neon-lit 3D racer. Race solo or jump into a quick match or private room with a six-character code.",
+      "genre": "3D / Racing",
+      "emoji": "🏎️",
+      "play": {
+        "url": "https://games.zdstudios.network/neodrive.html",
+        "single_player": true,
+        "online_multiplayer": true,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "suggested-by-the-public",
+        "author": null,
+        "credit": "Credits to DINGUS for the game idea."
+      },
+      "source": {
+        "file": "neodrive.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/neodrive.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/neodrive.html"
+      },
+      "page_title": "NeoDrive • Solara Circuit",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "neodrive.html",
+        "size_bytes": 9268705,
+        "lines": 5340,
+        "line_endings": "LF",
+        "rendering": [
+          "three.js r188"
+        ],
+        "libraries": [
+          "Rapier physics (WASM, bundled)"
+        ],
+        "audio": null,
+        "networking": [
+          "ZD Studios multiplayer server (mp.zdstudios.network)"
+        ],
+        "save_data": {
+          "storage": "browser localStorage",
+          "keys": [
+            "neodrive.preferred.v1"
+          ]
+        },
+        "input": [
+          "pointer-lock mouse",
+          "gamepad",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": true,
+        "works_offline": true,
+        "external_resources": [],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-27T00:53:33+00:00",
+      "last_commit": "9b0fce9"
     },
     {
       "id": "valewind",
