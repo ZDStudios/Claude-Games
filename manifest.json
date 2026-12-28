@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T01:10:13.249Z",
+  "generated_at": "2026-12-28T10:14:57.920Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -3009,12 +3009,12 @@
         "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/neodrive.html",
         "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/neodrive.html"
       },
-      "page_title": "NeoDrive • Solara Circuit",
+      "page_title": "NeoDrive • Solara Valley",
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "neodrive.html",
-        "size_bytes": 9268705,
-        "lines": 5340,
+        "size_bytes": 16346662,
+        "lines": 5385,
         "line_endings": "LF",
         "rendering": [
           "three.js r188"
@@ -3042,8 +3042,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-27T00:53:36+00:00",
-      "last_commit": "4d45ab5"
+      "last_changed": "2026-12-28T10:14:53+00:00",
+      "last_commit": "f572dcb"
     },
     {
       "id": "valewind",
