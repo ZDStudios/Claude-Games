@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T03:31:36.713Z",
+  "generated_at": "2026-12-29T10:33:01.855Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -40,10 +40,10 @@
     ]
   },
   "stats": {
-    "games_in_repo": 53,
-    "games_total_including_external": 55,
+    "games_in_repo": 55,
+    "games_total_including_external": 57,
     "suggested_by_the_public": 16,
-    "with_online_multiplayer": 25,
+    "with_online_multiplayer": 26,
     "with_local_multiplayer": 4
   },
   "games": [
@@ -2987,6 +2987,61 @@
       "last_commit": "9d9383a"
     },
     {
+      "id": "market-mania",
+      "title": "Market Mania",
+      "tagline": "Trading Floor Showdown",
+      "description": "Buy and sell on a fast-moving trading floor, build your portfolio and climb the leaderboard. Play solo or jump into rooms with friends to see who ends with the biggest equity.",
+      "genre": "Strategy / Trading",
+      "emoji": "📈",
+      "play": {
+        "url": "https://games.zdstudios.network/market-mania.html",
+        "single_player": true,
+        "online_multiplayer": true,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "market-mania.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/market-mania.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/market-mania.html"
+      },
+      "page_title": "MarketMania · Trading Floor",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "market-mania.html",
+        "size_bytes": 769520,
+        "lines": 5079,
+        "line_endings": "LF",
+        "rendering": [
+          "Canvas 2D"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [
+          "ZD Studios multiplayer server (mp.zdstudios.network)"
+        ],
+        "save_data": null,
+        "input": [
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": true,
+        "works_offline": true,
+        "external_resources": [
+          {
+            "kind": "multiplayer-server",
+            "host": "mp.zdstudios.network"
+          }
+        ],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-29T10:32:56+00:00",
+      "last_commit": "1111171"
+    },
+    {
       "id": "neodrive",
       "title": "NeoDrive: Solara Circuit",
       "tagline": "Neon Circuit Racing",
@@ -3044,6 +3099,56 @@
       },
       "last_changed": "2026-12-28T10:14:57+00:00",
       "last_commit": "e261e10"
+    },
+    {
+      "id": "robo-arena",
+      "title": "Robo Arena",
+      "tagline": "Mech Battle Showdown",
+      "description": "Customise your mech in the hangar, then drop into team battles, beacon control or free-for-all against bots. Pick your weapons and paint, and out-gun the arena.",
+      "genre": "Arena / Mech Shooter",
+      "emoji": "🤖",
+      "play": {
+        "url": "https://games.zdstudios.network/robo-arena.html",
+        "single_player": true,
+        "online_multiplayer": false,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "robo-arena.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/robo-arena.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/robo-arena.html"
+      },
+      "page_title": "Robo Arena",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "robo-arena.html",
+        "size_bytes": 1323659,
+        "lines": 1757,
+        "line_endings": "mixed",
+        "rendering": [
+          "three.js r160"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [],
+        "save_data": null,
+        "input": [
+          "touch",
+          "pointer-lock mouse",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": true,
+        "works_offline": true,
+        "external_resources": [],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-29T10:32:56+00:00",
+      "last_commit": "1111171"
     },
     {
       "id": "valewind",

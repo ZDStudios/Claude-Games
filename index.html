@@ -865,6 +865,8 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   // Known metadata for games — extend this as you add more games to the repo.
   // Anything found in the repo that ISN'T listed here gets sane auto-generated info instead.
   const GAME_INFO = {
+    "market-mania.html": { title: "Market Mania", tagline: "Trading Floor Showdown", desc: "Buy and sell on a fast-moving trading floor, build your portfolio and climb the leaderboard. Play solo or jump into rooms with friends to see who ends with the biggest equity.", genre: "Strategy / Trading", emoji: "📈", tagBg: "#047857", artBg: "linear-gradient(135deg,#080D1A,#36E6AD)" },
+    "robo-arena.html": { title: "Robo Arena", tagline: "Mech Battle Showdown", desc: "Customise your mech in the hangar, then drop into team battles, beacon control or free-for-all against bots. Pick your weapons and paint, and out-gun the arena.", genre: "Arena / Mech Shooter", emoji: "🤖", tagBg: "#C2410C", artBg: "linear-gradient(135deg,#0F2A44,#FF7328)" },
     "neodrive.html": { title: "NeoDrive: Solara Circuit", tagline: "Neon Circuit Racing", desc: "Rocket around the futuristic Solara Circuit in a neon-lit 3D racer. Race solo or jump into a quick match or private room with a six-character code.", genre: "3D / Racing", emoji: "🏎️", tagBg: "#7A8F00", artBg: "linear-gradient(135deg,#161522,#D5FF35)", community: true, credit: "Credits to DINGUS for the game idea." },
     "hyper-race.html": { title: "Hyper Race", tagline: "Race, tune, win", desc: "Pick your car and paint, then take on quick races, time trials and a championship across four tracks. Race other drivers online or chase the fastest laps.", genre: "3D / Racing", emoji: "🏎️", tagBg: "#B91C1C", artBg: "linear-gradient(135deg,#FB7185,#7F1D1D)" },
     "valewind.html": { title: "Valewind: A Voxel Odyssey", tagline: "Voxel world adventure", desc: "Set out across a blocky voxel world with a seed of your own, play solo or team up online in quick play and private rooms, and fill your field guide with the wildlife you find.", genre: "3D / Voxel Adventure", emoji: "🌄", tagBg: "#0F766E", artBg: "linear-gradient(135deg,#99F6E4,#0D9488)" },
@@ -1184,6 +1186,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
 
   // Multiplayer support per game file: online / local. Anything not listed is single-player.
   const MULTIPLAYER = {
+    "market-mania.html": { single: true, online: true },
     "neodrive.html": { single: true, online: true },
     "hyper-race.html": { single: true, online: true },
     "warlord-tycoon.html": { single: true, online: true },
@@ -1240,6 +1243,8 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   };
   // file -> [school-style title, subject]
   const DISCRETE = {
+    "market-mania.html": ["Stock Market Simulator", "Economics", "Buy and sell shares in a simulated market, track a portfolio and learn how prices respond to supply, demand and risk."],
+    "robo-arena.html": ["Robotics Design Challenge", "Engineering", "Design a robot in a virtual workshop, choose its equipment, and test it in simulated team challenges."],
     "neodrive.html": ["Circuit Speed Study", "Science", "Explore speed, grip and momentum by driving laps around a 3D track."],
     "hyper-race.html": ["Speed and Motion Lab", "Science", "Explore how speed, grip and cornering affect lap times by comparing runs across different tracks."],
     "valewind.html": ["Voxel World Explorer", "Geography", "Explore a generated block-based landscape and record the wildlife you discover in a field guide."],
