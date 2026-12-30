@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T10:33:01.855Z",
+  "generated_at": "2026-12-30T01:33:12.062Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -40,8 +40,8 @@
     ]
   },
   "stats": {
-    "games_in_repo": 55,
-    "games_total_including_external": 57,
+    "games_in_repo": 56,
+    "games_total_including_external": 58,
     "suggested_by_the_public": 16,
     "with_online_multiplayer": 26,
     "with_local_multiplayer": 4
@@ -2938,6 +2938,61 @@
       "last_commit": "1dfb32c"
     },
     {
+      "id": "laboratory-x",
+      "title": "Laboratory X",
+      "tagline": "Chemistry Lab Sandbox",
+      "description": "Step into a sleek science lab: mix substances, run simulations, solve identification tasks and race through timed challenge runs with a growing chain multiplier.",
+      "genre": "Science / Simulation",
+      "emoji": "🧪",
+      "play": {
+        "url": "https://games.zdstudios.network/laboratory-x.html",
+        "single_player": true,
+        "online_multiplayer": false,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "laboratory-x.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/laboratory-x.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/laboratory-x.html"
+      },
+      "page_title": "Laboratory X",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "laboratory-x.html",
+        "size_bytes": 1660225,
+        "lines": 8817,
+        "line_endings": "LF",
+        "rendering": [
+          "WebGL (hand-written)",
+          "Canvas 2D"
+        ],
+        "libraries": [],
+        "audio": "Web Audio API",
+        "networking": [],
+        "save_data": {
+          "storage": "browser localStorage",
+          "keys": [
+            "laboratoryx.save.v1"
+          ]
+        },
+        "input": [
+          "touch",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": true,
+        "works_offline": true,
+        "external_resources": [],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-30T01:33:06+00:00",
+      "last_commit": "5fa26e7"
+    },
+    {
       "id": "leaf-blower-simulator",
       "title": "Leaf Blower Simulator",
       "tagline": "Blow the leaves away",
@@ -3038,8 +3093,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-29T10:32:56+00:00",
-      "last_commit": "1111171"
+      "last_changed": "2026-12-29T10:33:02+00:00",
+      "last_commit": "4c9a109"
     },
     {
       "id": "neodrive",
@@ -3147,8 +3202,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-29T10:32:56+00:00",
-      "last_commit": "1111171"
+      "last_changed": "2026-12-29T10:33:02+00:00",
+      "last_commit": "4c9a109"
     },
     {
       "id": "valewind",
