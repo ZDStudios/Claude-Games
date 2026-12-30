@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T05:02:51.574Z",
+  "generated_at": "2026-12-30T08:36:29.866Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -2572,8 +2572,8 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "rockcrawler-xtreme.html",
-        "size_bytes": 15041173,
-        "lines": 4512,
+        "size_bytes": 15068100,
+        "lines": 4516,
         "line_endings": "mixed",
         "rendering": [
           "three.js"
@@ -2603,8 +2603,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-25T06:42:33+00:00",
-      "last_commit": "356ab9f"
+      "last_changed": "2026-12-30T08:36:24+00:00",
+      "last_commit": "e6a7f4f"
     },
     {
       "id": "subway-surfers",
@@ -2942,8 +2942,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-30T05:02:46+00:00",
-      "last_commit": "ba9ba4c"
+      "last_changed": "2026-12-30T05:02:51+00:00",
+      "last_commit": "a5aa58c"
     },
     {
       "id": "hyper-race",
@@ -3273,8 +3273,8 @@
         ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-30T05:02:46+00:00",
-      "last_commit": "ba9ba4c"
+      "last_changed": "2026-12-30T05:02:51+00:00",
+      "last_commit": "a5aa58c"
     },
     {
       "id": "valewind",
