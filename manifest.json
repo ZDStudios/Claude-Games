@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T01:33:12.062Z",
+  "generated_at": "2026-12-30T05:02:51.574Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -40,10 +40,10 @@
     ]
   },
   "stats": {
-    "games_in_repo": 56,
-    "games_total_including_external": 58,
+    "games_in_repo": 57,
+    "games_total_including_external": 59,
     "suggested_by_the_public": 16,
-    "with_online_multiplayer": 26,
+    "with_online_multiplayer": 28,
     "with_local_multiplayer": 4
   },
   "games": [
@@ -2882,6 +2882,70 @@
       "last_commit": "eccecc7"
     },
     {
+      "id": "creature-realms",
+      "title": "Creature Realms",
+      "tagline": "Catch. Train. Battle.",
+      "description": "Explore a 3D open world, befriend and collect creatures, build your team and take on turn-based battles with their elemental moves while filling out your creature dex.",
+      "genre": "3D / Creature RPG",
+      "emoji": "🐉",
+      "play": {
+        "url": "https://games.zdstudios.network/creature-realms.html",
+        "single_player": true,
+        "online_multiplayer": true,
+        "local_multiplayer": false
+      },
+      "origin": {
+        "section": "main-library",
+        "author": null,
+        "credit": null
+      },
+      "source": {
+        "file": "creature-realms.html",
+        "raw_url": "https://raw.githubusercontent.com/ZDStudios/Claude-Games/main/creature-realms.html",
+        "github_url": "https://github.com/ZDStudios/Claude-Games/blob/main/creature-realms.html"
+      },
+      "page_title": "Creature Realms",
+      "code": {
+        "language": "HTML + CSS + JavaScript, one standalone file",
+        "entry": "creature-realms.html",
+        "size_bytes": 2698750,
+        "lines": 5008,
+        "line_endings": "LF",
+        "rendering": [
+          "three.js"
+        ],
+        "libraries": [
+          "Rapier physics (WASM, bundled)"
+        ],
+        "audio": "Web Audio API",
+        "networking": [
+          "ZD Studios multiplayer server (mp.zdstudios.network)"
+        ],
+        "save_data": {
+          "storage": "browser localStorage",
+          "keys": [
+            "creature-realms-muted"
+          ]
+        },
+        "input": [
+          "pointer-lock mouse",
+          "gamepad",
+          "keyboard + mouse"
+        ],
+        "fonts_embedded": true,
+        "works_offline": true,
+        "external_resources": [
+          {
+            "kind": "multiplayer-server",
+            "host": "mp.zdstudios.network"
+          }
+        ],
+        "discrete_mode_integrated": true
+      },
+      "last_changed": "2026-12-30T05:02:46+00:00",
+      "last_commit": "ba9ba4c"
+    },
+    {
       "id": "hyper-race",
       "title": "Hyper Race",
       "tagline": "Race, tune, win",
@@ -2989,8 +3053,8 @@
         "external_resources": [],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-30T01:33:06+00:00",
-      "last_commit": "5fa26e7"
+      "last_changed": "2026-12-30T01:33:12+00:00",
+      "last_commit": "519fc00"
     },
     {
       "id": "leaf-blower-simulator",
@@ -3165,7 +3229,7 @@
       "play": {
         "url": "https://games.zdstudios.network/robo-arena.html",
         "single_player": true,
-        "online_multiplayer": false,
+        "online_multiplayer": true,
         "local_multiplayer": false
       },
       "origin": {
@@ -3182,15 +3246,17 @@
       "code": {
         "language": "HTML + CSS + JavaScript, one standalone file",
         "entry": "robo-arena.html",
-        "size_bytes": 1323659,
-        "lines": 1757,
+        "size_bytes": 1356196,
+        "lines": 2281,
         "line_endings": "mixed",
         "rendering": [
           "three.js r160"
         ],
         "libraries": [],
         "audio": "Web Audio API",
-        "networking": [],
+        "networking": [
+          "ZD Studios multiplayer server (mp.zdstudios.network)"
+        ],
         "save_data": null,
         "input": [
           "touch",
@@ -3199,11 +3265,16 @@
         ],
         "fonts_embedded": true,
         "works_offline": true,
-        "external_resources": [],
+        "external_resources": [
+          {
+            "kind": "multiplayer-server",
+            "host": "mp.zdstudios.network"
+          }
+        ],
         "discrete_mode_integrated": true
       },
-      "last_changed": "2026-12-29T10:33:02+00:00",
-      "last_commit": "4c9a109"
+      "last_changed": "2026-12-30T05:02:46+00:00",
+      "last_commit": "ba9ba4c"
     },
     {
       "id": "valewind",

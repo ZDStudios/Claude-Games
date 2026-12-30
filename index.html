@@ -865,6 +865,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   // Known metadata for games — extend this as you add more games to the repo.
   // Anything found in the repo that ISN'T listed here gets sane auto-generated info instead.
   const GAME_INFO = {
+    "creature-realms.html": { title: "Creature Realms", tagline: "Catch. Train. Battle.", desc: "Explore a 3D open world, befriend and collect creatures, build your team and take on turn-based battles with their elemental moves while filling out your creature dex.", genre: "3D / Creature RPG", emoji: "🐉", tagBg: "#7C3AED", artBg: "linear-gradient(135deg,#FDE68A,#34D399 55%,#3B82F6)" },
     "laboratory-x.html": { title: "Laboratory X", tagline: "Chemistry Lab Sandbox", desc: "Step into a sleek science lab: mix substances, run simulations, solve identification tasks and race through timed challenge runs with a growing chain multiplier.", genre: "Science / Simulation", emoji: "🧪", tagBg: "#0E7490", artBg: "linear-gradient(135deg,#35D6FF,#9B6BFF)" },
     "market-mania.html": { title: "Market Mania", tagline: "Trading Floor Showdown", desc: "Buy and sell on a fast-moving trading floor, build your portfolio and climb the leaderboard. Play solo or jump into rooms with friends to see who ends with the biggest equity.", genre: "Strategy / Trading", emoji: "📈", tagBg: "#047857", artBg: "linear-gradient(135deg,#080D1A,#36E6AD)" },
     "robo-arena.html": { title: "Robo Arena", tagline: "Mech Battle Showdown", desc: "Customise your mech in the hangar, then drop into team battles, beacon control or free-for-all against bots. Pick your weapons and paint, and out-gun the arena.", genre: "Arena / Mech Shooter", emoji: "🤖", tagBg: "#C2410C", artBg: "linear-gradient(135deg,#0F2A44,#FF7328)" },
@@ -1187,6 +1188,8 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
 
   // Multiplayer support per game file: online / local. Anything not listed is single-player.
   const MULTIPLAYER = {
+    "creature-realms.html": { single: true, online: true },
+    "robo-arena.html": { single: true, online: true },
     "market-mania.html": { single: true, online: true },
     "neodrive.html": { single: true, online: true },
     "hyper-race.html": { single: true, online: true },
@@ -1244,6 +1247,7 @@ for(k in D.order){var o=E[k],p=null;if(!o)continue;D.order[k].forEach(function(i
   };
   // file -> [school-style title, subject]
   const DISCRETE = {
+    "creature-realms.html": ["Ecosystems & Species Explorer", "Biology", "Explore a world, catalogue the species you find and compare their traits and strengths in a field-guide style simulation."],
     "laboratory-x.html": ["Chemistry Lab Simulator", "Science", "Explore substances and reactions in a virtual laboratory, complete identification tasks and test your knowledge in timed quizzes."],
     "market-mania.html": ["Stock Market Simulator", "Economics", "Buy and sell shares in a simulated market, track a portfolio and learn how prices respond to supply, demand and risk."],
     "robo-arena.html": ["Robotics Design Challenge", "Engineering", "Design a robot in a virtual workshop, choose its equipment, and test it in simulated team challenges."],
