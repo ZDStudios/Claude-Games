@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T08:33:53.358Z",
+  "generated_at": "2027-01-01T08:51:46.781Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -43,7 +43,7 @@
     "games_in_repo": 57,
     "games_total_including_external": 59,
     "suggested_by_the_public": 16,
-    "with_online_multiplayer": 28,
+    "with_online_multiplayer": 29,
     "with_local_multiplayer": 3
   },
   "games": [
@@ -277,7 +277,7 @@
       "play": {
         "url": "https://games.zdstudios.network/matchday.html",
         "single_player": true,
-        "online_multiplayer": false,
+        "online_multiplayer": true,
         "local_multiplayer": false
       },
       "origin": {
