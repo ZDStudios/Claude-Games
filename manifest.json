@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T08:52:22.606Z",
+  "generated_at": "2027-01-01T09:04:32.904Z",
   "name": "ZD Studios Game Library",
   "description": "A growing collection of free browser games. No installs, no accounts. Games run in the browser. Most are standalone HTML files, and some are hosted separately. Games were built with heavy use of AI plus a lot of human direction and effort.",
   "urls": {
@@ -576,7 +576,7 @@
       "emoji": "⚽",
       "play": {
         "url": "https://games.zdstudios.network/hyperkick.html",
-        "single_player": false,
+        "single_player": true,
         "online_multiplayer": true,
         "local_multiplayer": true
       },
@@ -1188,7 +1188,7 @@
       "emoji": "🏐",
       "play": {
         "url": "https://games.zdstudios.network/spike-arena.html",
-        "single_player": false,
+        "single_player": true,
         "online_multiplayer": true,
         "local_multiplayer": true
       },
@@ -1406,7 +1406,7 @@
       "emoji": "🥋",
       "play": {
         "url": "https://games.zdstudios.network/karate-showdown.html",
-        "single_player": false,
+        "single_player": true,
         "online_multiplayer": true,
         "local_multiplayer": true
       },
@@ -1528,7 +1528,7 @@
       "emoji": "🎯",
       "play": {
         "url": "https://games.zdstudios.network/invade.html",
-        "single_player": false,
+        "single_player": true,
         "online_multiplayer": true,
         "local_multiplayer": false
       },
