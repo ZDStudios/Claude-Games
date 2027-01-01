@@ -22,22 +22,23 @@
 <script>
   /* ===== SEASONAL THEME SWITCHES =====
      Set ONE of these to true to turn that seasonal look on (colours, decorations, festive text).
-     All false = the normal look. If more than one is true the priority is Halloween, then Christmas, then Easter.
+     All false = the normal look. If more than one is true the priority is Halloween, then Christmas, then Easter, then New Year.
      All the theme code stays in this file whether or not a theme is on. */
   window.ZD_HALLOWEEN = false;
   window.ZD_CHRISTMAS = false;
   window.ZD_EASTER    = false;
+  window.ZD_NEWYEAR   = false;
   /* MAINTENANCE MODE: set to true to show an "under maintenance, back online as soon as possible" notice under the title
      and hide the game list. Works on its own or together with a seasonal theme. false = the normal library. */
   window.ZD_MAINTENANCE = false;
   if (window.ZD_MAINTENANCE){ document.documentElement.classList.add("maint"); document.title = "🛠️ Maintenance — " + document.title; }
   (function(){
-    var t = window.ZD_HALLOWEEN ? "halloween" : window.ZD_CHRISTMAS ? "xmas" : window.ZD_EASTER ? "easter" : "";
+    var t = window.ZD_HALLOWEEN ? "halloween" : window.ZD_CHRISTMAS ? "xmas" : window.ZD_EASTER ? "easter" : window.ZD_NEWYEAR ? "newyear" : "";
     window.ZD_THEME = t;
     if (!t) return;
     var c = document.documentElement.classList;
     c.add(t, "themed"); if (t !== "easter") c.add("tdark");
-    document.title = ({ xmas:"🎄 ", halloween:"🎃 ", easter:"🐣 " })[t] + document.title;
+    document.title = ({ xmas:"🎄 ", halloween:"🎃 ", easter:"🐣 ", newyear:"🎆 " })[t] + document.title;
   })();
 </script>
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
@@ -616,9 +617,9 @@
   body.discreet .maint-title{ font-weight:700; font-size:1.5rem; }
   body.discreet .maint-text{ font-weight:400; color:#55627f; }
 
-  /* ===== SEASONAL THEMES: Halloween / Christmas / Easter =====
+  /* ===== SEASONAL THEMES: Halloween / Christmas / Easter / New Year =====
      Only active when one of the ZD_* flags near the top of this file is true. The script puts a class on <html>
-     (halloween | xmas | easter, plus "themed", and "tdark" for the dark-background ones). Discrete Mode hides every decoration. */
+     (halloween | xmas | easter | newyear, plus "themed", and "tdark" for the dark-background ones). Discrete Mode hides every decoration. */
   html.themed body:not(.discreet) .wrap{ padding-top:86px; }
   @media (max-width: 520px){ html.themed body:not(.discreet) .wrap{ padding-top:70px; } }
 
@@ -626,11 +627,15 @@
   html.xmas{ --bg-1:#E5383B; --bg-2:#2FA866; --accent-pink:#FFD166; --accent-teal:#2FB872; --cap:#fff; }
   html.halloween{ --bg-1:#FF7A18; --bg-2:#4B1D7A; --accent-pink:#FF9F1C; --accent-teal:#8BE04E; --cap:#8BE04E; }
   html.easter{ --bg-1:#FFB3D9; --bg-2:#9BE7C4; --accent-pink:#FFE066; --accent-teal:#5CCFAE; --accent-purple:#B79CFF; --cap:#7AD99A; }
+  html.newyear{ --bg-1:#141A4F; --bg-2:#5B2A9D; --accent-pink:#FFC93C; --accent-teal:#3FC1FF; --accent-purple:#FF5DA2; --cap:#FFD54A; }
   html.xmas .s1{ background:#1F8F4E; }      html.xmas .s2{ background:#D62839; }      html.xmas .s3{ background:#FFD166; }      html.xmas .s4{ background:#ffffff; }
   html.halloween .s1{ background:#FF7A18; } html.halloween .s2{ background:#8B5CF6; } html.halloween .s3{ background:#8BE04E; } html.halloween .s4{ background:#111111; }
   html.easter .s1{ background:#FF9ACB; }    html.easter .s2{ background:#FFE066; }    html.easter .s3{ background:#B79CFF; }    html.easter .s4{ background:#7ED6B5; }
+  html.newyear .s1{ background:#FFC93C; }   html.newyear .s2{ background:#3FC1FF; }   html.newyear .s3{ background:#FF5DA2; }   html.newyear .s4{ background:#ffffff; }
   html.xmas .device-note .pc{ color:#157A43; }
   html.halloween .device-note .pc{ color:#6D28D9; }
+  html.newyear .device-note .pc{ color:#5B2A9D; }
+  html.newyear body:not(.discreet) .arcade-sub{ color:var(--panel); opacity:.95; }
   html.tdark body:not(.discreet) #status, html.tdark body:not(.discreet) footer, html.tdark body:not(.discreet) footer a{ color:var(--panel); opacity:1; }
   html.tdark body:not(.discreet) .spinner{ border-color:rgba(255,255,255,.35); border-top-color:#fff; }
 
@@ -640,14 +645,17 @@
   html.xmas .theme-row::before{ content:"🎄 🎁 ⛄ 🎅 ⛄ 🎁 🎄"; }
   html.halloween .theme-row::before{ content:"🎃 👻 🦇 🕸️ 🦇 👻 🎃"; }
   html.easter .theme-row::before{ content:"🐣 🥚 🐰 🌷 🐰 🥚 🐣"; }
+  html.newyear .theme-row::before{ content:"🎆 🎉 ✨ 🎊 ✨ 🎉 🎆"; }
   html.xmas .badge::before{ content:"🎅 Merry Christmas · "; }        html.xmas .badge::after{ content:" 🎄"; }
   html.halloween .badge::before{ content:"🎃 Happy Halloween · "; }    html.halloween .badge::after{ content:" 🦇"; }
   html.easter .badge::before{ content:"🐰 Happy Easter · "; }          html.easter .badge::after{ content:" 🐣"; }
+  html.newyear .badge::before{ content:"🎉 Happy New Year · "; }       html.newyear .badge::after{ content:" 🎆"; }
   html.xmas .subtitle::after{ content:" Happy holidays! 🎁"; }
   html.halloween .subtitle::after{ content:" Spooky season! 👻"; }
   html.easter .subtitle::after{ content:" Hoppy Easter! 🥚"; }
+  html.newyear .subtitle::after{ content:" Hello " var(--ny-year,"new year") "! 🎊"; }
 
-  /* card toppers: snow (Christmas), slime drips (Halloween), grass (Easter) */
+  /* card toppers: snow (Christmas), slime drips (Halloween), grass (Easter), gold (New Year) */
   html.themed body:not(.discreet) .card-art::before{
     content:""; position:absolute; left:0; right:0; top:0; height:22px; z-index:2; opacity:.96;
     background:linear-gradient(var(--cap),var(--cap)) 0 0/100% 8px no-repeat, radial-gradient(circle at 14px 8px,var(--cap) 0 13px,transparent 14px) 0 0/28px 22px repeat-x;
@@ -659,6 +667,8 @@
   .fx-flake{ position:absolute; top:-12px; left:var(--x); opacity:var(--o); will-change:transform; animation:fxfall var(--d) linear var(--dl) infinite; }
   .fx-flake.dot{ width:var(--s); height:var(--s); border-radius:50%; background:#fff; }
   .fx-flake.glyph{ font-size:var(--s); line-height:1; font-style:normal; }
+  .fx-flake.paper{ width:var(--s); height:calc(var(--s)*.5); border-radius:2px; background:var(--c); }
+  .fx-sky{ position:absolute; inset:0; width:100%; height:100%; display:block; }
   @keyframes fxfall{
     0%{ transform:translate3d(0,-5vh,0) rotate(0deg); }
     50%{ transform:translate3d(var(--sw),52vh,0) rotate(var(--rot,0deg)); }
@@ -1797,27 +1807,59 @@ if(any){words(B);new MutationObserver(function(l){l.forEach(function(m){if(m.typ
   function layer(cls){ var l = el("div", "fx-layer" + (cls ? " " + cls : "")); l.setAttribute("aria-hidden", "true"); body.insertBefore(l, body.firstChild); return l; }
   function pick(a){ return a[Math.floor(R() * a.length)]; }
   function between(a, b){ return a + R() * (b - a); }
-  // things that drift down the page: dots (snow) or emoji (petals)
+  // things that drift down the page: dots (snow), emoji (petals) or paper (confetti)
   function fall(l, n, o){
     for (var i = 0; i < n; i++){
-      var f = el("i", "fx-flake " + (o.glyphs ? "glyph" : "dot"),
+      var f = el("i", "fx-flake " + (o.glyphs ? "glyph" : o.colours ? "paper" : "dot"),
         "--x:" + between(0, 100).toFixed(1) + "%;--s:" + between(o.s[0], o.s[1]).toFixed(1) + "px;--o:" + between(o.o[0], o.o[1]).toFixed(2) +
         ";--d:" + between(o.d[0], o.d[1]).toFixed(1) + "s;--dl:-" + (R() * 20).toFixed(1) + "s;--sw:" + (Math.round(R() * 80) - 40) + "px;--rot:" + Math.round(R() * 360) + "deg", l);
       if (o.glyphs) f.textContent = pick(o.glyphs);
+      if (o.colours) f.style.setProperty("--c", pick(o.colours));
     }
   }
   // the decorated strip along the top edge (lights / bunting / hanging spiders), rebuilt when the window width changes
-  var strip, LIGHTS = ["#ff3b3b", "#ffd166", "#3bff8a", "#4cc3ff"], FLAGS = ["#ff8fc7", "#ffe066", "#8be0c0", "#b79cff", "#ffb38a"];
+  var strip, LIGHTS = T === "newyear" ? ["#ffd54a", "#ffffff", "#3fc1ff", "#ff5da2"] : ["#ff3b3b", "#ffd166", "#3bff8a", "#4cc3ff"], FLAGS = ["#ff8fc7", "#ffe066", "#8be0c0", "#b79cff", "#ffb38a"];
   function buildStrip(){
     if (!strip){ strip = el("div", "fx-top" + (T === "halloween" ? "" : " wire")); strip.setAttribute("aria-hidden", "true"); body.insertBefore(strip, body.firstChild); }
     strip.textContent = "";
     var w = window.innerWidth, gap = T === "halloween" ? 120 : (T === "easter" ? 40 : 46), count = Math.max(6, Math.round(w / gap)), k, x;
     for (k = 0; k < count; k++){
       x = (k + 0.5) * w / count;
-      if (T === "xmas") el("b", "bulb", "--lx:" + x.toFixed(0) + "px;--c:" + LIGHTS[k % LIGHTS.length] + ";--dl:-" + (R() * 1.8).toFixed(2) + "s", strip);
+      if (T === "xmas" || T === "newyear") el("b", "bulb", "--lx:" + x.toFixed(0) + "px;--c:" + LIGHTS[k % LIGHTS.length] + ";--dl:-" + (R() * 1.8).toFixed(2) + "s", strip);
       else if (T === "easter") el("b", "flag", "--lx:" + x.toFixed(0) + "px;--c:" + FLAGS[k % FLAGS.length] + ";--dl:-" + (R() * 3).toFixed(2) + "s", strip);
       else el("b", "spider", "--lx:" + (x + (R() - 0.5) * 40).toFixed(0) + "px;--len:" + (10 + Math.round(R() * 22)) + "px;--dl:-" + (R() * 4).toFixed(2) + "s", strip);
     }
+  }
+  // rockets that climb and burst behind the page. Rests while the tab is hidden, in Discrete Mode, and for people who ask for less motion.
+  function fireworks(l){
+    var cv = el("canvas", "fx-sky", "", l), g = cv.getContext && cv.getContext("2d");
+    if (!g || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var W, H, rockets = [], sparks = [], next = 0, last = 0, COL = ["#FFD54A", "#3FC1FF", "#FF5DA2", "#7CFFB2", "#C59BFF", "#FFFFFF"], MAX = small ? 150 : 320;
+    function size(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+    size(); window.addEventListener("resize", size);
+    function burst(x, y){
+      var n = Math.min(small ? 34 : 54, MAX - sparks.length), c = pick(COL), c2 = pick(COL), v = between(90, 170), ring = R() < 0.35, k, a, q;
+      for (k = 0; k < n; k++){ a = k / n * Math.PI * 2; q = v * (ring ? 1 : Math.sqrt(R())); sparks.push({ x: x, y: y, vx: Math.cos(a) * q, vy: Math.sin(a) * q, t: 0, life: between(1.1, 1.9), c: k % 3 ? c : c2 }); }
+    }
+    function frame(ms){
+      requestAnimationFrame(frame);
+      if (document.hidden || body.classList.contains("discreet")){ last = ms; return; }
+      var dt = Math.min(0.05, (ms - last) / 1000 || 0), i, p, f; last = ms;
+      g.clearRect(0, 0, W, H); g.lineCap = "round";
+      if (ms > next){ next = ms + between(450, small ? 1900 : 1200); rockets.push({ x: between(0.06, 0.94) * W, y: H + 10, top: between(0.1, 0.5) * H, c: pick(COL) }); }
+      for (i = rockets.length; i--;){
+        p = rockets[i]; p.y -= H * 0.75 * dt;
+        g.globalAlpha = 0.8; g.strokeStyle = p.c; g.lineWidth = 2.5; g.beginPath(); g.moveTo(p.x, p.y + 18); g.lineTo(p.x, p.y); g.stroke();
+        if (p.y <= p.top){ rockets.splice(i, 1); burst(p.x, p.y); }
+      }
+      for (i = sparks.length; i--;){
+        p = sparks[i]; p.t += dt; if (p.t >= p.life){ sparks.splice(i, 1); continue; }
+        f = Math.exp(-1.5 * dt); p.vx *= f; p.vy = p.vy * f + 60 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        g.globalAlpha = Math.pow(1 - p.t / p.life, 0.7); g.strokeStyle = p.c; g.lineWidth = 2.6; g.beginPath(); g.moveTo(p.x - p.vx * 0.06, p.y - p.vy * 0.06); g.lineTo(p.x, p.y); g.stroke();
+      }
+      g.globalAlpha = 1;
+    }
+    requestAnimationFrame(frame);
   }
   buildStrip();
   var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(buildStrip, 200); });
@@ -1843,6 +1885,12 @@ if(any){words(B);new MutationObserver(function(l){l.forEach(function(m){if(m.typ
       el("div", "fx-egg", "--x:" + between(1, 95).toFixed(1) + "%;--y:" + between(8, 88).toFixed(1) + "%;--s:" + between(34, 58).toFixed(0) + "px;--c:" + pick(EGG) + ";--dl:-" + (R() * 5).toFixed(1) + "s", eggs);
     }
     fall(layer(), small ? 12 : 20, { glyphs: ["\uD83C\uDF38", "\uD83C\uDF3C"], s: [14, 22], o: [0.6, 0.9], d: [10, 18] });
+  } else if (T === "newyear"){
+    // the year being welcomed: from 1 November that is next year
+    var now = new Date(); document.documentElement.style.setProperty("--ny-year", '"' + (now.getFullYear() + (now.getMonth() > 9 ? 1 : 0)) + '"');
+    var PARTY = ["#FFD54A", "#3FC1FF", "#FF5DA2", "#7CFFB2", "#FFFFFF"];
+    fireworks(layer());
+    fall(layer(), small ? 16 : 30, { colours: PARTY, s: [7, 13], o: [0.7, 1], d: [9, 18] });
   }
 })();
 </script>
